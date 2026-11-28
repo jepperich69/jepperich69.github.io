@@ -179,6 +179,7 @@ def simulate(n: int = N_DRAWS, seed: int = 0, horizon: str = HORIZON,
         buf_tot = np.column_stack([buf_tot[:, 1:], R_tot])
         T_prev = T[:, h]
     return {"months": fm, "last_obs": last, "stock0": X0, "total": T, "stock": path, **flows,
+            "observed": observed_stock(panels / "fuel4_monthly.csv"),
             "imports": imports, "exit_rule": exit_rule, "import_rule": import_rule,
             "floor_share": floor_hits / (n * H), "link": st["link"], "kappa": st["kappa"]}
 
@@ -190,18 +191,43 @@ def first_month(cond: np.ndarray, months: list[str]) -> list:
     return [months[i] if h else None for i, h in zip(idx, hit)]
 
 
-def milestones(sim: dict) -> dict:
-    S, months = sim["stock"], sim["months"]
+def observed_stock(path: Path) -> dict:
+    """Observed monthly stock by fuel from the panel: {"months": [...], fuel: 1-D array}."""
+    S = {}
+    for r in csv.DictReader(path.open(encoding="utf-8")):
+        S.setdefault(r["month"], {})[r["fuel4"]] = float(r["stock"])
+    months = sorted(S)
+    return {"months": months, **{f: np.array([S[m].get(f, 0.0) for m in months]) for f in FUELS}}
+
+
+def _conds(S: dict) -> dict:
     tot = sum(S[f] for f in FUELS)
-    conds = {
+    return {
         "bev_1m": S["BEV"] >= 1_000_000,
         "bev_half_fleet": S["BEV"] >= 0.5 * tot,
         "bev_above_petrol": S["BEV"] > S["petrol"],
         "diesel_below_100k": S["diesel"] < 100_000,
         "plugin_90pct_fleet": S["BEV"] + S["PHEV"] >= 0.9 * tot,
     }
+
+
+def milestones(sim: dict) -> dict:
+    """First month each milestone is reached. A milestone already reached in the observed data
+    keeps its observed first crossing (Codex #10): it is history, not a forecast, so it does not
+    move to "next month" every month."""
+    S, months = sim["stock"], sim["months"]
+    conds = _conds(S)
+    obs = sim.get("observed")
+    seen = {}
+    if obs is not None and obs["months"]:
+        oc = _conds({f: obs[f][None, :] for f in FUELS})
+        seen = {k: first_month(c, obs["months"])[0] for k, c in oc.items()}
     out = {}
     for k, c in conds.items():
+        if seen.get(k):
+            mo = seen[k]
+            out[k] = {"p_by_horizon": 1.0, "q05": mo, "median": mo, "q95": mo, "observed": True}
+            continue
         fmo = first_month(c, months)
         reached = [x for x in fmo if x is not None]
         p = len(reached) / len(fmo)

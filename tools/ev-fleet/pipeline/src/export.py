@@ -26,6 +26,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fiscal  # noqa: E402
+from check_new import inputs_sha  # noqa: E402
 import simulate  # noqa: E402
 from total import _write_atomic  # noqa: E402
 
@@ -97,6 +98,7 @@ def build(panels: Path, fits: Path, n: int = 500) -> dict:
     return {
         "vintage": last,
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "inputs_sha": inputs_sha(panels),            # check_new.py refits when DST revises inputs
         "source": "Danmarks Statistik (BIL51, BIL52, BIL54, BEF5, FRDK)",
         "draws": n,
         "headline": head,

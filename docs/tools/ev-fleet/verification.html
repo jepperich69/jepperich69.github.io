@@ -404,14 +404,14 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>Automated tests (Python, development repository)</td>
-<td>66 of 66 pass</td>
+<td>72 of 72 pass</td>
 </tr>
 <tr class="even">
 <td>Monthly release gate (every refit)</td>
-<td>R-hat &lt; 1.01, no divergent transitions, effective sample size &gt; 400; otherwise last month’s forecast stays online</td>
+<td>Input checks on the source data, then R-hat &lt; 1.01, no divergent transitions, effective sample size &gt; 400; otherwise last month’s forecast stays online</td>
 </tr>
 <tr class="odd">
-<td>Symbolic check of the methods note (SymPy)</td>
+<td>Symbolic check of the methods note (SymPy, run on the version of 28 November before the second round of fixes)</td>
 <td>138 claims checked: 136 pass, 2 failed and corrected in the note; 19 not machine-checkable</td>
 </tr>
 <tr class="even">
@@ -420,7 +420,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td>Independent code review (Codex, 28 November 2026)</td>
-<td>11 findings: 3 fixed, 1 partly fixed, 2 addressed in the text, 5 open</td>
+<td>11 findings: 7 fixed, 4 addressed in the text and labels, none open</td>
 </tr>
 </tbody>
 </table>
@@ -450,7 +450,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td>Stock-flow simulation</td>
-<td>The stock-flow identity holds every month and draw; negative sales are clipped without breaking it</td>
+<td>The stock-flow identity holds every month and draw; negative sales are clipped without breaking it; a milestone already reached in the data keeps its observed month; the month noise of the share forecast has the estimated size</td>
 </tr>
 <tr class="even">
 <td>Exits by fuel</td>
@@ -462,14 +462,14 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>Export and data</td>
-<td>The month-over-month archive; observed headline inputs; earlier survival-model code</td>
+<td>The month-over-month archive; observed headline inputs; a revision of the data without a new month triggers a refit; missing source counts are caught and a genuine zero passes; earlier survival-model code</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="monthly-release-gate" class="level2">
 <h2 class="anchored" data-anchor-id="monthly-release-gate">Monthly release gate</h2>
-<p>The model is refitted automatically when Statistics Denmark publishes a new month (<a href="https://github.com/jepperich69/jepperich69.github.io/blob/main/.github/workflows/ev_fleet_monthly.yml">GitHub Action</a>). A fit is published only if every parameter has R-hat below 1.01, there are no divergent transitions, and the effective sample size exceeds 400. If a fetch, a fit or the export fails, nothing is committed and the previous forecast stays online.</p>
+<p>The model is refitted automatically when Statistics Denmark publishes a new month (<a href="https://github.com/jepperich69/jepperich69.github.io/blob/main/.github/workflows/ev_fleet_monthly.yml">GitHub Action</a>). Before any fit, the source data are checked: a count that Statistics Denmark leaves out may not become a zero, the latest month must have the total, electric, petrol and diesel counts, and the fuels must add up to the published total in every month from 2012. A refit also runs when Statistics Denmark revises earlier months without adding a new one. A fit is published only if every parameter has R-hat below 1.01, there are no divergent transitions, and the effective sample size exceeds 400. If a fetch, a fit or the export fails, nothing is committed and the previous forecast stays online.</p>
 </section>
 <section id="symbolic-check-of-the-methods-note" class="level2">
 <h2 class="anchored" data-anchor-id="symbolic-check-of-the-methods-note">Symbolic check of the methods note</h2>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>2 failed, both corrected in the note.</strong> The note said that BEVs were 2% of the fleet at the December 2020 origin; the share was 1.2% (2% is the share a year later). It also gave 8–21% for how often the BEV scrappage floor binds; the current backtest gives 11–24%, and that number is now generated from the backtest output.</li>
 <li><strong>19 claims are not machine-checkable</strong>, for example modelling assumptions and statements about the data sources.</li>
 </ul>
-<p>The check is conditional on the translation from LaTeX to SymPy, which the report prints for every claim.</p>
+<p>The check is conditional on the translation from LaTeX to SymPy, which the report prints for every claim. It was run before the second round of fixes on 28 November. Since then the backtest numbers have changed slightly (month noise added to the share forecast); the backtest table is generated from the backtest output, and the numbers in the text were updated by hand.</p>
 </section>
 <section id="backtest" class="level2">
 <h2 class="anchored" data-anchor-id="backtest">Backtest</h2>
@@ -496,19 +496,19 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>December 2020</td>
-<td>−21%</td>
-<td>−9%</td>
-<td>−7%</td>
+<td>−19%</td>
+<td>−8%</td>
+<td>−6%</td>
 </tr>
 <tr class="even">
 <td>December 2022</td>
-<td>−1%</td>
-<td>−7%</td>
-<td>−12%</td>
+<td>−0.3%</td>
+<td>−6%</td>
+<td>−11%</td>
 </tr>
 <tr class="odd">
 <td>December 2024</td>
-<td>−3%</td>
+<td>−3.5%</td>
 <td></td>
 <td></td>
 </tr>
@@ -536,7 +536,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td>1</td>
 <td>The tax figures rest on assumed tax rates (the 2020 average registration tax comes from a parliamentary answer that has not been verified against the source)</td>
-<td>Open: to be labelled as an illustration against an all-petrol comparison</td>
+<td>Addressed: the whole section is labelled as an illustration with assumed tax per car against an all-petrol comparison</td>
 </tr>
 <tr class="even">
 <td>2</td>
@@ -556,7 +556,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td>5</td>
 <td>The bands leave out monthly sales noise and the dependence between model layers</td>
-<td>Open</td>
+<td>Fixed for the sales noise; the dependence between layers is stated as a limitation in the methods note</td>
 </tr>
 <tr class="even">
 <td>6</td>
@@ -566,27 +566,27 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td>7</td>
 <td>Registration tax on used imports and export refunds is not included</td>
-<td>Open: the registration component covers new cars only, which should be stated</td>
+<td>Addressed: the page states that the registration component covers new cars only</td>
 </tr>
 <tr class="even">
 <td>8</td>
 <td>A revision of history without a new month does not trigger a refit, and a failed run leaves no visible warning</td>
-<td>Partly fixed: a failed tax calculation is now flagged on the page</td>
+<td>Fixed: revisions trigger a refit (fingerprint of the input data); a failed tax calculation is flagged on the page</td>
 </tr>
 <tr class="odd">
 <td>9</td>
 <td>A suppressed count in the source data could become a zero</td>
-<td>Open</td>
+<td>Fixed: input checks before every fit, with tests</td>
 </tr>
 <tr class="even">
 <td>10</td>
 <td>A milestone that has been reached would keep moving into the future</td>
-<td>Open (relevant from about 2028)</td>
+<td>Fixed: a reached milestone shows its observed month, with a test</td>
 </tr>
 <tr class="odd">
 <td>11</td>
 <td>Some labels state more than is computed (for example a fixed 15-year life in a label)</td>
-<td>Addressed in part</td>
+<td>Fixed: the label uses the chosen lifetime; undiscounted cost and unweighted grid CO2 are stated</td>
 </tr>
 </tbody>
 </table>

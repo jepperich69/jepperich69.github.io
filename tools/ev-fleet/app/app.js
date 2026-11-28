@@ -10,7 +10,7 @@ const T = {
     c1: "Bilparken efter drivmiddel", c1_note: "Faktisk bestand og prognosens median. Prognosen starter ved den lodrette linje.",
     c2: "Antal elbiler med usikkerhed", c2_note: "Median med 80%-interval. Stiplet linje: 1 million.",
     c3: "Elbilers andel af salget og af bilparken",
-    c3_note: "Salget skifter hurtigt; bilparken følger efter, fordi biler holder 15–18 år. Faktisk salg vist som 12-måneders gennemsnit.",
+    c3_note: "Salget skifter hurtigt; bilparken følger langsomt efter, fordi kun en lille del af bilerne udskiftes hvert år. Faktisk salg vist som 12-måneders gennemsnit.",
     table: "Vis tal som tabel", how: "Sådan virker prognosen",
     how_text: "Bilparkens samlede størrelse følger antallet af voksne og en mætningskurve for biler pr. voksen. Nye biler fordeles på drivmidler med en S-kurve for elbilers andel af salget, med et loft omkring 97%. Benzin- og dieselbiler forsvinder hurtigere fra bilparken, efterhånden som der ikke kommer nye til, og de tilbageværende bliver ældre. Brugte elbiler importeres i forhold til salget af nye elbiler. Alle tal er medianer af 500 simulerede forløb.",
     source: "Kilde", local: "Lokal forhåndsvisning – ikke offentliggjort.",
@@ -18,18 +18,18 @@ const T = {
     k_sales_m: "Elbilers andel af salget i", k_fleet: "Elbilers andel af bilparken", k_petrol: "Benzinbiler", k_diesel: "Dieselbiler",
     ms: { bev_1m: "1 million elbiler", bev_above_petrol: "Flere elbiler end benzinbiler", bev_half_fleet: "Halvdelen af bilparken er elbiler",
           diesel_below_100k: "Under 100.000 dieselbiler", plugin_90pct_fleet: "90% af bilparken er elbiler eller plugin-hybrider" },
-    p_by: "Sandsynlighed inden 2041", after: "efter", later: "senere", earlier: "tidligere", same: "uændret", months: "mdr.", month: "md.",
+    p_by: "Andel af simulerede forløb inden 2041", reached: "Nået", reached_note: "faktisk opgørelse", after: "efter", later: "senere", earlier: "tidligere", same: "uændret", months: "mdr.", month: "md.",
     vs_fc: "mod sidste prognose", no_prev: "første måned i arkivet", methods: "Metodenotat (PDF, engelsk)", forecast: "Prognose", actual: "Faktisk",
     share_sales: "Andel af salget", share_fleet: "Andel af bilparken",
     band80: "80%-interval", year: "1. januar", fc: "prognose", pp: "procentpoint", mio: "1 mio.",
     mon: ["jan.", "feb.", "mar.", "apr.", "maj", "jun.", "jul.", "aug.", "sep.", "okt.", "nov.", "dec."], lang: "English",
     f_title: "Statens afgifter og CO2", f_params: "Ret forudsætningerne", f_reset: "Nulstil",
-    f_note: "Hvad staten ikke får i afgift, fordi elbiler erstatter benzinbiler, og hvor meget CO2 det sparer. Sammenligning: samme bilpark uden elbiler. Op til i dag med de faktiske elbiler; derefter et regneeksempel, hvor 2026-reglerne fastholdes.",
-    f_caveat: "Budgetomkostningen pr. ton er en overførsel fra staten til bilejerne, ikke en samfundsøkonomisk omkostning. Afgiftsreglerne ændres løbende, så tallene efter i dag er et regneeksempel, ikke en prognose.",
-    f_gap_y: "Afgift staten ikke fik i", f_gap_cum: "I alt", f_co2_y: "CO2 sparet i", f_kr_t: "Budgetomkostning pr. ton CO2",
-    f_kr_t_note: "elbiler solgt i {y}, over 15 år", f_scn_y: "Regneeksempel {y}", f_scn_cum: "Regneeksempel i alt",
+    f_note: "Et regneeksempel: hvor meget mindre afgift staten får, og hvor meget mindre CO2 der udledes, når elbiler kører i stedet for benzinbiler. Sammenligning: samme bilpark, hvor hver elbil var en benzinbil med samme kørsel. Til og med sidste hele år bruges det faktiske antal elbiler, men afgiften pr. bil er antaget, ikke opgjort provenu: registreringsafgift pr. ny bil fra 2020 (prisreguleret), ejer- og brændstofafgift efter 2026-satser. Registreringsafgiften gælder kun nye biler; brugtimport og eksportgodtgørelse er ikke med. Derefter fastholdes 2026-reglerne.",
+    f_caveat: "Budgetomkostningen pr. ton er en overførsel fra staten til bilejerne, ikke en samfundsøkonomisk omkostning, og den er ikke tilbagediskonteret. Elnettets CO2 er et simpelt årsgennemsnit fra Energinet, ikke vægtet efter hvornår elbiler lader. Ingen adfærd: færre elbiler ville ikke betyde præcis lige så mange flere benzinbiler. Afgiftsreglerne ændres løbende, så tallene efter i dag er et regneeksempel, ikke en prognose.",
+    f_gap_y: "Beregnet afgiftsforskel i", f_gap_cum: "I alt", f_co2_y: "Beregnet CO2-forskel i", f_kr_t: "Budgetomkostning pr. ton CO2",
+    f_kr_t_note: "elbiler solgt i {y}, over {L} år, elnettets CO2 fra {y} holdt fast", f_scn_y: "Regneeksempel {y}", f_scn_cum: "Regneeksempel i alt",
     f_scn_note: "hvis 2026-reglerne fastholdes", bn: "mia. kr.", mt: "mio. t", kt: "tusind t", kr: "kr.",
-    f_reg: "Registreringsafgift", f_run: "Brændstof- og ejerafgift", f_obs: "faktisk", f_scn: "regneeksempel (2026-regler)",
+    f_reg: "Registreringsafgift", f_run: "Brændstof- og ejerafgift", f_obs: "faktiske elbiler, antagne satser", f_scn: "regneeksempel (2026-regler)",
     f_phys: "medregnet CO2 fra elnettet",
     p: { km: "Kørsel pr. bil (km/år)", km_per_l: "Benzinbil: km pr. liter", kwh_per_km: "Elbil: kWh pr. km",
          co2_per_l: "CO2 pr. liter benzin (kg)", fuel_tax_petrol: "Benzinafgift (kr./l ekskl. moms)",
@@ -46,7 +46,7 @@ const T = {
     c1: "The car fleet by fuel", c1_note: "Actual stock and the forecast median. The forecast starts at the vertical line.",
     c2: "Number of electric cars, with uncertainty", c2_note: "Median with 80% interval. Dashed line: 1 million.",
     c3: "Electric cars' share of sales and of the fleet",
-    c3_note: "Sales switch fast; the fleet follows because cars last 15-18 years. Actual sales shown as a 12-month average.",
+    c3_note: "Sales switch fast; the fleet follows slowly because only a small part of the cars is replaced each year. Actual sales shown as a 12-month average.",
     table: "Show numbers as a table", how: "How the forecast works",
     how_text: "The size of the fleet follows the number of adults and a saturation curve for cars per adult. New cars are split by fuel with an S-curve for the electric share of sales, with a ceiling near 97%. Petrol and diesel cars leave the fleet faster as no new ones are added and the remaining cars get older. Used electric cars are imported in proportion to new electric-car sales. All figures are medians of 500 simulated paths.",
     source: "Source", local: "Local preview, not published.",
@@ -54,18 +54,18 @@ const T = {
     k_sales_m: "Electric share of sales in", k_fleet: "Electric share of the fleet", k_petrol: "Petrol cars", k_diesel: "Diesel cars",
     ms: { bev_1m: "1 million electric cars", bev_above_petrol: "More electric than petrol cars", bev_half_fleet: "Half the fleet electric",
           diesel_below_100k: "Fewer than 100,000 diesel cars", plugin_90pct_fleet: "90% of the fleet electric or plug-in hybrid" },
-    p_by: "Probability before 2041", after: "after", later: "later", earlier: "earlier", same: "unchanged", months: "months", month: "month",
+    p_by: "Share of simulated paths before 2041", reached: "Reached", reached_note: "actual count", after: "after", later: "later", earlier: "earlier", same: "unchanged", months: "months", month: "month",
     vs_fc: "vs last forecast", no_prev: "first month in the archive", methods: "Methods note (PDF)", forecast: "Forecast", actual: "Actual",
     share_sales: "Share of sales", share_fleet: "Share of the fleet",
     band80: "80% interval", year: "1 January", fc: "forecast", pp: "percentage points", mio: "1 million",
     mon: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], lang: "Dansk",
     f_title: "Tax revenue and CO2", f_params: "Change the assumptions", f_reset: "Reset",
-    f_note: "The tax the state does not collect because electric cars replace petrol cars, and the CO2 this saves. Comparison: the same fleet without electric cars. Up to today with the actual electric cars; after that an illustration with the 2026 rules kept unchanged.",
-    f_caveat: "The budget cost per tonne is a transfer from the state to car owners, not a social cost. Tax rules change often, so figures after today are an illustration, not a forecast.",
-    f_gap_y: "Tax not collected in", f_gap_cum: "Total", f_co2_y: "CO2 saved in", f_kr_t: "Budget cost per tonne of CO2",
-    f_kr_t_note: "electric cars sold in {y}, over 15 years", f_scn_y: "Illustration {y}", f_scn_cum: "Illustration, total",
+    f_note: "An illustration: how much less tax the state collects, and how much less CO2 is emitted, when electric cars are driven instead of petrol cars. Comparison: the same fleet with every electric car replaced by a petrol car driven as much. Up to the last full year the actual number of electric cars is used, but the tax per car is assumed, not measured revenue: registration tax per new car from 2020 (price-adjusted), ownership and fuel tax at 2026 rates. Registration tax covers new cars only; used imports and export refunds are left out. After that the 2026 rules are kept unchanged.",
+    f_caveat: "The budget cost per tonne is a transfer from the state to car owners, not a social cost, and it is not discounted. Grid CO2 is a simple annual average from Energinet, not weighted by when electric cars charge. No behaviour: fewer electric cars would not mean exactly as many more petrol cars. Tax rules change often, so figures after today are an illustration, not a forecast.",
+    f_gap_y: "Estimated tax difference in", f_gap_cum: "Total", f_co2_y: "Estimated CO2 difference in", f_kr_t: "Budget cost per tonne of CO2",
+    f_kr_t_note: "electric cars sold in {y}, over {L} years, grid CO2 of {y} held fixed", f_scn_y: "Illustration {y}", f_scn_cum: "Illustration, total",
     f_scn_note: "if the 2026 rules are kept", bn: "bn DKK", mt: "Mt", kt: "kt", kr: "DKK",
-    f_reg: "Registration tax", f_run: "Fuel and ownership tax", f_obs: "actual", f_scn: "illustration (2026 rules)",
+    f_reg: "Registration tax", f_run: "Fuel and ownership tax", f_obs: "actual electric cars, assumed rates", f_scn: "illustration (2026 rules)",
     f_phys: "counting CO2 from the grid",
     p: { km: "Driving per car (km/year)", km_per_l: "Petrol car: km per litre", kwh_per_km: "Electric car: kWh per km",
          co2_per_l: "CO2 per litre of petrol (kg)", fuel_tax_petrol: "Petrol tax (DKK/l excl. VAT)",
@@ -140,8 +140,8 @@ function render() {
   document.getElementById("bev-now").textContent = fmt(o.BEV[i]);
   document.getElementById("bev-delta").innerHTML = yoy(o.BEV[i], o.BEV[j], pm);
   const m1 = D.milestones.bev_1m;
-  document.getElementById("m1m").textContent = mlabel(m1.median);
-  document.getElementById("m1m-band").textContent = `${mlabel(m1.q05)} – ${mlabel(m1.q95)}`;
+  document.getElementById("m1m").textContent = m1.observed ? `${t.reached} ${mlabel(m1.median)}` : mlabel(m1.median);
+  document.getElementById("m1m-band").textContent = m1.observed ? t.reached_note : `${mlabel(m1.q05)} – ${mlabel(m1.q95)}`;
   const share1m = Math.min(o.BEV[i] / 1e6, 1);
   document.getElementById("progress-fill").style.width = (100 * share1m).toFixed(1) + "%";
   document.getElementById("progress-pct").textContent = `${pct(share1m)} ${t.of_way}`;
@@ -161,6 +161,8 @@ function render() {
   const pmil = D.previous ? D.previous.milestones : {};
   const mcol = { bev_1m: "--BEV", bev_above_petrol: "--petrol", bev_half_fleet: "--BEV", diesel_below_100k: "--diesel", plugin_90pct_fleet: "--PHEV" };
   document.getElementById("milestones").innerHTML = Object.entries(D.milestones).map(([k, v]) => {
+    if (v.observed) return `<div class="tile" style="--c:${css(mcol[k] || "--BEV")}"><p class="label">${t.ms[k] || k}</p><p class="v">${t.reached} ${mlabel(v.median)}</p>
+      <p class="muted">${t.reached_note}</p></div>`;
     const band = v.q05 ? `${mlabel(v.q05)} – ${mlabel(v.q95)}` : "";
     return `<div class="tile" style="--c:${css(mcol[k] || "--BEV")}"><p class="label">${t.ms[k] || k}</p><p class="v">${v.median ? mlabel(v.median) : `${t.after} 2040`}</p>
       <p class="muted">${band}</p><p class="muted">${t.p_by}: ${pct(v.p_by_horizon)}</p><p class="muted">${mdelta(v, pmil[k])}</p></div>`;
@@ -374,7 +376,7 @@ function fiscal() {
     [`${t.f_gap_y} ${last.y}`, bn(last.reg + last.run), `${t.f_reg} ${num(last.reg)} · ${t.f_run} ${num(last.run)}`],
     [`${t.f_gap_cum} ${y0}–${last.y}`, bn(cumObs), ""],
     [`${t.f_co2_y} ${last.y}`, `${fmt(1000 * last.co2n)} ${t.kt}`, `${fmt(1000 * last.co2p)} ${t.kt} ${t.f_phys}`],
-    [t.f_kr_t, `${fmt(krt)} ${t.kr}`, `${t.f_kr_t_note.replace("{y}", last.y)}; ${fmt(krtP)} ${t.kr} ${t.f_phys}`],
+    [t.f_kr_t, `${fmt(krt)} ${t.kr}`, `${t.f_kr_t_note.replaceAll("{y}", last.y).replace("{L}", fmt(L))}; ${fmt(krtP)} ${t.kr} ${t.f_phys}`],
   ];
   const stiles = [
     [t.f_scn_y.replace("{y}", s30.y), bn(s30.q50), `${num(s30.q05)}–${num(s30.q95)} · ${t.f_scn_note}`],

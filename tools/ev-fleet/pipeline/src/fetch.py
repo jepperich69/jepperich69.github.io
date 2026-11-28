@@ -88,6 +88,55 @@ def population_panel(cache: Cache, offline: bool = False) -> tuple[list[dict], d
     return rows, m_obs, m_proj | {"check": check}
 
 
+MODEL_START = "2012-01"     # sum-vs-total check from here (2011-12 BIL52 glitch, DESIGN.md)
+MUST_HAVE_LAST = ("20200", "20225", "20205", "20210")   # total, BEV, petrol, diesel
+
+
+def validate(monthly_rows: list[dict], fuel4_rows: list[dict]) -> list[str]:
+    """Input checks before anything is fitted (Codex #9). Returns a list of problems (empty = ok).
+    A suppressed or missing count ('..' -> None) must not become a plausible zero:
+    - a model fuel code (FUEL4 or the total) may be missing only before its first published value
+      (plug-in codes start late); a gap after that is an error;
+    - the last month must have total, BEV, petrol and diesel stock and registrations;
+    - from MODEL_START, FUEL4 sums must equal the published total exactly.
+    A genuine 0 is a value, not a gap, and passes."""
+    probs = []
+    codes = set(FUEL4) | {TOTAL}
+    by_code: dict[str, list[dict]] = defaultdict(list)
+    for r in monthly_rows:
+        if r["driv"] in codes:
+            by_code[r["driv"]].append(r)
+    months = sorted({r["month"] for r in monthly_rows})
+    last = months[-1]
+    for code, rows in by_code.items():
+        have = {r["month"]: r for r in rows}
+        for c in ("new_reg", "stock"):
+            started = False
+            for m in months:
+                v = have.get(m, {}).get(c)
+                if v is not None:
+                    started = True
+                elif started:
+                    probs.append(f"{code} {c} missing in {m} after earlier values")
+    lr = {r["driv"]: r for r in monthly_rows if r["month"] == last}
+    for code in MUST_HAVE_LAST:
+        for c in ("new_reg", "stock"):
+            if lr.get(code, {}).get(c) is None:
+                probs.append(f"{code} {c} missing in the last month {last}")
+    tot = {r["month"]: r for r in monthly_rows if r["driv"] == TOTAL}
+    sums: dict[str, list[int]] = defaultdict(lambda: [0, 0])
+    for r in fuel4_rows:
+        sums[r["month"]][0] += r["new_reg"]
+        sums[r["month"]][1] += r["stock"]
+    for m in sorted(tot):
+        if m < MODEL_START:
+            continue
+        for i, c in enumerate(("new_reg", "stock")):
+            if tot[m][c] is not None and sums[m][i] != tot[m][c]:
+                probs.append(f"{c} fuels sum to {sums[m][i]} but total is {tot[m][c]} in {m}")
+    return probs
+
+
 def build(cache: Cache, offline: bool = False) -> dict:
     get = lambda t, v: cache.get(t, v, offline=offline)  # noqa: E731
     reg, m51 = get("BIL51", {"EJER": ["1000"], "DRIV": ["*"], "Tid": ["*"]})
@@ -126,6 +175,10 @@ def build(cache: Cache, offline: bool = False) -> dict:
             a[c] += r[c] or 0
     fuel4_rows = [{"month": m, "fuel4": f, **v} for (m, f), v in agg.items()]
     fuel4_rows.sort(key=lambda r: (r["month"], FUEL4_ORDER.index(r["fuel4"])))
+
+    probs = validate(monthly_rows, fuel4_rows)
+    if probs:   # fail loudly: CI then keeps the previous forecast (CLAUDE.md: never a broken fit)
+        raise ValueError("input checks failed: " + "; ".join(probs[:20]))
 
     checks = {"sum_vs_total_max_abs_diff": {}}
     for c in ("new_reg", "stock"):

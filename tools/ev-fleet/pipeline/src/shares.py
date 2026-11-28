@@ -24,7 +24,9 @@ x_t: December pull-forward and January slump dummies from Data/events.csv (both 
 The latent terms (u, a, b) are integrated out with a Kalman filter; NUTS sees the parameters.
 
 Forecast: per posterior draw, the latent state at the last month is drawn from its filtered
-distribution and run forward with fresh shocks; month noise eps is left out.
+distribution and run forward with fresh shocks, plus the month noise s_obs x N(0, 1) on the logit
+(genuine month-to-month variation in sales shares; DST counts are exact, so it is not measurement
+error; Codex #5, added 2026-11-28). The 1/n sampling terms are left out.
 """
 from __future__ import annotations
 
@@ -235,7 +237,8 @@ def forecast_bev(pb, uT, PuT, t_future, X_future, rng) -> np.ndarray:
     out = np.empty((len(c), len(t_future)))
     for h, (tf, xh) in enumerate(zip(t_future, X_future)):
         u = rho * u + s_ar * rng.standard_normal(len(c))
-        out[:, h] = _sigmoid(bev_curve_logit(np, tf, c, k, t0) + np.asarray(pb["gamma"]) @ xh + u)
+        e = np.asarray(pb["s_obs"]) * rng.standard_normal(len(c))           # month noise (Codex #5)
+        out[:, h] = _sigmoid(bev_curve_logit(np, tf, c, k, t0) + np.asarray(pb["gamma"]) @ xh + u + e)
     return out
 
 
@@ -252,6 +255,7 @@ def forecast_rest(pr, mT, PT, X_future, rng) -> np.ndarray:
         a = a + b + sl * rng.standard_normal((n, K))
         b = phi[:, None] * b + sd * rng.standard_normal((n, K))
         lg = a + np.einsum("nke,e->nk", g, xh)              # PHEV, diesel vs petrol
+        lg = lg + np.asarray(pr["s_obs"]).reshape(n, -1) * rng.standard_normal((n, K))   # month noise
         z = np.stack([lg[:, 0], np.zeros(n), lg[:, 1]], -1)
         z = z - z.max(-1, keepdims=True)
         e = np.exp(z)

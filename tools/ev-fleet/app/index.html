@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elbil-tælleren BETA – elbiler i den danske bilpark</title>
-<link rel="stylesheet" href="style.css?v=2026-11-28g">
+<link rel="stylesheet" href="style.css?v=2026-11-28h">
 </head>
 <body>
 <header class="band">
@@ -64,14 +64,14 @@
 
   <section class="card" aria-labelledby="c3-h">
     <h2 id="c3-h" data-i18n="c3">Elbilers andel af salget og af bilparken</h2>
-    <p class="muted" data-i18n="c3_note">Salget skifter hurtigt; bilparken følger efter, fordi biler holder 15–18 år.</p>
+    <p class="muted" data-i18n="c3_note">Salget skifter hurtigt; bilparken følger langsomt efter, fordi kun en lille del af bilerne udskiftes hvert år. Faktisk salg vist som 12-måneders gennemsnit.</p>
     <div class="legend" id="legend3"></div>
     <div class="chart" id="chart3"></div>
   </section>
 
   <section class="card fiscal" aria-labelledby="f-h" id="fiscal" hidden>
     <h2 id="f-h" data-i18n="f_title">Statens afgifter og CO2</h2>
-    <p class="muted" data-i18n="f_note">Hvad staten ikke får i afgift, fordi elbiler erstatter benzinbiler, og hvor meget CO2 det sparer. Sammenligning: samme bilpark uden elbiler. Op til i dag med de faktiske elbiler; derefter et regneeksempel, hvor 2026-reglerne fastholdes.</p>
+    <p class="muted" data-i18n="f_note">Et regneeksempel: hvor meget mindre afgift staten får, og hvor meget mindre CO2 der udledes, når elbiler kører i stedet for benzinbiler. Sammenligning: samme bilpark, hvor hver elbil var en benzinbil med samme kørsel. Til og med sidste hele år bruges det faktiske antal elbiler, men afgiften pr. bil er antaget, ikke opgjort provenu: registreringsafgift pr. ny bil fra 2020 (prisreguleret), ejer- og brændstofafgift efter 2026-satser. Registreringsafgiften gælder kun nye biler; brugtimport og eksportgodtgørelse er ikke med. Derefter fastholdes 2026-reglerne.</p>
     <div class="ftiles" id="ftiles"></div>
     <div class="legend" id="legendF"></div>
     <div class="chart" id="chartF"></div>
@@ -79,7 +79,7 @@
       <summary data-i18n="f_params">Ret forudsætningerne</summary>
       <form id="fparams" class="pgrid"></form>
       <p><button type="button" id="freset" data-i18n="f_reset">Nulstil</button></p>
-      <p class="muted" data-i18n="f_caveat">Budgetomkostningen pr. ton er en overførsel fra staten til bilejerne, ikke en samfundsøkonomisk omkostning. Afgiftsreglerne ændres løbende, så tallene efter i dag er et regneeksempel, ikke en prognose.</p>
+      <p class="muted" data-i18n="f_caveat">Budgetomkostningen pr. ton er en overførsel fra staten til bilejerne, ikke en samfundsøkonomisk omkostning, og den er ikke tilbagediskonteret. Elnettets CO2 er et simpelt årsgennemsnit fra Energinet, ikke vægtet efter hvornår elbiler lader. Ingen adfærd: færre elbiler ville ikke betyde præcis lige så mange flere benzinbiler. Afgiftsreglerne ændres løbende, så tallene efter i dag er et regneeksempel, ikke en prognose.</p>
     </details>
   </section>
 
@@ -103,6 +103,6 @@
   <p>Version 0.1 (BETA) · © <span id="cyear">2026</span> <a href="https://www.jepperich.com">Jeppe Rich</a> · <a href="https://www.jepperich.com">jepperich.com</a></p>
 </footer>
 <div id="tip" class="tip" role="status" hidden></div>
-<script src="app.js?v=2026-11-28g"></script>
+<script src="app.js?v=2026-11-28h"></script>
 </body>
 </html>
