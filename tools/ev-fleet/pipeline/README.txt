@@ -5,6 +5,10 @@ Run from this folder:
   python src/check_new.py ../app/data/forecast.json
   python src/total.py && python src/shares.py   # Bayesian fits; non-zero exit = convergence gate failed
   python src/export.py --app-data ../app/data   # forecast.json + vintages/<YYYY-MM>.json
+Vans, lorries and road tractors (from v0.2; a failure here never blocks the cars):
+  python src/fetch_vehicles.py && python src/fetch_vehicles.py --check ../app/data
+  python src/shares.py --class van && python src/vans.py fit && python src/vans.py simulate
+  python src/export_vehicles.py --app-data ../app/data   # van/forecast.json, van/vintages/, heavy.json
 The GitHub Action .github/workflows/ev_fleet_monthly.yml runs these steps daily and only
 refits when Statistics Denmark has published a new month. If any step fails, nothing is
 committed and the previous forecast stays online.

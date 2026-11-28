@@ -3,7 +3,7 @@
 
 const T = {
   da: {
-    kicker: "Elbiler i den danske bilpark", beta: "BETA · v0.1", auto: "Opdateres automatisk hver måned, når Danmarks Statistik offentliggør nye tal.", updated: "Senest opdateret", title: "Elbil-tælleren", subtitle: "Månedlig prognose fra Danmarks Statistiks data",
+    kicker: "Elbiler i den danske bilpark", beta: "BETA · v0.2", auto: "Opdateres automatisk hver måned, når Danmarks Statistik offentliggør nye tal.", updated: "Senest opdateret", title: "Elbil-tælleren", subtitle: "Månedlig prognose fra Danmarks Statistiks data",
     vintage: "Data til og med", bev_now: "Elbiler i bilparken nu", expected_1m: "1 million elbiler ventes",
     since: "siden", of_way: "af vejen til 1 million", left: "mangler", kpis: "Nøgletal", milestones: "Milepæle",
     ms_note: "Median og 90%-interval. Ændring mod sidste måneds prognose.",
@@ -12,12 +12,15 @@ const T = {
     c3: "Elbilers andel af salget og af bilparken",
     c3_note: "Salget skifter hurtigt; bilparken følger langsomt efter, fordi kun en lille del af bilerne udskiftes hvert år. Faktisk salg vist som 12-måneders gennemsnit.",
     table: "Vis tal som tabel", how: "Sådan virker prognosen",
+    suggest_text: "Har du forslag til værktøjet, fx andre køretøjer, milepæle eller fejl?", suggest_link: "Skriv et forslag (anonymt, ingen login)",
     how_text: "Bilparkens samlede størrelse følger antallet af voksne og en mætningskurve for biler pr. voksen. Nye biler fordeles på drivmidler med en S-kurve for elbilers andel af salget, med et loft omkring 97%. Benzin- og dieselbiler forsvinder hurtigere fra bilparken, efterhånden som der ikke kommer nye til, og de tilbageværende bliver ældre. Brugte elbiler importeres i forhold til salget af nye elbiler. Alle tal er medianer af 500 simulerede forløb.",
     source: "Kilde", local: "Lokal forhåndsvisning – ikke offentliggjort.",
     fuel: { BEV: "Elbiler", PHEV: "Plugin-hybrider", petrol: "Benzin", diesel: "Diesel" },
     k_sales_m: "Elbilers andel af salget i", k_fleet: "Elbilers andel af bilparken", k_petrol: "Benzinbiler", k_diesel: "Dieselbiler",
     ms: { bev_1m: "1 million elbiler", bev_above_petrol: "Flere elbiler end benzinbiler", bev_half_fleet: "Halvdelen af bilparken er elbiler",
-          diesel_below_100k: "Under 100.000 dieselbiler", plugin_90pct_fleet: "90% af bilparken er elbiler eller plugin-hybrider" },
+          diesel_below_100k: "Under 100.000 dieselbiler", plugin_90pct_fleet: "90% af bilparken er elbiler eller plugin-hybrider",
+          van_bev_100k: "100.000 elvarebiler", van_bev_above_diesel: "Flere elvarebiler end dieselvarebiler",
+          van_bev_half_fleet: "Halvdelen af varebilparken er el", van_diesel_below_100k: "Under 100.000 dieselvarebiler" },
     p_by: "Andel af simulerede forløb inden 2041", reached: "Nået", reached_note: "faktisk opgørelse", after: "efter", later: "senere", earlier: "tidligere", same: "uændret", months: "mdr.", month: "md.",
     vs_fc: "mod sidste prognose", no_prev: "første måned i arkivet", methods: "Metodenotat (PDF, engelsk)", forecast: "Prognose", actual: "Faktisk",
     share_sales: "Andel af salget", share_fleet: "Andel af bilparken",
@@ -37,9 +40,40 @@ const T = {
          reg_bev_2026: "Registreringsafgift, elbil 2026 (kr.)", owner_ice: "Ejerafgift, benzinbil (kr./år)",
          owner_bev: "Ejerafgift, elbil (kr./år)", el_tax: "Elafgift ved opladning (kr./kWh)",
          grid_g_per_kWh: "CO2 i elnettet (g/kWh), regneeksempel", life: "Bilens levetid (år)" },
+    tabs: { car: "Personbiler", van: "Varebiler", heavy: "Lastbiler og trækkere" },
+    k_fuel: { petrol: "Benzinbiler", diesel: "Dieselbiler" },
+    loaderr: "Kunne ikke hente data",
+    v_title: "CO2 fra elvarebiler",
+    v_note: "Et regneeksempel: hvor meget mindre CO2 der udledes, fordi elvarebiler kører i stedet for dieselvarebiler med samme kørsel. Til og med sidste hele år bruges det faktiske antal elvarebiler, derefter prognosens median. Intervallet viser kun usikkerheden om antallet af elvarebiler, ikke om kørsel og forbrug. Kørslen er gennemsnittet for alle varebiler på danske veje og antages at gælde for elvarebiler. Dieselforbruget pr. km er en foreløbig antagelse, der skal erstattes af emissionsopgørelsens tal.",
+    v_caveat: "Elnettets CO2 er et simpelt årsgennemsnit fra Energinet og holdes fast på seneste år i prognosen. Ingen adfærd: færre elvarebiler ville ikke nødvendigvis betyde lige så mange flere dieselvarebiler. Kun udstødning og elproduktion; ikke produktion af køretøjer og batterier.",
+    v_y: "Beregnet CO2-forskel i", v_cum: "I alt", v_fc: "Prognose", v_tail: "Udstødning (diesel undgået)", v_net: "fratrukket CO2 fra elnettet",
+    vp: { km: "Kørsel pr. varebil (km/år)", l_per_100km: "Dieselvarebil: liter pr. 100 km (foreløbig)", co2_per_l: "CO2 pr. liter diesel (kg)",
+          kwh_per_km: "Elvarebil: kWh pr. km", grid_g_per_kWh: "CO2 i elnettet (g/kWh), prognose" },
+    cls: {
+      van: {
+        kicker: "Elvarebiler i den danske varebilpark", bev_now: "Elvarebiler i varebilparken nu", expected_1m: "100.000 elvarebiler ventes",
+        of_way: "af vejen til 100.000", mio: "100.000", share_fleet: "Andel af varebilparken",
+        k_sales_m: "Elvarebilers andel af salget i", k_fleet: "Elvarebilers andel af varebilparken",
+        k_fuel: { diesel: "Dieselvarebiler", other: "Benzin- og andre varebiler" },
+        fuel: { BEV: "Elvarebiler", diesel: "Diesel", other: "Benzin og andre" },
+        c1: "Varebilparken efter drivmiddel", c2: "Antal elvarebiler med usikkerhed", c2_note: "Median med 80%-interval. Stiplet linje: 100.000.",
+        c3: "Elvarebilers andel af salget og af varebilparken",
+        c3_note: "Salget skifter hurtigt; varebilparken følger langsomt efter. Faktisk salg vist som 12-måneders gennemsnit.",
+        how_text: "Varebilparkens samlede størrelse følger en dæmpet trend i bestanden. Nye varebiler fordeles på el, diesel og andre drivmidler med en S-kurve for elvarebilers andel af salget, med et loft omkring 95% (EU kræver nul-emission for nye varebiler fra 2035). Diesel- og andre varebiler forlader parken med deres seneste afgangsrate. Nettotilgangen af brugte eller ombyggede elvarebiler sættes i forhold til salget af nye. Intervallerne gælder under modellens antagelser, især loftet over elandelen af salget. Leasede varebiler tæller med, fordi registeret tæller brugeren. Alle tal er medianer af 500 simulerede forløb.",
+      },
+      heavy: {
+        kicker: "Ellastbiler og el-trækkere i Danmark", subtitle: "Månedlige tal fra Danmarks Statistik", bev_now: "Ellastbiler og el-trækkere nu", expected_1m: "Elandel af nye, seneste 12 mdr.",
+        c1: "Elektriske lastbiler og trækkere", c1_note: "Faktisk bestand. Ingen prognose: tallene starter i 2021, og der er for få år til at afprøve en prognose.",
+        c3: "Elandel af nye lastbiler og trækkere", c3_note: "12-måneders gennemsnit af nyregistreringer.",
+        k_lorry: "Lastbiler", k_tractor: "Trækkere", k_s_lorry: "Elandel af nye lastbiler, 12 mdr.", k_s_tractor: "Elandel af nye trækkere, 12 mdr.",
+        k_b_lorry: "Ellastbiler", k_b_tractor: "El-trækkere", all_lorry: "Lastbiler i alt", all_tractor: "Trækkere i alt",
+        how: "Om tallene",
+        how_text: "Kun faktiske tal fra Danmarks Statistik (lastbiler og trækkere til alle formål). Leasede køretøjer tæller med, fordi registeret tæller brugeren. Der er ingen prognose, fordi tallene kun går tilbage til 2021.",
+      },
+    },
   },
   en: {
-    kicker: "Electric cars in the Danish car fleet", beta: "BETA · v0.1", auto: "Updated automatically every month when Statistics Denmark publishes new figures.", updated: "Last updated", title: "EV Adaptation model Denmark", subtitle: "Monthly forecast from Statistics Denmark data",
+    kicker: "Electric cars in the Danish car fleet", beta: "BETA · v0.2", auto: "Updated automatically every month when Statistics Denmark publishes new figures.", updated: "Last updated", title: "EV Adaptation model Denmark", subtitle: "Monthly forecast from Statistics Denmark data",
     vintage: "Data up to", bev_now: "Electric cars in the fleet now", expected_1m: "1 million electric cars expected",
     since: "since", of_way: "of the way to 1 million", left: "to go", kpis: "Key figures", milestones: "Milestones",
     ms_note: "Median and 90% interval. Change against last month's forecast.",
@@ -48,12 +82,15 @@ const T = {
     c3: "Electric cars' share of sales and of the fleet",
     c3_note: "Sales switch fast; the fleet follows slowly because only a small part of the cars is replaced each year. Actual sales shown as a 12-month average.",
     table: "Show numbers as a table", how: "How the forecast works",
+    suggest_text: "Do you have a suggestion for the tool, for example other vehicles, milestones or errors?", suggest_link: "Send a suggestion (anonymous, no login)",
     how_text: "The size of the fleet follows the number of adults and a saturation curve for cars per adult. New cars are split by fuel with an S-curve for the electric share of sales, with a ceiling near 97%. Petrol and diesel cars leave the fleet faster as no new ones are added and the remaining cars get older. Used electric cars are imported in proportion to new electric-car sales. All figures are medians of 500 simulated paths.",
     source: "Source", local: "Local preview, not published.",
     fuel: { BEV: "Electric", PHEV: "Plug-in hybrid", petrol: "Petrol", diesel: "Diesel" },
     k_sales_m: "Electric share of sales in", k_fleet: "Electric share of the fleet", k_petrol: "Petrol cars", k_diesel: "Diesel cars",
     ms: { bev_1m: "1 million electric cars", bev_above_petrol: "More electric than petrol cars", bev_half_fleet: "Half the fleet electric",
-          diesel_below_100k: "Fewer than 100,000 diesel cars", plugin_90pct_fleet: "90% of the fleet electric or plug-in hybrid" },
+          diesel_below_100k: "Fewer than 100,000 diesel cars", plugin_90pct_fleet: "90% of the fleet electric or plug-in hybrid",
+          van_bev_100k: "100,000 electric vans", van_bev_above_diesel: "More electric than diesel vans",
+          van_bev_half_fleet: "Half the van fleet electric", van_diesel_below_100k: "Fewer than 100,000 diesel vans" },
     p_by: "Share of simulated paths before 2041", reached: "Reached", reached_note: "actual count", after: "after", later: "later", earlier: "earlier", same: "unchanged", months: "months", month: "month",
     vs_fc: "vs last forecast", no_prev: "first month in the archive", methods: "Methods note (PDF)", forecast: "Forecast", actual: "Actual",
     share_sales: "Share of sales", share_fleet: "Share of the fleet",
@@ -73,12 +110,62 @@ const T = {
          reg_bev_2026: "Registration tax, electric car 2026 (DKK)", owner_ice: "Ownership tax, petrol car (DKK/year)",
          owner_bev: "Ownership tax, electric car (DKK/year)", el_tax: "Electricity tax on charging (DKK/kWh)",
          grid_g_per_kWh: "Grid CO2 (g/kWh), illustration", life: "Car life (years)" },
+    tabs: { car: "Cars", van: "Vans", heavy: "Lorries and tractors" },
+    k_fuel: { petrol: "Petrol cars", diesel: "Diesel cars" },
+    loaderr: "Could not load data",
+    v_title: "CO2 from electric vans",
+    v_note: "An illustration: how much less CO2 is emitted because electric vans are driven instead of diesel vans with the same mileage. Up to the last full year the actual number of electric vans is used, then the forecast median. The interval shows only the uncertainty about the number of electric vans, not about driving or consumption. Driving is the average for all vans on Danish roads and is assumed to apply to electric vans. Diesel use per km is a provisional assumption, to be replaced by the emission inventory's figure.",
+    v_caveat: "Grid CO2 is a simple annual average from Energinet and held at the latest year in the forecast. No behaviour: fewer electric vans would not necessarily mean as many more diesel vans. Tailpipe and power generation only; not vehicle and battery production.",
+    v_y: "Estimated CO2 difference in", v_cum: "Total", v_fc: "Forecast", v_tail: "Tailpipe (diesel avoided)", v_net: "net of grid CO2",
+    vp: { km: "Driving per van (km/year)", l_per_100km: "Diesel van: litres per 100 km (provisional)", co2_per_l: "CO2 per litre of diesel (kg)",
+          kwh_per_km: "Electric van: kWh per km", grid_g_per_kWh: "Grid CO2 (g/kWh), forecast" },
+    cls: {
+      van: {
+        kicker: "Electric vans in the Danish van fleet", bev_now: "Electric vans in the fleet now", expected_1m: "100,000 electric vans expected",
+        of_way: "of the way to 100,000", mio: "100,000", share_fleet: "Share of the van fleet",
+        k_sales_m: "Electric share of van sales in", k_fleet: "Electric share of the van fleet",
+        k_fuel: { diesel: "Diesel vans", other: "Petrol and other vans" },
+        fuel: { BEV: "Electric vans", diesel: "Diesel", other: "Petrol and other" },
+        c1: "The van fleet by fuel", c2: "Number of electric vans, with uncertainty", c2_note: "Median with 80% interval. Dashed line: 100,000.",
+        c3: "Electric vans' share of sales and of the van fleet",
+        c3_note: "Sales switch fast; the van fleet follows slowly. Actual sales shown as a 12-month average.",
+        how_text: "The size of the van fleet follows a damped trend in the stock. New vans are split into electric, diesel and other fuels with an S-curve for the electric share of sales, with a ceiling near 95% (the EU requires zero-emission new vans from 2035). Diesel and other vans leave the fleet at their latest exit rate. Net additions of used or converted electric vans are set in proportion to new electric-van sales. The intervals hold under the model's assumptions, in particular the ceiling on the electric share of sales. Leased vans are included because the register counts the user. All figures are medians of 500 simulated paths.",
+      },
+      heavy: {
+        kicker: "Electric lorries and road tractors in Denmark", subtitle: "Monthly figures from Statistics Denmark", bev_now: "Electric lorries and tractors now", expected_1m: "Electric share of new, last 12 months",
+        c1: "Electric lorries and road tractors", c1_note: "Actual stock. No forecast: the series start in 2021, too few years to test one.",
+        c3: "Electric share of new lorries and tractors", c3_note: "12-month average of new registrations.",
+        k_lorry: "Lorries", k_tractor: "Tractors", k_s_lorry: "Electric share of new lorries, 12 months", k_s_tractor: "Electric share of new tractors, 12 months",
+        k_b_lorry: "Electric lorries", k_b_tractor: "Electric tractors", all_lorry: "All lorries", all_tractor: "All tractors",
+        how: "About the figures",
+        how_text: "Actual figures from Statistics Denmark only (lorries and road tractors, all uses). Leased vehicles are included because the register counts the user. There is no forecast because the series only go back to 2021.",
+      },
+    },
   },
 };
 let lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("evlang") || "da";
 if (!T[lang]) lang = "da";
 let D = null;
-const FUELS_STACK = ["BEV", "PHEV", "petrol", "diesel"];
+/* suggestion form (Microsoft Forms, DTU account; answers are private to the author). Empty = hidden. */
+const SUGGEST_URL = "";
+/* vehicle classes: one JSON each (src/export.py for cars, src/export_vehicles.py for vans and heavy) */
+const CFG = {
+  car: { data: "data/forecast.json", stack: ["BEV", "PHEV", "petrol", "diesel"], all: ["BEV", "PHEV", "petrol", "diesel", "other"],
+         goal: 1e6, goalKey: "bev_1m", kpiFuels: ["petrol", "diesel"] },
+  van: { data: "data/van/forecast.json", stack: ["BEV", "diesel", "other"], all: ["BEV", "diesel", "other"],
+         goal: 1e5, goalKey: "van_bev_100k", kpiFuels: ["diesel", "other"] },
+  heavy: { data: "data/heavy.json" },
+};
+let type = new URLSearchParams(location.search).get("type") || "car";
+if (!CFG[type]) type = "car";
+const DATA = {};
+const ST = () => CFG[type].stack;
+/* translations with the current class's overrides */
+function tt() {
+  const b = T[lang], o = (b.cls && b.cls[type]) || {};
+  return { ...b, ...o, fuel: { ...b.fuel, ...(o.fuel || {}) }, k_fuel: { ...b.k_fuel, ...(o.k_fuel || {}) } };
+}
+const yfmtAuto = (ymax) => (y) => ymax < 1.5e6 ? fmt(y) : (y / 1e6).toLocaleString(loc()) + (lang === "da" ? " mio." : "M");
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const loc = () => (lang === "da" ? "da-DK" : "en-GB");
 const nf = () => new Intl.NumberFormat(loc());
@@ -90,7 +177,7 @@ const midx = (m) => +m.slice(0, 4) * 12 + (+m.slice(5, 7) - 1);
 
 /* year-over-year change: arrow + sign + value, green up / red down, so colour is never alone */
 function yoy(cur, prev, prevMonth, kind = "count") {
-  const t = T[lang], d = cur - prev;
+  const t = tt(), d = cur - prev;
   const eps = kind === "share" ? 0.00005 : 0.5;
   const cls = Math.abs(d) < eps ? "flat" : d > 0 ? "up" : "down";
   const arrow = cls === "up" ? "▲" : cls === "down" ? "▼" : "●";
@@ -101,7 +188,7 @@ function yoy(cur, prev, prevMonth, kind = "count") {
 }
 /* milestone dates: change in months vs last month's forecast (neutral colour) */
 function mdelta(cur, prev) {
-  const t = T[lang];
+  const t = tt();
   if (!prev) return `<span class="delta flat">${t.no_prev}</span>`;
   if (!prev.median && !cur.median) return `<span class="delta flat">● ${t.same}</span> ${t.vs_fc}`;
   if (!prev.median || !cur.median) return "";
@@ -121,9 +208,22 @@ function spark(arr, color) {
     <circle cx="${last[0]}" cy="${last[1]}" r="3" fill="${color}"/></svg>`;
 }
 
+function tabs() {
+  const t = tt(), q = new URLSearchParams(location.search);
+  document.getElementById("tabs").innerHTML = Object.keys(CFG).map((k) => { q.set("type", k);
+    return `<a href="?${q}" data-type="${k}" ${k === type ? 'aria-current="page"' : ""}>${t.tabs[k]}</a>`; }).join("");
+}
+function show(id, on) { const el = document.getElementById(id); if (el) el.hidden = !on; }
 function render() {
-  const t = T[lang], o = D.observed, h = D.headline;
+  const t = tt();
   document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => { const k = el.dataset.i18n; if (typeof t[k] === "string") el.textContent = t[k]; });
+  tabs();
+  if (SUGGEST_URL) { document.getElementById("suggest-link").href = SUGGEST_URL; show("suggest", true); }
+  if (!D) return;
+  const heavy = type === "heavy";
+  ["ms-sec", "c2-sec", "progress-aria"].forEach((id) => show(id, !heavy));
+  if (heavy) { show("fiscal", false); show("vco2", false); }
   document.querySelectorAll("[data-i18n]").forEach((el) => { const k = el.dataset.i18n; if (typeof t[k] === "string") el.textContent = t[k]; });
   document.getElementById("lang").textContent = t.lang;
   document.title = `${t.title} ${t.beta} – ${t.kicker.toLowerCase()}`;
@@ -132,34 +232,36 @@ function render() {
   const gd = new Date(D.generated);
   document.getElementById("updated").textContent = gd.toLocaleDateString(loc(), { day: "numeric", month: "long", year: "numeric" });
   document.getElementById("cyear").textContent = gd.getFullYear();
+  if (heavy) { renderHeavy(); return; }
+  const o = D.observed, h = D.headline, cfg = CFG[type];
 
   const n = o.months.length, i = n - 1, j = n - 13, pm = o.months[j];
-  const tot = (k) => FUELS_STACK.reduce((a, f) => a + o[f][k], 0) + o.other[k];
+  const tot = (k) => cfg.all.reduce((a, f) => a + o[f][k], 0);
   const fleetShare = (k) => o.BEV[k] / tot(k), salesShare = (k) => o.sales_BEV[k] / o.sales_total[k];
 
   document.getElementById("bev-now").textContent = fmt(o.BEV[i]);
   document.getElementById("bev-delta").innerHTML = yoy(o.BEV[i], o.BEV[j], pm);
-  const m1 = D.milestones.bev_1m;
+  const m1 = D.milestones[cfg.goalKey];
   document.getElementById("m1m").textContent = m1.observed ? `${t.reached} ${mlabel(m1.median)}` : mlabel(m1.median);
   document.getElementById("m1m-band").textContent = m1.observed ? t.reached_note : `${mlabel(m1.q05)} – ${mlabel(m1.q95)}`;
-  const share1m = Math.min(o.BEV[i] / 1e6, 1);
+  const share1m = Math.min(o.BEV[i] / cfg.goal, 1);
   document.getElementById("progress-fill").style.width = (100 * share1m).toFixed(1) + "%";
   document.getElementById("progress-pct").textContent = `${pct(share1m)} ${t.of_way}`;
-  document.getElementById("progress-left").textContent = `${fmt(h.to_1m)} ${t.left}`;
+  document.getElementById("progress-left").textContent = `${fmt(h.to_goal ?? h.to_1m)} ${t.left}`;
   document.getElementById("progress-aria").setAttribute("aria-label", `${pct(share1m)} ${t.of_way}`);
 
   const last = (f, k = 25) => Array.from({ length: k }, (_, q) => f(n - k + q));
   const kp = [
     [`${t.k_sales_m} ${mlabel(o.months[i])}`, pct(salesShare(i)), yoy(salesShare(i), salesShare(j), pm, "share"), last(salesShare), css("--salesshare")],
     [t.k_fleet, pct(fleetShare(i), 1), yoy(fleetShare(i), fleetShare(j), pm, "share"), last(fleetShare), css("--BEV")],
-    [t.k_petrol, fmt(o.petrol[i]), yoy(o.petrol[i], o.petrol[j], pm), last((k) => o.petrol[k]), css("--petrol")],
-    [t.k_diesel, fmt(o.diesel[i]), yoy(o.diesel[i], o.diesel[j], pm), last((k) => o.diesel[k]), css("--diesel")],
+    ...cfg.kpiFuels.map((f) => [t.k_fuel[f], fmt(o[f][i]), yoy(o[f][i], o[f][j], pm), last((k) => o[f][k]), css("--" + f)]),
   ];
   document.getElementById("kpis").innerHTML = kp.map(([l, v, d, s, c]) =>
     `<div class="kpi" style="--c:${c}"><p class="label">${l}</p><p class="v">${v}</p>${spark(s, c)}<p class="muted">${d}</p></div>`).join("");
 
   const pmil = D.previous ? D.previous.milestones : {};
-  const mcol = { bev_1m: "--BEV", bev_above_petrol: "--petrol", bev_half_fleet: "--BEV", diesel_below_100k: "--diesel", plugin_90pct_fleet: "--PHEV" };
+  const mcol = { bev_1m: "--BEV", bev_above_petrol: "--petrol", bev_half_fleet: "--BEV", diesel_below_100k: "--diesel", plugin_90pct_fleet: "--PHEV",
+                 van_bev_100k: "--BEV", van_bev_above_diesel: "--diesel", van_bev_half_fleet: "--BEV", van_diesel_below_100k: "--diesel" };
   document.getElementById("milestones").innerHTML = Object.entries(D.milestones).map(([k, v]) => {
     if (v.observed) return `<div class="tile" style="--c:${css(mcol[k] || "--BEV")}"><p class="label">${t.ms[k] || k}</p><p class="v">${t.reached} ${mlabel(v.median)}</p>
       <p class="muted">${t.reached_note}</p></div>`;
@@ -168,7 +270,7 @@ function render() {
       <p class="muted">${band}</p><p class="muted">${t.p_by}: ${pct(v.p_by_horizon)}</p><p class="muted">${mdelta(v, pmil[k])}</p></div>`;
   }).join("");
 
-  chartStack(); chartBEV(); chartShares(); table(); fiscal();
+  chartStack(); chartBEV(); chartShares(); table(); fiscal(); vanCO2();
 }
 
 /* ---------- SVG helpers ---------- */
@@ -183,7 +285,8 @@ function axes(s, x0, x1, yTicks, yfmt) {
   yTicks.forEach((y) => { g += `<line x1="${M.l}" x2="${W - M.r}" y1="${s.sy(y)}" y2="${s.sy(y)}"/>`; });
   g += `</g><g class="axis">`;
   yTicks.forEach((y) => { g += `<text x="${M.l - 8}" y="${s.sy(y) + 4}" text-anchor="end">${yfmt(y)}</text>`; });
-  for (let yr = Math.ceil(x0 / 12 / 4) * 4; yr * 12 <= x1; yr += 4) {
+  const ys = (x1 - x0) / 12 < 10 ? 1 : 4;
+  for (let yr = Math.ceil(x0 / 12 / ys) * ys; yr * 12 <= x1; yr += ys) {
     const x = s.sx(yr * 12);
     g += `<line x1="${x}" x2="${x}" y1="${H - M.b}" y2="${H - M.b + 5}"/><text x="${x}" y="${H - M.b + 20}" text-anchor="middle">${yr}</text>`;
   }
@@ -192,6 +295,7 @@ function axes(s, x0, x1, yTicks, yfmt) {
 }
 const path = (pts) => pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
 function niceTicks(max, n = 5) {
+  if (!(max > 0) || !Number.isFinite(max)) max = 1;     // zero inputs (e.g. km = 0) must not hang the page
   const raw = max / n, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((s) => s >= raw);
   const out = []; for (let v = 0; v <= max + 1e-9; v += step) out.push(v); return out;
 }
@@ -225,14 +329,14 @@ function series() {
 
 /* ---------- charts ---------- */
 function chartStack() {
-  const t = T[lang], { months, nObs, val } = series();
+  const t = tt(), { months, nObs, val } = series();
   const x0 = midx(months[0]), x1 = midx(months[months.length - 1]);
-  const v = Object.fromEntries(FUELS_STACK.map((f) => [f, val(f)]));
-  const cum = months.map((_, i) => { let c = 0; return FUELS_STACK.map((f) => (c += v[f][i])); });
+  const v = Object.fromEntries(ST().map((f) => [f, val(f)]));
+  const cum = months.map((_, i) => { let c = 0; return ST().map((f) => (c += v[f][i])); });
   const ymax = Math.max(...cum.map((c) => c[c.length - 1])) * 1.05;
   const s = scales(x0, x1, 0, ymax), ticks = niceTicks(ymax);
-  let g = axes(s, x0, x1, ticks, (y) => (y / 1e6).toLocaleString(lang === "da" ? "da-DK" : "en-GB") + (lang === "da" ? " mio." : "M"));
-  FUELS_STACK.forEach((f, k) => {
+  let g = axes(s, x0, x1, ticks, yfmtAuto(ymax));
+  ST().forEach((f, k) => {
     const top = months.map((m, i) => [s.sx(midx(m)), s.sy(cum[i][k])]);
     const bot = months.map((m, i) => [s.sx(midx(m)), s.sy(k ? cum[i][k - 1] : 0)]).reverse();
     g += `<path d="${path(top.concat(bot))}Z" fill="${css("--" + f)}" stroke="${css("--surface")}" stroke-width="2"/>`;
@@ -243,24 +347,24 @@ function chartStack() {
         <line class="cross" y1="${M.t}" y2="${H - M.b}" stroke="${css("--ink")}" style="display:none"/>`;
   const el = document.getElementById("chart1");
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t.c1}">${g}</svg>`;
-  legend("legend1", FUELS_STACK.map((f) => [css("--" + f), t.fuel[f]]));
-  hover(el, s, months, (i) => FUELS_STACK.slice().reverse().map((f) => [css("--" + f), t.fuel[f], fmt(v[f][i])]).concat(
+  legend("legend1", ST().map((f) => [css("--" + f), t.fuel[f]]));
+  hover(el, s, months, (i) => ST().slice().reverse().map((f) => [css("--" + f), t.fuel[f], fmt(v[f][i])]).concat(
     [["transparent", i >= nObs ? t.forecast : t.actual, ""]]));
 }
 
 function chartBEV() {
-  const t = T[lang], o = D.observed, f = D.forecast, { months, nObs } = series();
-  const start = months.indexOf("2018-01"), ms = months.slice(start);
+  const t = tt(), o = D.observed, f = D.forecast, { months, nObs } = series();
+  const start = Math.max(0, months.indexOf("2018-01")), ms = months.slice(start), goal = CFG[type].goal;
   const x0 = midx(ms[0]), x1 = midx(ms[ms.length - 1]);
-  const ymax = Math.max(...f.BEV.q90) * 1.05, s = scales(x0, x1, 0, ymax);
-  let g = axes(s, x0, x1, niceTicks(ymax), (y) => (y / 1e6).toLocaleString(lang === "da" ? "da-DK" : "en-GB") + (lang === "da" ? " mio." : "M"));
+  const ymax = Math.max(...f.BEV.q90, goal) * 1.05, s = scales(x0, x1, 0, ymax);
+  let g = axes(s, x0, x1, niceTicks(ymax), yfmtAuto(ymax));
   const fx = f.months.map((m) => s.sx(midx(m)));
   const lastObs = [s.sx(midx(o.months[nObs - 1])), s.sy(o.BEV[nObs - 1])];
   const up = [lastObs].concat(fx.map((x, i) => [x, s.sy(f.BEV.q90[i])]));
   const lo = [lastObs].concat(fx.map((x, i) => [x, s.sy(f.BEV.q10[i])])).reverse();
   g += `<path d="${path(up.concat(lo))}Z" fill="${css("--fan")}" stroke="none"/>`;
-  g += `<line x1="${M.l}" x2="${W - M.r}" y1="${s.sy(1e6)}" y2="${s.sy(1e6)}" stroke="${css("--muted")}" stroke-dasharray="6 5"/>
-        <text x="${M.l + 6}" y="${s.sy(1e6) - 6}">${t.mio}</text>`;
+  g += `<line x1="${M.l}" x2="${W - M.r}" y1="${s.sy(goal)}" y2="${s.sy(goal)}" stroke="${css("--muted")}" stroke-dasharray="6 5"/>
+        <text x="${M.l + 6}" y="${s.sy(goal) - 6}">${t.mio}</text>`;
   const obsPts = o.months.slice(start).map((m, i) => [s.sx(midx(m)), s.sy(o.BEV[start + i])]);
   g += `<path d="${path(obsPts)}" fill="none" stroke="${css("--BEV")}" stroke-width="2.5"/>`;
   g += `<path d="${path([lastObs].concat(fx.map((x, i) => [x, s.sy(f.BEV.q50[i])])))}" fill="none" stroke="${css("--BEV")}" stroke-width="2" stroke-dasharray="7 4"/>`;
@@ -276,11 +380,11 @@ function chartBEV() {
 }
 
 function chartShares() {
-  const t = T[lang], o = D.observed, f = D.forecast, { months, nObs } = series();
-  const start = months.indexOf("2016-01"), ms = months.slice(start);
+  const t = tt(), o = D.observed, f = D.forecast, { months, nObs } = series();
+  const start = Math.max(0, months.indexOf("2016-01")), ms = months.slice(start);
   const x0 = midx(ms[0]), x1 = midx(ms[ms.length - 1]), s = scales(x0, x1, 0, 1);
   let g = axes(s, x0, x1, [0, .25, .5, .75, 1], (y) => pct(y));
-  const tot = o.months.map((_, i) => FUELS_STACK.reduce((a, fu) => a + o[fu][i], 0) + o.other[i]);
+  const tot = o.months.map((_, i) => CFG[type].all.reduce((a, fu) => a + o[fu][i], 0));
   const fleetObs = o.BEV.map((b, i) => b / tot[i]);
   const roll = o.sales_BEV.map((_, i) => { const a = Math.max(0, i - 11); let b = 0, n = 0;
     for (let k = a; k <= i; k++) { b += o.sales_BEV[k]; n += o.sales_total[k]; } return b / n; });   // display only
@@ -311,15 +415,127 @@ function chartShares() {
 }
 
 function table() {
-  const t = T[lang], { months, nObs, val } = series();
-  const v = Object.fromEntries(FUELS_STACK.map((f) => [f, val(f)]));
+  const t = tt(), { months, nObs, val } = series();
+  const v = Object.fromEntries(ST().map((f) => [f, val(f)]));
   // stock on 1 January = end of December of the year before
   const rows = months.map((m, i) => [m, i]).filter(([m]) => m.endsWith("-12"));
-  document.getElementById("table").innerHTML = `<table><thead><tr><th>${t.year}</th>${FUELS_STACK.map((f) => `<th>${t.fuel[f]}</th>`).join("")}</tr></thead><tbody>` +
-    rows.map(([m, i]) => `<tr><td>${+m.slice(0, 4) + 1}${i >= nObs ? ` (${t.fc})` : ""}</td>${FUELS_STACK.map((f) => `<td>${fmt(v[f][i])}</td>`).join("")}</tr>`).join("") +
+  document.getElementById("table").innerHTML = `<table><thead><tr><th>${t.year}</th>${ST().map((f) => `<th>${t.fuel[f]}</th>`).join("")}</tr></thead><tbody>` +
+    rows.map(([m, i]) => `<tr><td>${+m.slice(0, 4) + 1}${i >= nObs ? ` (${t.fc})` : ""}</td>${ST().map((f) => `<td>${fmt(v[f][i])}</td>`).join("")}</tr>`).join("") +
     `</tbody></table>`;
 }
 
+
+/* ---------- lorries and road tractors: observed only ---------- */
+const roll12 = (x, k) => { let b = 0, n = 0; for (let q = Math.max(0, k - 11); q <= k; q++) { b += x.sales_BEV[q]; n += x.sales_total[q]; } return n ? b / n : 0; };
+function lineChart(id, legendId, months, ser, ymax, yfmt, label) {
+  const x0 = midx(months[0]), x1 = midx(months[months.length - 1]), s = scales(x0, x1, 0, ymax);
+  let g = axes(s, x0, x1, niceTicks(ymax), yfmt);
+  ser.forEach(([c, , arr]) => { g += `<path d="${path(months.map((m, k) => [s.sx(midx(m)), s.sy(arr[k])]))}" fill="none" stroke="${c}" stroke-width="2.5"/>`; });
+  g += `<line class="cross" y1="${M.t}" y2="${H - M.b}" stroke="${css("--ink")}" style="display:none"/>`;
+  const el = document.getElementById(id);
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">${g}</svg>`;
+  legend(legendId, ser.map(([c, l]) => [c, l]));
+  hover(el, s, months, (k) => ser.map(([c, l, arr, f]) => [c, l, f(arr[k])]));
+}
+function renderHeavy() {
+  const t = tt(), L = D.lorry, R = D.tractor, months = D.months;
+  const n = months.length, i = n - 1, j = n - 13, pm = months[j];
+  const cL = css("--BEV"), cR = css("--salesshare");
+  document.getElementById("bev-now").textContent = fmt(L.BEV[i] + R.BEV[i]);
+  document.getElementById("bev-delta").innerHTML = yoy(L.BEV[i] + R.BEV[i], L.BEV[j] + R.BEV[j], pm);
+  const both = { sales_BEV: L.sales_BEV.map((v, k) => v + R.sales_BEV[k]), sales_total: L.sales_total.map((v, k) => v + R.sales_total[k]) };
+  document.getElementById("m1m").textContent = pct(roll12(both, i));
+  document.getElementById("m1m-band").textContent = `${t.k_lorry} ${pct(roll12(L, i))} · ${t.k_tractor} ${pct(roll12(R, i))}`;
+  const last = (f, k = 25) => Array.from({ length: k }, (_, q) => f(n - k + q));
+  const sL = (k) => roll12(L, k), sR = (k) => roll12(R, k);
+  const kp = [
+    [t.k_s_lorry, pct(sL(i)), yoy(sL(i), sL(j), pm, "share"), last(sL), cL],
+    [t.k_s_tractor, pct(sR(i)), yoy(sR(i), sR(j), pm, "share"), last(sR), cR],
+    [t.k_b_lorry, fmt(L.BEV[i]), yoy(L.BEV[i], L.BEV[j], pm), last((k) => L.BEV[k]), cL],
+    [t.k_b_tractor, fmt(R.BEV[i]), yoy(R.BEV[i], R.BEV[j], pm), last((k) => R.BEV[k]), cR],
+  ];
+  document.getElementById("kpis").innerHTML = kp.map(([l, v, d, s, c]) =>
+    `<div class="kpi" style="--c:${c}"><p class="label">${l}</p><p class="v">${v}</p>${spark(s, c)}<p class="muted">${d}</p></div>`).join("");
+  const ymax1 = Math.max(...L.BEV, ...R.BEV) * 1.1;
+  lineChart("chart1", "legend1", months, [[cL, t.k_b_lorry, L.BEV, fmt], [cR, t.k_b_tractor, R.BEV, fmt]], ymax1, fmt, t.c1);
+  const m12 = months.slice(11);                           // full 12-month windows only (series start 2021-01)
+  const shL = m12.map((_, k) => sL(k + 11)), shR = m12.map((_, k) => sR(k + 11));
+  const ymax3 = Math.min(1, Math.max(...shL, ...shR) * 1.15);
+  lineChart("chart3", "legend3", m12, [[cL, t.k_lorry, shL, (v) => pct(v, 1)], [cR, t.k_tractor, shR, (v) => pct(v, 1)]], ymax3, (y) => pct(y), t.c3);
+  const rows = months.map((m, k) => [m, k]).filter(([m]) => m.endsWith("-12"));
+  if (!months[i].endsWith("-12")) rows.push([months[i], i]);
+  const hd = [t.k_b_lorry, t.all_lorry, t.k_b_tractor, t.all_tractor];
+  const all = (x, k) => x.BEV[k] + x.diesel[k] + x.other[k];
+  document.getElementById("table").innerHTML = `<table><thead><tr><th></th>${hd.map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>` +
+    rows.map(([m, k]) => `<tr><td>${m.endsWith("-12") ? `${t.year} ${+m.slice(0, 4) + 1}` : mlabel(m)}</td><td>${fmt(L.BEV[k])}</td><td>${fmt(all(L, k))}</td><td>${fmt(R.BEV[k])}</td><td>${fmt(all(R, k))}</td></tr>`).join("") +
+    `</tbody></table>`;
+}
+
+/* ---------- van CO2 (CO2 only; inputs from src/export_vehicles.py co2_block) ---------- */
+const VKEYS = ["km", "l_per_100km", "co2_per_l", "kwh_per_km", "grid_g_per_kWh"];
+let VP = null;
+const vanT = (p, g) => { const tail = p.km * p.l_per_100km / 100 * p.co2_per_l / 1000; return { tail, net: tail - p.km * p.kwh_per_km * g / 1e6 }; };
+function vanCO2() {
+  const C = D.co2, sec = document.getElementById("vco2");
+  if (!C) { sec.hidden = true; return; }
+  sec.hidden = false;
+  if (!VP) VP = { ...C.defaults };
+  const t = tt(), form = document.getElementById("vparams");
+  if (form.dataset.lang !== lang) {
+    form.innerHTML = VKEYS.map((k) => `<label title="${(C.sources[k] || "").replace(/"/g, "'")}">${t.vp[k]}
+      <input type="number" name="${k}" step="any" value="${VP[k] ?? ""}"></label>`).join("");
+    form.dataset.lang = lang;
+  }
+  const ob = C.observed, fc = C.forecast;
+  const obs = ob.years.map((y, k) => { const e = vanT(VP, ob.grid[k] ?? VP.grid_g_per_kWh); return { y, tail: ob.stock[k] * e.tail / 1e3, net: ob.stock[k] * e.net / 1e3, obs: true }; });
+  const e = vanT(VP, VP.grid_g_per_kWh);
+  const fcs = fc.years.map((y, k) => ({ y, tail: fc.q50[k] * e.tail / 1e3, lo: fc.q05[k] * e.tail / 1e3, hi: fc.q95[k] * e.tail / 1e3, net: fc.q50[k] * e.net / 1e3, obs: false }));
+  const last = obs[obs.length - 1], cum = obs.reduce((a, x) => a + x.tail, 0);
+  const at = (y) => fcs.find((x) => x.y === y);
+  const kt = (x) => `${fmt(x)} ${t.kt}`;
+  const tiles = [
+    [`${t.v_y} ${last.y}`, kt(last.tail), `${kt(last.net)} ${t.v_net}`, ""],
+    [`${t.v_cum} ${obs[0].y}–${last.y}`, kt(cum), "", ""],
+    ...[2030, 2040].filter(at).map((y) => { const x = at(y); return [`${t.v_fc} ${y}`, kt(x.tail), `${fmt(x.lo)}–${fmt(x.hi)} · ${kt(x.net)} ${t.v_net}`, "scn"]; }),
+  ];
+  document.getElementById("vtiles").innerHTML = tiles.map(([l, v, s2, c]) =>
+    `<div class="ftile ${c}"><p class="label">${l}</p><p class="v">${v}</p><p class="muted">${s2}</p></div>`).join("");
+  const all = obs.concat(fcs), cB = css("--BEV");
+  const ymax = Math.max(1e-9, ...all.map((x) => x.hi || x.tail)) * 1.08;
+  const x0 = all[0].y - 0.6, x1 = all[all.length - 1].y + 0.6;
+  const sx = (x) => M.l + (x - x0) / (x1 - x0) * (W - M.l - M.r), sy = (y) => H - M.b - y / ymax * (H - M.t - M.b);
+  const bw = (sx(1) - sx(0)) * 0.7;
+  let g = `<g class="grid">` + niceTicks(ymax).map((v) => `<line x1="${M.l}" x2="${W - M.r}" y1="${sy(v)}" y2="${sy(v)}"/>`).join("") + `</g><g class="axis">`;
+  g += niceTicks(ymax).map((v) => `<text x="${M.l - 8}" y="${sy(v) + 4}" text-anchor="end">${fmt(v)}</text>`).join("");
+  all.forEach((d) => { if (d.y % 5 === 0) g += `<text x="${sx(d.y)}" y="${H - M.b + 20}" text-anchor="middle">${d.y}</text>`; });
+  g += `<line x1="${M.l}" x2="${W - M.r}" y1="${H - M.b}" y2="${H - M.b}"/></g><text x="${M.l}" y="${M.t - 2}" style="font-size:12px">${t.kt}</text>`;
+  all.forEach((d, k) => {
+    g += `<rect class="vb" data-k="${k}" x="${sx(d.y) - bw / 2}" y="${sy(d.tail)}" width="${bw}" height="${H - M.b - sy(d.tail)}" fill="${cB}" opacity="${d.obs ? 1 : 0.45}" rx="2"/>`;
+    if (!d.obs) g += `<line x1="${sx(d.y)}" x2="${sx(d.y)}" y1="${sy(d.lo)}" y2="${sy(d.hi)}" stroke="${css("--ink")}" stroke-width="1.2" opacity=".6"/>`;
+  });
+  const xs = (sx(last.y) + sx(fcs[0].y)) / 2;
+  g += `<line x1="${xs}" x2="${xs}" y1="${M.t}" y2="${H - M.b}" stroke="${css("--ink")}" stroke-dasharray="4 4"/>
+        <text x="${xs + 6}" y="${M.t + 14}" style="fill:${css("--ink")}">${t.forecast} →</text>`;
+  const el = document.getElementById("chartV");
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t.v_title}">${g}</svg>`;
+  legend("legendV", [[cB, t.v_tail]]);
+  const tip = document.getElementById("tip");
+  el.querySelectorAll(".vb").forEach((b) => {
+    b.addEventListener("pointermove", (ev) => {
+      const d = all[+b.dataset.k];
+      tip.innerHTML = `<strong>${d.y}</strong>${d.obs ? "" : ` (${t.fc})`}<div>${t.v_tail}: ${kt(d.tail)}</div><div>${kt(d.net)} ${t.v_net}</div>` +
+        (d.obs ? "" : `<div>90%: ${fmt(d.lo)}–${fmt(d.hi)} ${t.kt}</div>`);
+      tip.hidden = false;
+      tip.style.left = Math.min(ev.clientX + 14, window.innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = (ev.clientY + 14) + "px";
+    });
+    b.addEventListener("pointerleave", () => { tip.hidden = true; });
+  });
+}
+document.getElementById("vparams").addEventListener("input", (ev) => {
+  const k = ev.target.name, v = parseFloat(ev.target.value);
+  if (k && Number.isFinite(v) && v >= 0) { VP[k] = v; vanCO2(); }
+});
+document.getElementById("vreset").addEventListener("click", () => { VP = null; document.getElementById("vparams").dataset.lang = ""; vanCO2(); });
 
 /* ---------- tax revenue and CO2 (mirrors src/fiscal.py) ---------- */
 const PKEYS = ["km", "km_per_l", "kwh_per_km", "co2_per_l", "fuel_tax_petrol", "reg_ice", "reg_bev_obs",
@@ -359,7 +575,7 @@ function fiscal() {
   if (!F) { sec.hidden = true; return; }
   sec.hidden = false;
   if (!FP) FP = Object.fromEntries(PKEYS.map((k) => [k, F.defaults[k]]));
-  const t = T[lang];
+  const t = tt();
   const form = document.getElementById("fparams");
   if (form.dataset.lang !== lang) {
     form.innerHTML = PKEYS.map((k) => `<label title="${(F.sources[k] || "").replace(/"/g, "'")}">${t.p[k]}
@@ -390,7 +606,7 @@ function fiscal() {
 }
 
 function chartFiscal(r) {
-  const t = T[lang], cR = css("--tax-reg"), cU = css("--tax-run");
+  const t = tt(), cR = css("--tax-reg"), cU = css("--tax-run");
   const all = r.obs.map((x) => ({ y: x.y, reg: x.reg, run: x.run, obs: true }))
     .concat(r.scn.map((x) => ({ y: x.y, reg: x.reg, run: x.run, lo: x.q05, hi: x.q95, obs: false })));
   const ymax = Math.max(...all.map((x) => Math.max(x.reg + x.run, x.hi || 0))) * 1.08;
@@ -441,5 +657,25 @@ document.getElementById("freset").addEventListener("click", () => {
 });
 document.getElementById("lang").addEventListener("click", () => { lang = lang === "da" ? "en" : "da"; localStorage.setItem("evlang", lang); render(); });
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => D && render());
-fetch("data/forecast.json", { cache: "no-store" }).then((r) => r.json()).then((d) => { D = d; render(); })
-  .catch((e) => { document.querySelector("main").innerHTML = `<p>Could not load data/forecast.json: ${e}</p>`; });
+function load() {
+  const err = document.getElementById("loaderr"), want = type;
+  err.hidden = true;
+  const main = document.querySelector("main");
+  if (DATA[want]) { D = DATA[want]; main.classList.remove("is-loading"); render(); return; }
+  D = null; main.classList.add("is-loading"); render();
+  fetch(CFG[want].data, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((d) => { DATA[want] = d; if (type === want) { D = d; main.classList.remove("is-loading"); render(); } })
+    .catch((e) => { if (type !== want) return; err.textContent = `${tt().loaderr} (${CFG[want].data}): ${e.message}`; err.hidden = false; });
+}
+document.getElementById("tabs").addEventListener("click", (ev) => {
+  const a = ev.target.closest("a[data-type]");
+  if (!a || ev.metaKey || ev.ctrlKey) return;
+  ev.preventDefault();
+  if (a.dataset.type === type) return;
+  type = a.dataset.type;
+  history.pushState({ type }, "", a.getAttribute("href"));
+  load();
+});
+window.addEventListener("popstate", () => { const k = new URLSearchParams(location.search).get("type"); type = CFG[k] ? k : "car"; load(); });
+render();
+load();

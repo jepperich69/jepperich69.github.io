@@ -2,7 +2,7 @@
   --bg: #f6f8fa; --surface: #ffffff; --ink: #1d2125; --muted: #5e6770; --grid: #e3e7eb;
   --line: #c9ced3; --up: #1a7f37; --down: #c62828; --flat: #5e6770;
   /* Okabe-Ito, colourblind-safe: BEV blue, PHEV purple, petrol orange, diesel grey */
-  --BEV: #0072B2; --PHEV: #CC79A7; --petrol: #E69F00; --diesel: #6b6b6b; --fan: rgba(0,114,178,.18);
+  --BEV: #0072B2; --PHEV: #CC79A7; --petrol: #E69F00; --diesel: #6b6b6b; --other: #D55E00; --fan: rgba(0,114,178,.18);
   --fleetshare: #0072B2; --salesshare: #009E73; --tax-reg: #D55E00; --tax-run: #009E73;
   --band1: #063f63; --band2: #0b6b8a; --band-ink: #ffffff; --band-muted: #cfe6f2;
   --hero1: #eaf4fb; --hero2: #ffffff;
@@ -11,7 +11,7 @@
   :root {
     --bg: #111417; --surface: #1b1f23; --ink: #eceef0; --muted: #a4adb6; --grid: #2c3237;
     --line: #48515a; --up: #4cc26b; --down: #ff6b6b; --flat: #a4adb6;
-    --BEV: #56B4E9; --PHEV: #E3A0C8; --petrol: #F0B33A; --diesel: #9a9a9a; --fan: rgba(86,180,233,.22);
+    --BEV: #56B4E9; --PHEV: #E3A0C8; --petrol: #F0B33A; --diesel: #9a9a9a; --other: #F07F3C; --fan: rgba(86,180,233,.22);
     --fleetshare: #56B4E9; --salesshare: #3cc79c; --tax-reg: #F07F3C; --tax-run: #3cc79c;
     --band1: #082a40; --band2: #0b4a60; --band-ink: #f2f7fa; --band-muted: #a9cde0;
     --hero1: #16293a; --hero2: #1b1f23;
@@ -32,6 +32,16 @@ h1 { font-size: 1.8rem; margin: .1rem 0 0; letter-spacing: -.01em; }
 button#lang { border: 1px solid rgba(255,255,255,.45); background: transparent; color: var(--band-ink);
   border-radius: 999px; padding: .35rem .9rem; cursor: pointer; font: inherit; font-size: .9rem; }
 button#lang:hover { background: rgba(255,255,255,.12); }
+
+/* vehicle-class tabs */
+.tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; }
+.tabs a { color: var(--band-ink); text-decoration: none; font-size: .92rem; font-weight: 600; padding: .35rem .9rem;
+  border-radius: 999px; border: 1px solid rgba(255,255,255,.35); }
+.tabs a:hover { background: rgba(255,255,255,.12); }
+.tabs a[aria-current="page"] { background: var(--band-ink); color: var(--band1); border-color: var(--band-ink); }
+.tabs a:focus-visible { outline: 2px solid var(--band-ink); outline-offset: 2px; }
+.loaderr { color: var(--down); }
+main.is-loading > section { display: none; }
 
 h2 { font-size: 1.1rem; margin: 0 0 .25rem; }
 section > h2::before, .card > h2::before { content: ""; display: inline-block; width: .35rem; height: 1rem;
@@ -100,7 +110,7 @@ a { color: var(--BEV); }
 .pgrid input { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
   border-radius: 6px; padding: .3rem .45rem; width: 100%; font-variant-numeric: tabular-nums; }
 .pgrid input:focus { outline: 2px solid var(--BEV); outline-offset: 1px; }
-#freset { font: inherit; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 6px; padding: .3rem .8rem; cursor: pointer; }
+#freset, #vreset { font: inherit; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 6px; padding: .3rem .8rem; cursor: pointer; }
 
 table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; margin-top: .5rem; }
 th, td { text-align: right; padding: .25rem .5rem; border-bottom: 1px solid var(--grid); }

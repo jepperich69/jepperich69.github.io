@@ -51,6 +51,13 @@ T_REF = 2020.0
 ALL = ["BEV", "PHEV", "petrol", "diesel"]
 REST = ["PHEV", "diesel"]                  # modelled against petrol inside the remainder
 C_PRIOR = (0.97, 0.03, 0.80, 1.00)         # mean, sd, low, high
+# Vehicle classes (DESIGN.md, vans decisions 3-4). "car" is the original setup and the default.
+CLASSES = {
+    "car": {"panel": "fuel4_monthly.csv", "col": "fuel4", "fuels": ALL, "rest": REST, "base": "petrol",
+            "start": START, "c_prior": C_PRIOR, "out": "shares"},
+    "van": {"panel": "van_monthly.csv", "col": "fuel", "fuels": ["BEV", "diesel", "other"], "rest": ["diesel"],
+            "base": "other", "start": "2018-01", "c_prior": (0.95, 0.05, 0.70, 1.00), "out": "shares_van"},
+}
 
 
 # ---------------------------------------------------------------- data
@@ -78,15 +85,18 @@ def month_time(months) -> np.ndarray:
 
 
 def load_counts(path: Path = ROOT / "Data" / "panels" / "fuel4_monthly.csv", start: str = START,
-                end: str | None = None) -> dict:
-    """Monthly counts by fuel in [start, end]; raises on gaps, missing fuels or empty months."""
+                end: str | None = None, cls: str = "car") -> dict:
+    """Monthly counts by fuel in [start, end]; raises on gaps, missing fuels or empty months.
+    cls selects the fuel classes of CLASSES (default: passenger cars)."""
+    cf = CLASSES[cls]
+    ALL, REST, col = cf["fuels"], cf["rest"], cf["col"]     # noqa: N806 (shadow the car defaults)
     n = {}
     for r in csv.DictReader(path.open(encoding="utf-8")):
         m = r["month"]
-        if m >= start and (end is None or m <= end) and r["fuel4"] in ALL:
-            if r["fuel4"] in n.get(m, {}):
-                raise ValueError(f"duplicate row {m} {r['fuel4']}")
-            n.setdefault(m, {})[r["fuel4"]] = int(r["new_reg"])
+        if m >= start and (end is None or m <= end) and r[col] in ALL:
+            if r[col] in n.get(m, {}):
+                raise ValueError(f"duplicate row {m} {r[col]}")
+            n.setdefault(m, {})[r[col]] = int(float(r["new_reg"]))
     months = sorted(n)
     for a, b in zip(months, months[1:]):
         if _next_month(a) != b:
@@ -98,7 +108,7 @@ def load_counts(path: Path = ROOT / "Data" / "panels" / "fuel4_monthly.csv", sta
     nb, nn = N[:, 0], N[:, 1:].sum(1)
     yB = np.log((nb + 0.5) / (nn + 0.5))[:, None]
     VB = (1 / (nb + 0.5) + 1 / (nn + 0.5))[:, None, None]
-    ip, idx = ALL.index("petrol"), [ALL.index(f) for f in REST]
+    ip, idx = ALL.index(cf["base"]), [ALL.index(f) for f in REST]
     yR = np.log((N[:, idx] + 0.5) / (N[:, [ip]] + 0.5))
     VR = np.zeros((len(months), len(REST), len(REST))) + (1 / (N[:, ip] + 0.5))[:, None, None]
     VR[:, np.arange(len(REST)), np.arange(len(REST))] += 1 / (N[:, idx] + 0.5)
@@ -250,13 +260,13 @@ def forecast_rest(pr, mT, PT, X_future, rng) -> np.ndarray:
     Lc = np.linalg.cholesky(PT + 1e-12 * np.eye(K2))
     s = mT + np.einsum("nij,nj->ni", Lc, rng.standard_normal((n, K2)))
     a, b = s[:, :K], s[:, K:]
-    out = np.empty((n, len(X_future), 3))
+    out = np.empty((n, len(X_future), K + 1))
     for h, xh in enumerate(X_future):
         a = a + b + sl * rng.standard_normal((n, K))
         b = phi[:, None] * b + sd * rng.standard_normal((n, K))
         lg = a + np.einsum("nke,e->nk", g, xh)              # PHEV, diesel vs petrol
         lg = lg + np.asarray(pr["s_obs"]).reshape(n, -1) * rng.standard_normal((n, K))   # month noise
-        z = np.stack([lg[:, 0], np.zeros(n), lg[:, 1]], -1)
+        z = np.insert(lg, 1, 0.0, axis=1)                  # base fuel (petrol / other) at position 1
         z = z - z.max(-1, keepdims=True)
         e = np.exp(z)
         out[:, h] = e / e.sum(-1, keepdims=True)
@@ -284,12 +294,17 @@ def main(argv=None) -> int:
     ap.add_argument("--start", default=START)
     ap.add_argument("--panels", type=Path, default=ROOT / "Data" / "panels", help="panel folder (backtests)")
     ap.add_argument("--end", default=None, help="last month used (backtests), e.g. 2022-12")
-    ap.add_argument("--c-prior", type=float, nargs=2, default=C_PRIOR[:2], metavar=("MEAN", "SD"))
+    ap.add_argument("--c-prior", type=float, nargs=2, default=None, metavar=("MEAN", "SD"))
+    ap.add_argument("--class", dest="cls", default="car", choices=list(CLASSES))
     a = ap.parse_args(argv)
-    d = load_counts(a.panels / "fuel4_monthly.csv", start=a.start, end=a.end)
+    cf = CLASSES[a.cls]
+    ALL, REST = cf["fuels"], cf["rest"]                     # noqa: N806
+    start = a.start if a.start != START or a.cls == "car" else cf["start"]
+    d = load_counts(a.panels / cf["panel"], start=start, end=a.end, cls=a.cls)
     ev = load_events()
     X = dummies(d["months"], ev)
-    c_prior = (a.c_prior[0], a.c_prior[1], C_PRIOR[2], C_PRIOR[3])
+    cp = cf["c_prior"]
+    c_prior = (a.c_prior[0], a.c_prior[1], cp[2], cp[3]) if a.c_prior else cp
     # 0.99 and longer warmup: the 2024-12 backtest fit had 1 divergence at 0.95, then R-hat 1.0103
     mb = run(model_bev, d["t"], d["yB"], d["VB"], X, c_prior=c_prior, target_accept=0.99,
              warmup=2000, samples=1500)
@@ -332,8 +347,8 @@ def main(argv=None) -> int:
         return 1
     a.out.mkdir(parents=True, exist_ok=True)
     npz = {**{f"bev_{k}": v for k, v in pb.items()}, **{f"rest_{k}": v for k, v in pr.items()}}
-    _write_atomic(a.out / "shares.npz", lambda f: np.savez_compressed(f, **npz))
-    _write_atomic(a.out / "shares.json", lambda f: f.write_text(json.dumps(out, indent=2), "utf-8"))
+    _write_atomic(a.out / f"{cf['out']}.npz", lambda f: np.savez_compressed(f, **npz))
+    _write_atomic(a.out / f"{cf['out']}.json", lambda f: f.write_text(json.dumps(out, indent=2), "utf-8"))
     return 0
 
 

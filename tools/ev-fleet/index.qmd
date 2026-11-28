@@ -1,7 +1,7 @@
 ---
-title: "EV Adaptation model Denmark (BETA, version 0.1)"
-description: "Monthly forecast of battery-electric cars in the Danish car fleet, updated automatically from Statistics Denmark."
-subtitle: "Elbil-tælleren: electric cars in the Danish car fleet, monthly forecast from Statistics Denmark data"
+title: "EV Adaptation model Denmark (BETA, version 0.2)"
+description: "Monthly forecast of battery-electric cars and vans in Denmark, with observed figures for lorries and road tractors, updated automatically from Statistics Denmark."
+subtitle: "Elbil-tælleren: electric cars, vans, lorries and road tractors in Denmark, monthly from Statistics Denmark data"
 page-layout: full
 toc: false
 ---
@@ -14,7 +14,7 @@ toc: false
 </div>
 ```
 
-**Overview:** The EV Adaptation model (Danish: Elbil-tælleren) counts the battery-electric cars (BEVs) in the Danish passenger-car fleet and forecasts when the fleet reaches one million BEVs, later milestones, and the fleet composition to 2040. A small stock-flow model is refitted automatically every month when Statistics Denmark publishes new registration and stock figures (tables BIL51 and BIL52). The tool also shows the car tax revenue the state does not collect because BEVs replace petrol cars, and the CO2 this saves, with adjustable assumptions. The page is in Danish and English; switch language in the app header.
+**Overview:** The EV Adaptation model (Danish: Elbil-tælleren) counts the battery-electric cars (BEVs) in the Danish passenger-car fleet and forecasts when the fleet reaches one million BEVs, later milestones, and the fleet composition to 2040. A small stock-flow model is refitted automatically every month when Statistics Denmark publishes new registration and stock figures (tables BIL51 and BIL52). The tool also shows the car tax revenue the state does not collect because BEVs replace petrol cars, and the CO2 this saves, with adjustable assumptions. Since version 0.2 the tool also forecasts electric vans (with the CO2 they save) and shows the actual numbers of electric lorries and road tractors, in separate tabs; leased vehicles are included in all classes, because the register counts the user. The page is in Danish and English; switch language in the app header.
 
 This is a **beta version**. The forecast and the tax calculation are under development, and the methods note describes the model, its backtest and its limitations.
 

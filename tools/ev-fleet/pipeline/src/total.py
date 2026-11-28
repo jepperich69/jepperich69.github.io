@@ -108,11 +108,13 @@ def model_cpa(t, y=None, s_prior=(S_PRIOR_MEAN, S_PRIOR_SD)):
     numpyro.sample("u", dist.Normal(rho * u[:-1], sig), obs=u[1:])
 
 
-def model_exit(yr, y=None):
+def model_exit(yr, y=None, alpha_mean=float(np.log(0.055))):
+    """AR(1) on the log annual net exit rate. alpha_mean: prior mean of the log level
+    (cars 5.5%; vans pass log(0.09), vans.py)."""
     import numpyro
     import numpyro.distributions as dist
     import jax.numpy as jnp
-    alpha = numpyro.sample("alpha", dist.Normal(np.log(0.055), 0.3))
+    alpha = numpyro.sample("alpha", dist.Normal(alpha_mean, 0.3))
     phi = numpyro.sample("phi", dist.Beta(3, 2))
     sig = numpyro.sample("sigma", dist.HalfNormal(0.2))
     if y is None:

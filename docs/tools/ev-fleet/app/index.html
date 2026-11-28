@@ -4,21 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elbil-tælleren BETA – elbiler i den danske bilpark</title>
-<link rel="stylesheet" href="style.css?v=2026-11-28h">
+<link rel="stylesheet" href="style.css?v=2026-11-29b">
 </head>
 <body>
 <header class="band">
   <div class="top">
     <div>
       <p class="kicker" data-i18n="kicker">Elbiler i den danske bilpark</p>
-      <h1><span data-i18n="title">Elbil-tælleren</span> <span class="beta" data-i18n="beta">BETA · v0.1</span></h1>
+      <h1><span data-i18n="title">Elbil-tælleren</span> <span class="beta" data-i18n="beta">BETA · v0.2</span></h1>
       <p class="sub"><span data-i18n="subtitle">Månedlig prognose fra Danmarks Statistiks data</span> · <span data-i18n="vintage">Data til og med</span> <strong id="vintage">…</strong></p>
+      <nav class="tabs" id="tabs" aria-label="Køretøjstype"></nav>
     </div>
     <button id="lang" type="button" aria-label="Switch language">English</button>
   </div>
 </header>
 
 <main>
+  <p class="loaderr" id="loaderr" role="alert" hidden></p>
   <section class="hero" aria-labelledby="hero-label">
     <div class="hero-row">
       <div>
@@ -43,7 +45,7 @@
     <div class="kpis" id="kpis"></div>
   </section>
 
-  <section aria-labelledby="ms-h">
+  <section aria-labelledby="ms-h" id="ms-sec">
     <h2 id="ms-h" data-i18n="milestones">Milepæle</h2>
     <p class="muted" data-i18n="ms_note">Median og 90%-interval. Ændring mod sidste måneds prognose i måneder.</p>
     <div class="tiles" id="milestones"></div>
@@ -56,7 +58,7 @@
     <div class="chart" id="chart1"></div>
   </section>
 
-  <section class="card" aria-labelledby="c2-h">
+  <section class="card" aria-labelledby="c2-h" id="c2-sec">
     <h2 id="c2-h" data-i18n="c2">Antal elbiler med usikkerhed</h2>
     <p class="muted" data-i18n="c2_note">Median med 80%-interval. Stiplet linje: 1 million.</p>
     <div class="chart" id="chart2"></div>
@@ -83,6 +85,20 @@
     </details>
   </section>
 
+  <section class="card fiscal" aria-labelledby="v-h" id="vco2" hidden>
+    <h2 id="v-h" data-i18n="v_title">CO2 fra elvarebiler</h2>
+    <p class="muted" data-i18n="v_note"></p>
+    <div class="ftiles" id="vtiles"></div>
+    <div class="legend" id="legendV"></div>
+    <div class="chart" id="chartV"></div>
+    <details class="params">
+      <summary data-i18n="f_params">Ret forudsætningerne</summary>
+      <form id="vparams" class="pgrid"></form>
+      <p><button type="button" id="vreset" data-i18n="f_reset">Nulstil</button></p>
+      <p class="muted" data-i18n="v_caveat"></p>
+    </details>
+  </section>
+
   <section class="card">
     <details>
       <summary data-i18n="table">Vis tal som tabel</summary>
@@ -94,15 +110,17 @@
     <h2 data-i18n="how">Sådan virker prognosen</h2>
     <p data-i18n="how_text"></p>
     <p><a href="methods.pdf" data-i18n="methods">Metodenotat (PDF, engelsk)</a></p>
+    <p id="suggest" hidden><span data-i18n="suggest_text">Har du forslag til værktøjet?</span>
+      <a id="suggest-link" href="#" target="_blank" rel="noopener" data-i18n="suggest_link">Skriv et forslag</a></p>
     <p class="muted"><span data-i18n="source">Kilde</span>: <span id="source">…</span>.</p>
   </section>
 </main>
 <footer class="foot">
   <p><span data-i18n="auto">Opdateres automatisk hver måned, når Danmarks Statistik offentliggør nye tal.</span>
      <span data-i18n="updated">Senest opdateret</span> <span id="updated">…</span>.</p>
-  <p>Version 0.1 (BETA) · © <span id="cyear">2026</span> <a href="https://www.jepperich.com">Jeppe Rich</a> · <a href="https://www.jepperich.com">jepperich.com</a></p>
+  <p><a href="../verification.html#version-history" target="_top">Version 0.2 (BETA)</a> · © <span id="cyear">2026</span> <a href="https://www.jepperich.com">Jeppe Rich</a> · <a href="https://www.jepperich.com">jepperich.com</a></p>
 </footer>
 <div id="tip" class="tip" role="status" hidden></div>
-<script src="app.js?v=2026-11-28h"></script>
+<script src="app.js?v=2026-11-29b"></script>
 </body>
 </html>

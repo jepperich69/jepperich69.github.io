@@ -352,8 +352,15 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#automated-tests" id="toc-automated-tests" class="nav-link" data-scroll-target="#automated-tests">Automated tests</a></li>
   <li><a href="#monthly-release-gate" id="toc-monthly-release-gate" class="nav-link" data-scroll-target="#monthly-release-gate">Monthly release gate</a></li>
   <li><a href="#symbolic-check-of-the-methods-note" id="toc-symbolic-check-of-the-methods-note" class="nav-link" data-scroll-target="#symbolic-check-of-the-methods-note">Symbolic check of the methods note</a></li>
-  <li><a href="#backtest" id="toc-backtest" class="nav-link" data-scroll-target="#backtest">Backtest</a></li>
-  <li><a href="#independent-code-review" id="toc-independent-code-review" class="nav-link" data-scroll-target="#independent-code-review">Independent code review</a></li>
+  <li><a href="#backtest" id="toc-backtest" class="nav-link" data-scroll-target="#backtest">Backtest</a>
+  <ul class="collapse">
+  <li><a href="#vans-v0.2" id="toc-vans-v0.2" class="nav-link" data-scroll-target="#vans-v0.2">Vans (v0.2)</a></li>
+  </ul></li>
+  <li><a href="#independent-code-review" id="toc-independent-code-review" class="nav-link" data-scroll-target="#independent-code-review">Independent code review</a>
+  <ul class="collapse">
+  <li><a href="#review-of-the-van-code-version-0.2" id="toc-review-of-the-van-code-version-0.2" class="nav-link" data-scroll-target="#review-of-the-van-code-version-0.2">Review of the van code (version 0.2)</a></li>
+  </ul></li>
+  <li><a href="#version-history" id="toc-version-history" class="nav-link" data-scroll-target="#version-history">Version history</a></li>
   <li><a href="#what-is-not-checked" id="toc-what-is-not-checked" class="nav-link" data-scroll-target="#what-is-not-checked">What is not checked</a></li>
   </ul>
 </nav>
@@ -365,7 +372,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">EV Adaptation model Denmark: verification</h1>
-<p class="subtitle lead">Version 0.1 (BETA) · checks run on 28 November 2026</p>
+<p class="subtitle lead">Version 0.2 (BETA) · checks run on 28–29 November 2026</p>
 </div>
 
 <div>
@@ -404,23 +411,31 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>Automated tests (Python, development repository)</td>
-<td>72 of 72 pass</td>
+<td>79 of 79 pass</td>
 </tr>
 <tr class="even">
+<td>Van backtest (2 origins, 4 comparisons, v0.2)</td>
+<td>Median absolute error 6.0% against 29.5% and 31.2% for two baselines; observed value inside the 80% band in 4 of 4; not better in every comparison</td>
+</tr>
+<tr class="odd">
 <td>Monthly release gate (every refit)</td>
 <td>Input checks on the source data, then R-hat &lt; 1.01, no divergent transitions, effective sample size &gt; 400; otherwise last month’s forecast stays online</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Symbolic check of the methods note (SymPy, run on the version of 28 November before the second round of fixes)</td>
 <td>138 claims checked: 136 pass, 2 failed and corrected in the note; 19 not machine-checkable</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Rolling-origin backtest (3 origins, 7 comparisons)</td>
 <td>Observed BEV stock inside the 80% band in 7 of 7; a development comparison, not an independent test</td>
 </tr>
-<tr class="odd">
-<td>Independent code review (Codex, 28 November 2026)</td>
+<tr class="even">
+<td>Independent code review (Codex, 28 November 2026, cars)</td>
 <td>11 findings: 7 fixed, 4 addressed in the text and labels, none open</td>
+</tr>
+<tr class="odd">
+<td>Independent code review (Codex, 29 November 2026, vans, v0.2)</td>
+<td>11 findings: 8 fixed, 3 addressed in the text and labels, none open</td>
 </tr>
 </tbody>
 </table>
@@ -464,15 +479,21 @@ ul.task-list li input[type="checkbox"] {
 <td>Export and data</td>
 <td>The month-over-month archive; observed headline inputs; a revision of the data without a new month triggers a refit; missing source counts are caught and a genuine zero passes; earlier survival-model code</td>
 </tr>
+<tr class="odd">
+<td>Vans (v0.2)</td>
+<td>The van stock-flow step keeps the identity and never gives negative electric-van scrappage; the damped trend levels off where theory says; the two-fuel split against the base fuel; the young-diesel measure; the van/lorry/tractor input checks; the monthly check for a new van month</td>
+</tr>
 </tbody>
 </table>
 </section>
 <section id="monthly-release-gate" class="level2">
 <h2 class="anchored" data-anchor-id="monthly-release-gate">Monthly release gate</h2>
 <p>The model is refitted automatically when Statistics Denmark publishes a new month (<a href="https://github.com/jepperich69/jepperich69.github.io/blob/main/.github/workflows/ev_fleet_monthly.yml">GitHub Action</a>). Before any fit, the source data are checked: a count that Statistics Denmark leaves out may not become a zero, the latest month must have the total, electric, petrol and diesel counts, and the fuels must add up to the published total in every month from 2012. A refit also runs when Statistics Denmark revises earlier months without adding a new one. A fit is published only if every parameter has R-hat below 1.01, there are no divergent transitions, and the effective sample size exceeds 400. If a fetch, a fit or the export fails, nothing is committed and the previous forecast stays online.</p>
+<p>Since version 0.2, vans, lorries and road tractors are updated in a separate job with its own timeout, which commits only its own files. A failure there keeps last month’s van and lorry figures online and does not affect the car forecast, and a failure in the car job does not stop the van update. The van update also runs when Statistics Denmark revises the van or lorry data without adding a month (a fingerprint of the input data), and the van fits pass the same convergence gate as the car fits.</p>
 </section>
 <section id="symbolic-check-of-the-methods-note" class="level2">
 <h2 class="anchored" data-anchor-id="symbolic-check-of-the-methods-note">Symbolic check of the methods note</h2>
+<p>This check covers the car sections of version 0.1. The van section added in version 0.2 has not been checked symbolically.</p>
 <p>Every labelled equation and numeric claim in the <a href="app/methods.pdf">methods note</a> was translated into SymPy and recomputed, with the numbers checked against the model output files (<a href="app/verification/math_check_report_2026-11-28.md">report</a>, <a href="app/verification/math_check_verify_2026-11-28.py">re-runnable script</a>).</p>
 <ul>
 <li><strong>138 claims checked, 136 passed.</strong> The identities of the Gompertz curve, the logistic share curve, the exit-rate rules and the stock-flow identity hold, and every cell of the backtest table matches the backtest output.</li>
@@ -515,9 +536,39 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <p>The model beats a linear trend and a frozen-share baseline at every origin and horizon, but it still underpredicts the BEV stock. This is a retrospective comparison made during development, not an independent test: the exit rule, its 60-month window and the prior on the long-run BEV share were chosen after these results had been seen. The monthly archive of forecasts is the proper test, and it starts with version 0.1.</p>
+<section id="vans-v0.2" class="level3">
+<h3 class="anchored" data-anchor-id="vans-v0.2">Vans (v0.2)</h3>
+<p>The van model was tested in the same way from two origins, with the share curve, the trend and the exit rate refitted on the data up to each origin. Error of the median electric-van stock forecast:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Origin</th>
+<th>After 1 year</th>
+<th>After 2 years</th>
+<th>After 3 years</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>December 2022</td>
+<td>+3.6%</td>
+<td>+11.4%</td>
+<td>+6.2%</td>
+</tr>
+<tr class="even">
+<td>December 2024</td>
+<td>−5.8%</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The first baseline holds the total van stock at its level at the origin (median absolute error 29.5%), and the second holds the fuel shares of sales at their last 12-month values (31.2%). The model is not better in every comparison: one year after the 2024 origin, the flat-stock baseline is closer (+3.2%). The constant exit rates for diesel vans were chosen after the 2022 result had been seen, because the age link chose a spurious slope on four years of data there. Lorries and road tractors have no forecast, because their data start in 2021.</p>
+</section>
 </section>
 <section id="independent-code-review" class="level2">
 <h2 class="anchored" data-anchor-id="independent-code-review">Independent code review</h2>
+<p>The first review below covers version 0.1 (cars). The van code in version 0.2 was reviewed separately on 29 November 2026 (second table).</p>
 <p>On 28 November 2026 the code, data, methods note and app were reviewed by Codex (OpenAI), with the instruction to find what is wrong or misleading.</p>
 <table class="caption-top table">
 <colgroup>
@@ -590,6 +641,98 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+<section id="review-of-the-van-code-version-0.2" class="level3">
+<h3 class="anchored" data-anchor-id="review-of-the-van-code-version-0.2">Review of the van code (version 0.2)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Finding</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Setting the driving or the diesel use to zero froze the CO2 chart</td>
+<td>Fixed</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>If a tab failed to load, the previous tab’s numbers could appear under the new labels</td>
+<td>Fixed: content is hidden while loading and after a failed load</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Revised van or lorry data without a new month did not trigger an update</td>
+<td>Fixed: fingerprint of the input data, separately for vans and for lorries/tractors</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>A failure in the car update could stop the van update, and a slow van fit could stop the car commit</td>
+<td>Fixed: two independent jobs with their own timeouts and commits</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>The backtest used the 1 January van stock (BIL8) before it was published</td>
+<td>Fixed: annual counts are cut by their publication date; backtest rerun</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>The backtest gate was described differently from how it is computed, and a failed gate did not stop anything</td>
+<td>Fixed: the criterion is stated (pooled errors, plus coverage) and a failed gate returns an error</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>The 2030 band for the electric share of van sales leaves out the uncertainty of the ceiling</td>
+<td>Addressed: the band is labelled as conditional, and the methods note reports a sensitivity with a lower ceiling (100,000 electric vans in March 2031 instead of October 2030)</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>The CO2 figures assume that electric vans drive as much as the average van, and the band covers only the number of vans</td>
+<td>Addressed: both stated on the page and in the methods note</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>The flat-stock baseline did not start exactly at the observed stock</td>
+<td>Fixed; every simulated path now starts at the observed stock</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>The age-rule sensitivity used the dispersion of the flat rule</td>
+<td>Fixed</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>The first eleven months of the 12-month share for lorries and tractors used shorter windows</td>
+<td>Fixed: the chart starts when a full 12-month window exists</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="version-history" class="level2">
+<h2 class="anchored" data-anchor-id="version-history">Version history</h2>
+<p>A new version is released when the model, the vehicle coverage or the methods change. The monthly data refresh does not change the version.</p>
+<p><strong>Version 0.2 (BETA), 29 November 2026</strong></p>
+<ul>
+<li>New tab for vans: a monthly forecast of electric vans to 2040 with four milestones, based on the same stock-flow approach as for cars, with a damped trend for the van stock, constant diesel exit rates and a ceiling on the electric share of sales based on the EU zero-emission rule for new vans from 2035.</li>
+<li>New tab for lorries and road tractors, with actual figures only.</li>
+<li>CO2 from electric vans, with assumptions that can be changed on the page. The diesel use of 8 litres per 100 km is a provisional value.</li>
+<li>Leased vehicles are included in all vehicle classes, because the register counts the user of a vehicle.</li>
+<li>Methods note extended with a section on vans, lorries and road tractors.</li>
+<li>The monthly update fetches and refits vans in separate steps, so a problem with the van data keeps last month’s van figures and does not affect the car forecast.</li>
+<li>The car forecast is unchanged.</li>
+</ul>
+<p><strong>Version 0.1 (BETA), 28 November 2026</strong></p>
+<ul>
+<li>Passenger cars: monthly forecast of electric cars to 2040, with milestones, a tax and CO2 illustration, the methods note, this verification page and the monthly update. All 11 findings of the independent code review were closed the same day.</li>
+</ul>
 </section>
 <section id="what-is-not-checked" class="level2">
 <h2 class="anchored" data-anchor-id="what-is-not-checked">What is not checked</h2>
