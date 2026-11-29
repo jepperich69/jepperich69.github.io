@@ -76,10 +76,10 @@ website:
 
 format:
   html:
-    # Nordic theme (2026-11-29). Dark is listed first, so it is the default.
+    # Nordic theme with olive boxes (2026-11-29). Light is listed first, so it is the default.
     theme:
-      dark: [darkly, styles-dark.scss, themes/nordic-dark.scss]
       light: [flatly, styles.scss, themes/nordic.scss]
+      dark: [darkly, styles-dark.scss, themes/nordic-dark.scss]
     toc: true
     toc-depth: 3
     html-math-method: katex

@@ -14,21 +14,25 @@ $footer-bg: #eceff4;
 /*-- scss:rules --*/
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap');
 .navbar { border-bottom: 1px solid #d8dee9; }
-.hero-banner { background: linear-gradient(160deg, #eceff4 0%, #e5ebf2 100%); border: none; border-radius: 18px; padding: 2.25rem 2.5rem; }
+.hero-banner { background: linear-gradient(160deg, #eef0e1 0%, #e4e8d0 100%); border: none; border-radius: 18px; padding: 2.25rem 2.5rem; }
 .hero-avatar { border: 4px solid #fff; box-shadow: 0 8px 24px rgba(46,52,64,.12); }
 .hero-text h1 { font-weight: 500; font-size: 2.6rem; color: #2e3440; }
 .hero-subtitle { color: #4c566a; }
 .jr-badge { border-radius: 999px; font-weight: 500; background: #fff !important; color: #3b4252 !important; border-color: #d8dee9 !important; }
-.jr-badge:hover { border-color: #88c0d0 !important; }
-.jr-card { border: 1px solid #e5e9f0; border-radius: 14px; box-shadow: none; background: #fff; }
+.jr-badge:hover { border-color: #8a9550 !important; }
+.jr-card { border: 1px solid #d9ddc2; border-radius: 14px; box-shadow: none; background: #f7f8ef; }
 .jr-card h3 { font-weight: 500; }
-.kpi-box { background: #fff; border: 1px solid #e5e9f0; border-radius: 14px; }
-.kpi-num { color: #5e81ac; font-family: "Fraunces", serif; font-weight: 500; }
-.kpi-box.kpi-scopus { background: #fff; border-color: #e5e9f0; }
-.kpi-box.kpi-scopus .kpi-num { color: #8fbcbb; }
+.kpi-box { background: #f1f3e4; border: 1px solid #d3d8b6; border-radius: 14px; }
+.kpi-num { color: #5f6b2e; font-family: "Fraunces", serif; font-weight: 500; }
+.kpi-box.kpi-scopus { background: #f1f3e4; border-color: #d3d8b6; }
+.kpi-box.kpi-scopus .kpi-num { color: #7a6a2e; }
 .badge-st-accepted { background: #e9f2e4 !important; color: #4f6b3a !important; border-color: #a3be8c !important; }
 .badge-st-review { background: #e6eef6 !important; color: #4c6a92 !important; border-color: #81a1c1 !important; }
 .badge-st-wip { background: #f8f0e0 !important; color: #8a6a2a !important; border-color: #ebcb8b !important; }
 .jr-card h3 a { text-decoration: none; color: inherit; }
 .jr-card h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .navbar-logo { max-height: 44px !important; height: 44px; width: auto; margin-right: .6rem; }
+/* Less space around the page title */
+#title-block-header { margin-bottom: 1rem; }
+#title-block-header .title { margin-bottom: 0; }
+.hero-avatar { border-color: #fbfcf6; }
