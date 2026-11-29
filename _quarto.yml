@@ -24,7 +24,10 @@ website:
   favicon: assets/profile.jpeg
   page-navigation: true
   navbar:
-    background: primary
+    logo: assets/dtu_logo_red.png
+    logo-alt: "DTU logo"
+    logo-href: https://www.dtu.dk
+    background: light
     search: true
     left:
       - text: "Home"
@@ -73,9 +76,10 @@ website:
 
 format:
   html:
+    # Nordic theme (2026-11-29). Dark is listed first, so it is the default.
     theme:
-      light: [cosmo, styles.scss]
-      dark: [slate, styles-dark.scss]
+      dark: [darkly, styles-dark.scss, themes/nordic-dark.scss]
+      light: [flatly, styles.scss, themes/nordic.scss]
     toc: true
     toc-depth: 3
     html-math-method: katex
