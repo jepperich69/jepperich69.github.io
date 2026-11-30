@@ -207,10 +207,16 @@ papers:
     programs.
   events: []
 - id: Pub_PMIP_VSP
-  status: wip
-  summary: Operational vehicle scheduling for heavy-duty fleet electrification and automation in line-haul
-    freight networks.
-  events: []
+  status: in-review
+  title: How automation and electrification may change line-haul operations
+  authors: Raoul Nicolodi, Jeppe Rich
+  summary: Five line-haul regimes (return-home and relay with diesel or electric trucks, and an autonomous
+    fleet) compared on PostNord Denmark's 2024 national timetable in one set partitioning model, covering
+    cost and life-cycle emissions.
+  events:
+  - date: '2026-11-30'
+    text: Submitted to Transportation Research Part D
+  venue: Transportation Research Part D
 - id: Pub_NapstiGranularity_TBA
   label: Pub_NapstiGranularity
   title: 'Optimal Stop Spacing and Service Frequency in Public Transport Networks: A Continuous Fixed-Point

@@ -33,6 +33,16 @@
 
   <div class="jr-card">
     <div>
+      <div class="jr-card-meta"><span class="jr-badge badge-st-review">In review</span> · Transportation Research Part D</div>
+      <h3>How automation and electrification may change line-haul operations</h3>
+      <p>Raoul Nicolodi, <strong>Jeppe Rich</strong> · Five line-haul regimes (return-home and relay with diesel or electric trucks, and an autonomous fleet) compared on PostNord Denmark&#x27;s 2024 national timetable in one set partitioning model, covering cost and life-cycle emissions.</p>
+      <div class="jr-card-event">Latest: Submitted to Transportation Research Part D (Nov 2026)</div>
+    </div>
+    <div class="badge-row"><a href="mailto:rich@dtu.dk?subject=Preprint%20request%3A%20How%20automation%20and%20electrification%20may%20change%20line-haul%20operations" class="jr-badge badge-request">Request Preprint</a></div>
+  </div>
+
+  <div class="jr-card">
+    <div>
       <div class="jr-card-meta"><span class="jr-badge badge-st-review">In review</span> · Transportation Research Part B</div>
       <h3><a href="stop-spacing-part-b/index.qmd">Optimal Stop Spacing and Service Frequency in Public Transport Networks: A Continuous Fixed-Point Approach</a></h3>
       <p><strong>Jeppe Rich</strong>, Lawrence Duncan, Oded Cats, David Watling, Mads Paulsen, Thomas Kjær Rasmussen · Joint stop spacing and service frequency under a fixed budget, solved to global optimality by a fixed point of closed-form blocks and applied to 450 bus segments in Copenhagen.</p>

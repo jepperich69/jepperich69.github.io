@@ -5,7 +5,6 @@
 | **`Pub_PopInt_Part2`** | <span class="jr-badge badge-st-wip">Work in progress</span> | Information-theoretic constraint pricing and feasibility certificates for multi-margin population synthesis. |  |
 | **`Pub_Seed`** | <span class="jr-badge badge-st-wip">Work in progress</span> | Statistical sufficiency and maximum-entropy seed construction for synthetic populations. |  |
 | **`Pub_SAA_PMIP_MC`** | <span class="jr-badge badge-st-wip">Work in progress</span> | Risk-sensitive optimization and analytical cost transformations for stochastic mixed-integer programs. |  |
-| **`Pub_PMIP_VSP`** | <span class="jr-badge badge-st-wip">Work in progress</span> | Operational vehicle scheduling for heavy-duty fleet electrification and automation in line-haul freight networks. |  |
 | **`Pub_AssesTiming`** | <span class="jr-badge badge-st-wip">Work in progress</span> | Strategic timing of commercial fleet electrification under charging costs, capital budgets and leasing. |  |
 | **`Pub_DistributionNetworks`** | <span class="jr-badge badge-st-wip">Work in progress</span> | How electrification and automation reshape the optimal spatial structure of national freight distribution networks. |  |
 | **`Pub_DP_Logsum`** | <span class="jr-badge badge-st-wip">Work in progress</span> | Exact dynamic programming for risk-sensitive sequential decisions under uncertain costs. |  |
