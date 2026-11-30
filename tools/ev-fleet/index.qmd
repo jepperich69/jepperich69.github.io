@@ -4,6 +4,7 @@ description: "Monthly forecast of battery-electric cars and vans in Denmark, wit
 subtitle: "Elbil-tælleren: electric cars, vans, lorries and road tractors in Denmark, monthly from Statistics Denmark data"
 page-layout: full
 toc: false
+image: preview.png
 ---
 
 ```{=html}
