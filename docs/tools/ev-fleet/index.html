@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-d1d3afa85bcbf9150da39104bf259687.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-89022ba7f27528afa0374358d476d5c2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-db304d575048aa5f2f74b906e63fbce7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-89022ba7f27528afa0374358d476d5c2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-0a8d8b5e7f8cd64c633d360ec4ec1c00.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-f2be8e75c311ad54db0462fbfc92a2ce.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-0a8d8b5e7f8cd64c633d360ec4ec1c00.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -442,17 +442,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
   });
 
-  // Rune-divider ornament (Vegvisir) right of the name. Drawn as a CSS mask so it takes the theme colour:
+  // Rune-divider ornament (Vegvisir) in the white space right of the big name on the home page.
 
-  // .navbar-rune in themes/nordic*.scss. Hidden below xl widths (1200px) so the menu does not wrap.
+  // Drawn as a CSS mask so it takes the theme colour: .title-rune in themes/nordic*.scss. Hidden below lg widths.
 
-  var brand = document.querySelector(".navbar-brand-container");
+  var title = document.querySelector("#title-block-header h1.title");
 
-  if (brand && !brand.querySelector(".navbar-rune")) {
+  if (title && document.querySelector(".hero-banner") && !document.querySelector(".title-rune")) {
 
     var rune = document.createElement("span");
 
-    rune.className = "navbar-rune d-none d-xl-inline-block";
+    rune.className = "title-rune d-none d-lg-inline-block";
 
     var tip = "The Vegvísir symbol promises that whoever carries the symbol will not lose their way " +
 
@@ -466,7 +466,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     rune.setAttribute("tabindex", "0");
 
-    brand.appendChild(rune);
+    title.parentNode.classList.add("has-rune");
+
+    title.insertAdjacentElement("afterend", rune);
 
     if (window.bootstrap && bootstrap.Tooltip) {
 

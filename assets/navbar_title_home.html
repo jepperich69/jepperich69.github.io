@@ -10,19 +10,20 @@ document.addEventListener("DOMContentLoaded", function () {
     a.setAttribute("target", "_blank");
     a.setAttribute("rel", "noopener");
   });
-  // Rune-divider ornament (Vegvisir) right of the name. Drawn as a CSS mask so it takes the theme colour:
-  // .navbar-rune in themes/nordic*.scss. Hidden below xl widths (1200px) so the menu does not wrap.
-  var brand = document.querySelector(".navbar-brand-container");
-  if (brand && !brand.querySelector(".navbar-rune")) {
+  // Rune-divider ornament (Vegvisir) in the white space right of the big name on the home page.
+  // Drawn as a CSS mask so it takes the theme colour: .title-rune in themes/nordic*.scss. Hidden below lg widths.
+  var title = document.querySelector("#title-block-header h1.title");
+  if (title && document.querySelector(".hero-banner") && !document.querySelector(".title-rune")) {
     var rune = document.createElement("span");
-    rune.className = "navbar-rune d-none d-xl-inline-block";
+    rune.className = "title-rune d-none d-lg-inline-block";
     var tip = "The Vegvísir symbol promises that whoever carries the symbol will not lose their way " +
               "in storms or bad weather, even when traveling through unfamiliar territory.";
     rune.setAttribute("role", "img");
     rune.setAttribute("aria-label", tip);
     rune.setAttribute("title", tip);
     rune.setAttribute("tabindex", "0");
-    brand.appendChild(rune);
+    title.parentNode.classList.add("has-rune");
+    title.insertAdjacentElement("afterend", rune);
     if (window.bootstrap && bootstrap.Tooltip) {
       new bootstrap.Tooltip(rune, { placement: "bottom", trigger: "hover focus" });
     }
