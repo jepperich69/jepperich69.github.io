@@ -79,7 +79,7 @@ jobs:
                   docs/tools/ev-fleet/app/data/forecast.json docs/tools/ev-fleet/app/data/vintages \
                   tools/ev-fleet/pipeline/Data/panels tools/ev-fleet/pipeline/Data/raw
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
-          bash scripts/stamp_updated.sh   # bump "(Site last updated ...)" in the navbar
+          bash scripts/stamp_updated.sh   # bump the "Updated dd.mm.yy" navbar note
           git commit -m "data: Elbil-taelleren cars, data to ${{ steps.check.outputs.last }}"
           for i in 1 2 3; do
             git pull --rebase && git push && exit 0
@@ -149,7 +149,7 @@ jobs:
                   tools/ev-fleet/pipeline/Data/panels/heavy_monthly.csv tools/ev-fleet/pipeline/Data/panels/vehicles_manifest.json \
                   tools/ev-fleet/pipeline/Data/raw
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
-          bash scripts/stamp_updated.sh   # bump "(Site last updated ...)" in the navbar
+          bash scripts/stamp_updated.sh   # bump the "Updated dd.mm.yy" navbar note
           git commit -m "data: Elbil-taelleren vans/lorries, data to ${{ steps.vcheck.outputs.last }}"
           for i in 1 2 3; do
             git pull --rebase && git push && exit 0

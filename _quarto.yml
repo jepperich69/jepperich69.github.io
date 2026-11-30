@@ -35,13 +35,13 @@ website:
         href: index.qmd
       - text: "Papers"
         href: papers/index.qmd
-      - text: "Code & Algorithms"
+      - text: "Code"
         href: software/index.qmd
-      - text: "Interactive Tools"
+      - text: "Tools"
         href: tools/index.qmd
       - text: "Projects"
         href: projects/index.qmd
-      - text: "AI Workflow"
+      - text: "AI"
         href: ai-workflow/index.qmd
       - text: "CV"
         href: group-cv/index.qmd

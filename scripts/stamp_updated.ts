@@ -1,9 +1,9 @@
 // Pre-render hook (_quarto.yml project.pre-render): writes today's date into the
-// "(Site last updated ...)" note in the navbar script, e.g. "1.Dec.2026".
+// "Updated dd.mm.yy" note in the navbar script, e.g. "Updated 01.12.26".
 const file = "assets/navbar_title_home.html";
-const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const d = new Date();
-const stamp = `${d.getDate()}.${months[d.getMonth()]}.${d.getFullYear()}`;
+const p = (n: number) => String(n).padStart(2, "0");
+const stamp = `${p(d.getDate())}.${p(d.getMonth() + 1)}.${p(d.getFullYear() % 100)}`;
 const html = Deno.readTextFileSync(file);
-const out = html.replace(/\(Site last updated [^)]*\)/, `(Site last updated ${stamp})`);
+const out = html.replace(/(id="site-updated"[^>]*>)[^<]*/, `$1Updated ${stamp}`);
 if (out !== html) Deno.writeTextFileSync(file, out);
