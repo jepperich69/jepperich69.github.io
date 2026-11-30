@@ -33,3 +33,11 @@ This is a **beta version**. The forecast and the tax calculation are under devel
 })();
 </script>
 ```
+
+::: {.callout-note appearance="simple" icon=false}
+## Planned updates
+
+1. **Forecast for lorries and road tractors.** The monthly series start in January 2021, which is too short to test a forecast. A forecast will be added when the data are long enough to pass the same backtest as cars and vans.
+2. **Exits by age.** Much of the recent rise in petrol and diesel exits is exports of young used cars, and this flow falls when few young cars are left. A model with exits by age will separate exports from scrappage, which is the main limitation of the current forecast.
+3. **Official fuel factor for vans.** The CO2 saved by electric vans uses a provisional diesel use of 8 litres per 100 km. It will be replaced by the factor of the national emission inventory.
+:::

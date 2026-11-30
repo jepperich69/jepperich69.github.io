@@ -401,6 +401,23 @@ ul.task-list li input[type="checkbox"] {
   window.addEventListener("resize", fit);
 })();
 </script>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Planned updates
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>IPDL estimated with trip-length shares.</strong> The IPDL model will be estimated on the observed shares of tour lengths in the travel survey, in addition to the LTM elasticities. We expect an identification problem. With aggregate shares and elasticities, the nesting weights of the mode and length dimensions and the constants of the length bands can explain the same pattern, so several parameter sets may fit equally well. A possible solution is to fix the length constants from the survey shares in each income and car-ownership cell first, and then estimate the nesting weights from the LTM elasticities by length band, using the variation across cells and priors on the weights.</li>
+<li><strong>Time-of-day elasticities.</strong> A time-of-day component will be added when elasticities for the choice of departure time are published for the Danish national model.</li>
+<li><strong>Frequency model.</strong> The number of tours is close to fixed in the current model. A model for how many tours people make will let a change in cost or time create or remove tours.</li>
+</ol>
+</div>
+</div>
 
 
 
