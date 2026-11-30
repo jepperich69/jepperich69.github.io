@@ -649,6 +649,14 @@ document.addEventListener("DOMContentLoaded", function () {
     a.setAttribute("target", "_blank");
     a.setAttribute("rel", "noopener");
   });
+  // "Last updated" note to the right of the main menu (date set by scripts/stamp_updated.ts at render).
+  var menu = document.querySelector("#navbarCollapse ul.navbar-nav.me-auto, #navbarCollapse ul.navbar-nav");
+  if (menu && !document.getElementById("site-updated")) {
+    var li = document.createElement("li");
+    li.className = "nav-item d-flex align-items-center";
+    li.innerHTML = '<span id="site-updated" class="nav-link text-muted" style="font-size:0.85em;">(Site last updated 30.Nov.2026)</span>';
+    menu.appendChild(li);
+  }
 });
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
