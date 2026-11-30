@@ -16,8 +16,16 @@ document.addEventListener("DOMContentLoaded", function () {
   if (brand && !brand.querySelector(".navbar-rune")) {
     var rune = document.createElement("span");
     rune.className = "navbar-rune d-none d-xxl-inline-block";
-    rune.setAttribute("aria-hidden", "true");
+    var tip = "The Vegvísir symbol promises that whoever carries the symbol will not lose their way " +
+              "in storms or bad weather, even when traveling through unfamiliar territory.";
+    rune.setAttribute("role", "img");
+    rune.setAttribute("aria-label", tip);
+    rune.setAttribute("title", tip);
+    rune.setAttribute("tabindex", "0");
     brand.appendChild(rune);
+    if (window.bootstrap && bootstrap.Tooltip) {
+      new bootstrap.Tooltip(rune, { placement: "bottom", trigger: "hover focus" });
+    }
   }
   // "Updated dd.mm.yy" note just before the right-hand icons (date set by scripts/stamp_updated.ts at render,
   // or by scripts/stamp_updated.sh in the Elbil Action). Olive colour: #site-updated in themes/nordic*.scss.

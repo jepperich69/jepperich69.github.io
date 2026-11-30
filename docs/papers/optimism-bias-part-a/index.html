@@ -86,9 +86,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-d1d3afa85bcbf9150da39104bf259687.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-6bcbc54efc3c65cd3bf41f02383d69c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-52a8fc3c24ae88dbf956f791a98ac94d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-6bcbc54efc3c65cd3bf41f02383d69c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-89022ba7f27528afa0374358d476d5c2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-db304d575048aa5f2f74b906e63fbce7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-89022ba7f27528afa0374358d476d5c2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -516,37 +516,85 @@ window.Quarto = {
 
 </main> <!-- /main -->
 <script>
+
 // Quarto gives the navbar title the same link as the DTU logo (logo-href).
+
 // The logo goes to DTU Management (new tab); the name "Jeppe Rich" goes to the home page.
+
 document.addEventListener("DOMContentLoaded", function () {
+
   document.querySelectorAll("a.navbar-brand:not(.navbar-brand-logo)").forEach(function (a) {
+
     a.setAttribute("href", "https://www.jepperich.com/");
+
   });
+
   // The DTU logo opens in a new tab so visitors keep this site open.
+
   document.querySelectorAll("a.navbar-brand-logo").forEach(function (a) {
+
     a.setAttribute("target", "_blank");
+
     a.setAttribute("rel", "noopener");
+
   });
+
   // Rune-divider ornament (Vegvisir) right of the name. Drawn as a CSS mask so it takes the theme colour:
+
   // .navbar-rune in themes/nordic*.scss. Hidden below xxl widths (1400px) so the menu does not wrap.
+
   var brand = document.querySelector(".navbar-brand-container");
+
   if (brand && !brand.querySelector(".navbar-rune")) {
+
     var rune = document.createElement("span");
+
     rune.className = "navbar-rune d-none d-xxl-inline-block";
-    rune.setAttribute("aria-hidden", "true");
+
+    var tip = "The Vegvísir symbol promises that whoever carries the symbol will not lose their way " +
+
+              "in storms or bad weather, even when traveling through unfamiliar territory.";
+
+    rune.setAttribute("role", "img");
+
+    rune.setAttribute("aria-label", tip);
+
+    rune.setAttribute("title", tip);
+
+    rune.setAttribute("tabindex", "0");
+
     brand.appendChild(rune);
+
+    if (window.bootstrap && bootstrap.Tooltip) {
+
+      new bootstrap.Tooltip(rune, { placement: "bottom", trigger: "hover focus" });
+
+    }
+
   }
+
   // "Updated dd.mm.yy" note just before the right-hand icons (date set by scripts/stamp_updated.ts at render,
+
   // or by scripts/stamp_updated.sh in the Elbil Action). Olive colour: #site-updated in themes/nordic*.scss.
+
   var icons = document.querySelector("#navbarCollapse ul.navbar-nav.ms-auto");
+
   if (icons && !document.getElementById("site-updated")) {
+
     var li = document.createElement("li");
+
     li.className = "nav-item d-flex align-items-center";
+
     li.innerHTML = '<span id="site-updated" class="nav-link" style="font-size:0.85em; cursor:default;">Updated 30.11.26</span>';
+
     icons.insertBefore(li, icons.firstChild);
+
   }
+
 });
+
 </script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
