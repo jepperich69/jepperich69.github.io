@@ -360,11 +360,11 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a href="https://www.dtu.dk" class="navbar-brand navbar-brand-logo">
+    <a href="https://www.man.dtu.dk" class="navbar-brand navbar-brand-logo">
     <img src="./assets/dtu_logo_red.png" alt="DTU logo" class="navbar-logo light-content">
     <img src="./assets/dtu_logo_red.png" alt="DTU logo" class="navbar-logo dark-content">
     </a>
-    <a class="navbar-brand" href="https://www.dtu.dk">
+    <a class="navbar-brand" href="https://www.man.dtu.dk">
     <span class="navbar-title">Jeppe Rich</span>
     </a>
   </div>
@@ -661,6 +661,15 @@ window.Quarto = {
 </section>
 
 </main> <!-- /main -->
+<script>
+// Quarto gives the navbar title the same link as the DTU logo (logo-href).
+// The logo goes to DTU Management; the name "Jeppe Rich" goes to the home page.
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("a.navbar-brand:not(.navbar-brand-logo)").forEach(function (a) {
+    a.setAttribute("href", "https://www.jepperich.com/");
+  });
+});
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

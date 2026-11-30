@@ -26,7 +26,7 @@ website:
   navbar:
     logo: assets/dtu_logo_red.png
     logo-alt: "DTU logo"
-    logo-href: https://www.dtu.dk
+    logo-href: https://www.man.dtu.dk
     background: light
     search: true
     left:
@@ -85,3 +85,4 @@ format:
     html-math-method: katex
     code-copy: true
     link-external-newwindow: false
+    include-after-body: assets/navbar_title_home.html
