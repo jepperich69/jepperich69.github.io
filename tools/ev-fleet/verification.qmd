@@ -114,6 +114,11 @@ On 28 November 2026 the code, data, methods note and app were reviewed by Codex 
 
 A new version is released when the model, the vehicle coverage or the methods change. The monthly data refresh does not change the version.
 
+**Update to version 0.2, 30 November 2026** (no change to the model or the forecast)
+
+- Methods note rewritten in plainer language, with a figure of the model structure, a notation table and a statement on the use of AI. No equation or number was changed.
+- The header of the page shows the date on which the current data were retrieved.
+
 **Version 0.2 (BETA), 29 November 2026**
 
 - New tab for vans: a monthly forecast of electric vans to 2040 with four milestones, based on the same stock-flow approach as for cars, with a damped trend for the van stock, constant diesel exit rates and a ceiling on the electric share of sales based on the EU zero-emission rule for new vans from 2035.

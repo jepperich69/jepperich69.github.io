@@ -4,7 +4,7 @@
 const T = {
   da: {
     kicker: "Elbiler i den danske bilpark", beta: "BETA · v0.2", auto: "Opdateres automatisk hver måned, når Danmarks Statistik offentliggør nye tal.", updated: "Senest opdateret", title: "Elbil-tælleren", subtitle: "Månedlig prognose fra Danmarks Statistiks data",
-    vintage: "Data til og med", bev_now: "Elbiler i bilparken nu", expected_1m: "1 million elbiler ventes",
+    vintage: "Data til og med", fetched: "Hentet", bev_now: "Elbiler i bilparken nu", expected_1m: "1 million elbiler ventes",
     since: "siden", of_way: "af vejen til 1 million", left: "mangler", kpis: "Nøgletal", milestones: "Milepæle",
     ms_note: "Median og 90%-interval. Ændring mod sidste måneds prognose.",
     c1: "Bilparken efter drivmiddel", c1_note: "Faktisk bestand og prognosens median. Prognosen starter ved den lodrette linje.",
@@ -74,7 +74,7 @@ const T = {
   },
   en: {
     kicker: "Electric cars in the Danish car fleet", beta: "BETA · v0.2", auto: "Updated automatically every month when Statistics Denmark publishes new figures.", updated: "Last updated", title: "EV Adaptation model Denmark", subtitle: "Monthly forecast from Statistics Denmark data",
-    vintage: "Data up to", bev_now: "Electric cars in the fleet now", expected_1m: "1 million electric cars expected",
+    vintage: "Data up to", fetched: "Retrieved", bev_now: "Electric cars in the fleet now", expected_1m: "1 million electric cars expected",
     since: "since", of_way: "of the way to 1 million", left: "to go", kpis: "Key figures", milestones: "Milestones",
     ms_note: "Median and 90% interval. Change against last month's forecast.",
     c1: "The car fleet by fuel", c1_note: "Actual stock and the forecast median. The forecast starts at the vertical line.",
@@ -231,6 +231,7 @@ function render() {
   document.getElementById("source").textContent = D.source;
   const gd = new Date(D.generated);
   document.getElementById("updated").textContent = gd.toLocaleDateString(loc(), { day: "numeric", month: "long", year: "numeric" });
+  document.getElementById("fetched").textContent = gd.toLocaleDateString(loc(), { day: "numeric", month: "long", year: "numeric" });
   document.getElementById("cyear").textContent = gd.getFullYear();
   if (heavy) { renderHeavy(); return; }
   const o = D.observed, h = D.headline, cfg = CFG[type];

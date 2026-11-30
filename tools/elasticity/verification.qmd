@@ -53,6 +53,10 @@ On 28 November 2026 the engine, the data builder, the page and the documentation
 | 10 | The page claimed a cross-validation error of 0.07 for the nested logit; the stored result is 0.21 | Fixed |
 | 11 | A destination-length node pools somewhat different distances across modes | Open: a structural change that needs recalibration |
 
+## Documentation updates
+
+**30 November 2026** (no change to the model or the results): the documentation was rewritten in plainer language, the notation table was moved to an appendix at the end, and a statement on the use of AI was added. No equation or number was changed.
+
 ## What is not checked
 
 The model is calibrated to the elasticities of the Danish National Transport Model (LTM 2.3) and inherits their quality; it does not validate them. The car-ownership module is experimental: its sensitivity is an assumption taken from the literature, and its effect on travel is not validated against independent LTM ownership scenarios.
