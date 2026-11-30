@@ -51,9 +51,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-d1d3afa85bcbf9150da39104bf259687.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-09c3095e28f6d82e605a8bc0b22a3b40.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-ae286f3dd9b6ce058ece5ca38b61f6eb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-09c3095e28f6d82e605a8bc0b22a3b40.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-c9c4d3a60500475f15e9fd03ed875ec0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-aea00a3ee4a286ea49faeb9b91e9594b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-c9c4d3a60500475f15e9fd03ed875ec0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -477,12 +477,12 @@ document.addEventListener("DOMContentLoaded", function () {
     a.setAttribute("rel", "noopener");
   });
   // "Last updated" note just before the right-hand icons (date set by scripts/stamp_updated.ts at render,
-  // or by scripts/stamp_updated.sh in the Elbil Action). Uses the nav-link colour so it shows in both themes.
+  // or by scripts/stamp_updated.sh in the Elbil Action). Olive colour: #site-updated in themes/nordic*.scss.
   var icons = document.querySelector("#navbarCollapse ul.navbar-nav.ms-auto");
   if (icons && !document.getElementById("site-updated")) {
     var li = document.createElement("li");
     li.className = "nav-item d-flex align-items-center";
-    li.innerHTML = '<span id="site-updated" class="nav-link" style="font-size:0.85em; opacity:0.8; cursor:default;">(Site last updated 30.Nov.2026)</span>';
+    li.innerHTML = '<span id="site-updated" class="nav-link" style="font-size:0.85em; cursor:default;">(Site last updated 30.Nov.2026)</span>';
     icons.insertBefore(li, icons.firstChild);
   }
 });
