@@ -14,19 +14,35 @@ document.addEventListener("DOMContentLoaded", function () {
   // Drawn as a CSS mask so it takes the theme colour: .title-rune in themes/nordic*.scss. Hidden below lg widths.
   var title = document.querySelector("#title-block-header h1.title");
   if (title && document.querySelector(".hero-banner") && !document.querySelector(".title-rune")) {
-    var rune = document.createElement("span");
-    rune.className = "title-rune d-none d-lg-inline-block";
+    // Wrapper holds the masked drawing plus a small italic caption that fades in on hover
+    // (a child of the masked span would be masked too, hence the wrapper).
+    var wrap = document.createElement("span");
+    wrap.className = "title-rune-wrap d-none d-lg-block";
+    wrap.setAttribute("tabindex", "0");
     var tip = "The Vegvísir symbol promises that whoever carries the symbol will not lose their way " +
               "in storms or bad weather, even when traveling through unfamiliar territory.";
+    var rune = document.createElement("span");
+    rune.className = "title-rune";
     rune.setAttribute("role", "img");
     rune.setAttribute("aria-label", tip);
-    rune.setAttribute("title", tip);
-    rune.setAttribute("tabindex", "0");
+    var cap = document.createElement("span");
+    cap.className = "title-rune-caption";
+    cap.setAttribute("aria-hidden", "true");
+    cap.textContent = tip;
+    wrap.appendChild(rune);
+    wrap.appendChild(cap);
     title.parentNode.classList.add("has-rune");
-    title.insertAdjacentElement("afterend", rune);
-    if (window.bootstrap && bootstrap.Tooltip) {
-      new bootstrap.Tooltip(rune, { placement: "bottom", trigger: "hover focus" });
-    }
+    title.insertAdjacentElement("afterend", wrap);
+    // Size the one-line caption so it spans exactly the width of the drawing.
+    var fitCaption = function () {
+      var w = wrap.clientWidth;
+      if (!w) return;
+      cap.style.fontSize = "10px";
+      cap.style.fontSize = (10 * w / cap.scrollWidth) + "px";
+    };
+    fitCaption();
+    window.addEventListener("resize", fitCaption);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCaption);
   }
   // "Updated dd.mm.yy" note just before the right-hand icons (date set by scripts/stamp_updated.ts at render,
   // or by scripts/stamp_updated.sh in the Elbil Action). Olive colour: #site-updated in themes/nordic*.scss.

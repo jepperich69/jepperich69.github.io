@@ -30,6 +30,9 @@ $footer-bg: #2e3440;
 #title-block-header .title { margin-bottom: 0; }
 #site-updated, .navbar #site-updated { color: #c5d08a !important; font-weight: 500; }
 /* Rune-divider ornament right of the big name on the home page (assets/rune_divider.png as a mask; added by navbar_title_home.html) */
-#title-block-header.has-rune { display: flex; align-items: center; gap: 2.5rem; }
-.title-rune { flex: 1 1 auto; max-width: 620px; height: 56px; cursor: help; background-color: #c5d08a;
-  -webkit-mask: url("/assets/rune_divider.png") center / contain no-repeat; mask: url("/assets/rune_divider.png") center / contain no-repeat; }
+#title-block-header.has-rune { display: flex; align-items: center; }
+.title-rune-wrap { flex: 1 1 0; min-width: 0; margin: 0 2cm; position: relative; cursor: help; outline: none; }
+.title-rune { display: block; width: 100%; aspect-ratio: 2091 / 200; background-color: #e6e6e6;
+  -webkit-mask: url("/assets/rune_divider.png") center / 100% 100% no-repeat; mask: url("/assets/rune_divider.png") center / 100% 100% no-repeat; }
+.title-rune-caption { position: absolute; left: 0; bottom: 100%; margin-bottom: 2px; white-space: nowrap; font-size: 0.72rem; line-height: 1.2; font-style: italic; color: #c5d08a; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.title-rune-wrap:hover .title-rune-caption, .title-rune-wrap:focus .title-rune-caption { opacity: 1; }

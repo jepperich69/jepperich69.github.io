@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-d1d3afa85bcbf9150da39104bf259687.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-0a8d8b5e7f8cd64c633d360ec4ec1c00.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-f2be8e75c311ad54db0462fbfc92a2ce.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-0a8d8b5e7f8cd64c633d360ec4ec1c00.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ab35c6f566e26ed0d1f5aae422c836e6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5ab16f543662113d30c8067a696a3075.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-ab35c6f566e26ed0d1f5aae422c836e6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -694,31 +694,63 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (title && document.querySelector(".hero-banner") && !document.querySelector(".title-rune")) {
 
-    var rune = document.createElement("span");
+    // Wrapper holds the masked drawing plus a small italic caption that fades in on hover
 
-    rune.className = "title-rune d-none d-lg-inline-block";
+    // (a child of the masked span would be masked too, hence the wrapper).
+
+    var wrap = document.createElement("span");
+
+    wrap.className = "title-rune-wrap d-none d-lg-block";
+
+    wrap.setAttribute("tabindex", "0");
 
     var tip = "The Vegvísir symbol promises that whoever carries the symbol will not lose their way " +
 
               "in storms or bad weather, even when traveling through unfamiliar territory.";
 
+    var rune = document.createElement("span");
+
+    rune.className = "title-rune";
+
     rune.setAttribute("role", "img");
 
     rune.setAttribute("aria-label", tip);
 
-    rune.setAttribute("title", tip);
+    var cap = document.createElement("span");
 
-    rune.setAttribute("tabindex", "0");
+    cap.className = "title-rune-caption";
+
+    cap.setAttribute("aria-hidden", "true");
+
+    cap.textContent = tip;
+
+    wrap.appendChild(rune);
+
+    wrap.appendChild(cap);
 
     title.parentNode.classList.add("has-rune");
 
-    title.insertAdjacentElement("afterend", rune);
+    title.insertAdjacentElement("afterend", wrap);
 
-    if (window.bootstrap && bootstrap.Tooltip) {
+    // Size the one-line caption so it spans exactly the width of the drawing.
 
-      new bootstrap.Tooltip(rune, { placement: "bottom", trigger: "hover focus" });
+    var fitCaption = function () {
 
-    }
+      var w = wrap.clientWidth;
+
+      if (!w) return;
+
+      cap.style.fontSize = "10px";
+
+      cap.style.fontSize = (10 * w / cap.scrollWidth) + "px";
+
+    };
+
+    fitCaption();
+
+    window.addEventListener("resize", fitCaption);
+
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCaption);
 
   }
 
