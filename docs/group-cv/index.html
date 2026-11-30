@@ -664,10 +664,15 @@ ul.task-list li input[type="checkbox"] {
 </main> <!-- /main -->
 <script>
 // Quarto gives the navbar title the same link as the DTU logo (logo-href).
-// The logo goes to DTU Management; the name "Jeppe Rich" goes to the home page.
+// The logo goes to DTU Management (new tab); the name "Jeppe Rich" goes to the home page.
 document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("a.navbar-brand:not(.navbar-brand-logo)").forEach(function (a) {
     a.setAttribute("href", "https://www.jepperich.com/");
+  });
+  // The DTU logo opens in a new tab so visitors keep this site open.
+  document.querySelectorAll("a.navbar-brand-logo").forEach(function (a) {
+    a.setAttribute("target", "_blank");
+    a.setAttribute("rel", "noopener");
   });
 });
 </script>
