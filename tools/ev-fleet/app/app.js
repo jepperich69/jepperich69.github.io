@@ -22,7 +22,7 @@ const T = {
           van_bev_100k: "100.000 elvarebiler", van_bev_above_diesel: "Flere elvarebiler end dieselvarebiler",
           van_bev_half_fleet: "Halvdelen af varebilparken er el", van_diesel_below_100k: "Under 100.000 dieselvarebiler" },
     p_by: "Andel af simulerede forløb inden 2041", reached: "Nået", reached_note: "faktisk opgørelse", after: "efter", later: "senere", earlier: "tidligere", same: "uændret", months: "mdr.", month: "md.",
-    vs_fc: "mod sidste prognose", no_prev: "første måned i arkivet", methods: "Metodenotat (PDF, engelsk)", forecast: "Prognose", actual: "Faktisk",
+    vs_fc: "mod sidste prognose", prev_fc: "sidste måneds prognose", no_prev: "første måned i arkivet", methods: "Metodenotat (PDF, engelsk)", forecast: "Prognose", actual: "Faktisk",
     share_sales: "Andel af salget", share_fleet: "Andel af bilparken",
     band80: "80%-interval", year: "1. januar", fc: "prognose", pp: "procentpoint", mio: "1 mio.",
     mon: ["jan.", "feb.", "mar.", "apr.", "maj", "jun.", "jul.", "aug.", "sep.", "okt.", "nov.", "dec."], lang: "English",
@@ -92,7 +92,7 @@ const T = {
           van_bev_100k: "100,000 electric vans", van_bev_above_diesel: "More electric than diesel vans",
           van_bev_half_fleet: "Half the van fleet electric", van_diesel_below_100k: "Fewer than 100,000 diesel vans" },
     p_by: "Share of simulated paths before 2041", reached: "Reached", reached_note: "actual count", after: "after", later: "later", earlier: "earlier", same: "unchanged", months: "months", month: "month",
-    vs_fc: "vs last forecast", no_prev: "first month in the archive", methods: "Methods note (PDF)", forecast: "Forecast", actual: "Actual",
+    vs_fc: "vs last forecast", prev_fc: "last month's forecast", no_prev: "first month in the archive", methods: "Methods note (PDF)", forecast: "Forecast", actual: "Actual",
     share_sales: "Share of sales", share_fleet: "Share of the fleet",
     band80: "80% interval", year: "1 January", fc: "forecast", pp: "percentage points", mio: "1 million",
     mon: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], lang: "Dansk",
@@ -198,6 +198,28 @@ function mdelta(cur, prev) {
   const n = Math.abs(d), unit = n === 1 ? t.month : t.months;
   return `<span class="delta flat">${d > 0 ? "▶" : "◀"} ${n} ${unit} ${d > 0 ? t.later : t.earlier}</span> ${t.vs_fc}`;
 }
+/* precise goal date: day where the median forecast path crosses the goal, linear within the month.
+   Stock for month m is the end-of-month count, so the crossing lies inside month m.
+   (For monotone paths the median path's crossing = the median crossing time.) */
+function goalDate(d, goal) {
+  if (!d || !d.forecast) return null;
+  const f = d.forecast, q = f.BEV.q50, k = q.findIndex((v) => v >= goal);
+  if (k < 0) return null;
+  const a = k > 0 ? q[k - 1] : d.observed.BEV[d.observed.BEV.length - 1], b = q[k];
+  const [y, mo] = f.months[k].split("-").map(Number), dim = new Date(y, mo, 0).getDate();
+  const frac = b > a ? Math.min(Math.max((goal - a) / (b - a), 0), 1) : 1;
+  return new Date(y, mo - 1, Math.min(dim, Math.floor(frac * dim) + 1));
+}
+const dlabel = (dt) => dt.toLocaleDateString(loc(), { day: "numeric", month: "long", year: "numeric" });
+const PREV = {};   /* previous vintage per tab (full file, for its forecast path) */
+function loadPrev(want, d) {
+  if (!d.previous || PREV[want] !== undefined) return;
+  PREV[want] = null;
+  const url = CFG[want].data.replace(/forecast\.json$/, `vintages/${d.previous.vintage}.json`);
+  fetch(url, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null))
+    .then((p) => { PREV[want] = p; if (type === want && D === d) render(); }).catch(() => {});
+}
+
 /* sparkline of the last n observed months; the dot marks the latest value */
 function spark(arr, color) {
   const w = 200, h = 34, lo = Math.min(...arr), hi = Math.max(...arr), r = hi - lo || 1;
@@ -243,7 +265,14 @@ function render() {
   document.getElementById("bev-now").textContent = fmt(o.BEV[i]);
   document.getElementById("bev-delta").innerHTML = yoy(o.BEV[i], o.BEV[j], pm);
   const m1 = D.milestones[cfg.goalKey];
-  document.getElementById("m1m").textContent = m1.observed ? `${t.reached} ${mlabel(m1.median)}` : mlabel(m1.median);
+  const gd1 = m1.observed ? null : goalDate(D, cfg.goal), gd0 = goalDate(PREV[type], cfg.goal);
+  let prevTxt = "";
+  if (gd1 && gd0) {
+    const dd = Math.round((gd1 - gd0) / 864e5), cls = dd < 0 ? "up" : dd > 0 ? "down" : "flat";
+    prevTxt = ` <span class="prev-fc delta ${cls}">(${t.prev_fc}: ${dlabel(gd0)})</span>`;
+  }
+  document.getElementById("m1m").innerHTML = m1.observed ? `${t.reached} ${mlabel(m1.median)}`
+    : (gd1 ? dlabel(gd1) : mlabel(m1.median)) + prevTxt;
   document.getElementById("m1m-band").textContent = m1.observed ? t.reached_note : `${mlabel(m1.q05)} – ${mlabel(m1.q95)}`;
   const share1m = Math.min(o.BEV[i] / cfg.goal, 1);
   document.getElementById("progress-fill").style.width = (100 * share1m).toFixed(1) + "%";
@@ -665,7 +694,7 @@ function load() {
   if (DATA[want]) { D = DATA[want]; main.classList.remove("is-loading"); render(); return; }
   D = null; main.classList.add("is-loading"); render();
   fetch(CFG[want].data, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((d) => { DATA[want] = d; if (type === want) { D = d; main.classList.remove("is-loading"); render(); } })
+    .then((d) => { DATA[want] = d; loadPrev(want, d); if (type === want) { D = d; main.classList.remove("is-loading"); render(); } })
     .catch((e) => { if (type !== want) return; err.textContent = `${tt().loaderr} (${CFG[want].data}): ${e.message}`; err.hidden = false; });
 }
 document.getElementById("tabs").addEventListener("click", (ev) => {
