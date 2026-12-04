@@ -13,7 +13,7 @@
 
   <div class="jr-card">
     <div>
-      <div class="jr-card-meta"><span class="jr-badge badge-st-accepted">Accepted · in press</span> · Journal of Transport Geography (2026)</div>
+      <div class="jr-card-meta"><span class="jr-badge badge-st-accepted">Accepted · published</span> · Journal of Transport Geography (2026) · Vol. 138, 104847</div>
       <h3><a href="papers/action-space-tg/index.qmd">Generational action-space dynamics over two decades: A continuity density-field perspective</a></h3>
       <p><strong>Jeppe Rich</strong> · Physics-inspired continuity-field framework analyzing how six birth cohorts reorganize daily activity in space and time across 18 years of Danish National Travel Survey data (115,338 person-days).</p>
       <div class="jr-card-event">Latest: Accepted in Journal of Transport Geography (Nov 2026)</div>

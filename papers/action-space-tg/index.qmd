@@ -1,6 +1,6 @@
 ---
 title: "Generational action-space dynamics over two decades: A continuity density-field perspective"
-subtitle: "Journal of Transport Geography (2026)"
+subtitle: "Journal of Transport Geography (2026) · Vol. 138, 104847"
 author: "Jeppe Rich"
 date: "2026-11-06"
 toc: true

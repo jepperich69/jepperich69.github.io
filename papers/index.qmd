@@ -40,7 +40,7 @@ Pre-submission research projects are listed by internal project identifier (`Pub
 
 ### 2026
 1. **Rich J.** (2026). On the theoretical distribution of cost overruns: A lognormal baseline. *Transportation Research Part A*, 212, 105189. [DOI](https://doi.org/10.1016/j.tra.2026.105189) · [Detail & Slides](optimism-bias-part-a/index.qmd)
-2. **Rich J.** (2026). Generational action-space dynamics over two decades: A continuity density-field perspective. *Journal of Transport Geography* (in press). [DOI](https://doi.org/10.1016/j.jtrangeo.2026.104847) · [Detail & Code](action-space-tg/index.qmd)
+2. **Rich J.** (2026). Generational action-space dynamics over two decades: A continuity density-field perspective. *Journal of Transport Geography*, 138, 104847. [DOI](https://doi.org/10.1016/j.jtrangeo.2026.104847) · [Detail & Code](action-space-tg/index.qmd)
 3. **Jensen A.F., Mabit S.E., Rich J.** (2026). Would you let your car feed the grid? Comparing vehicle-to-grid smart charging preferences across six European countries. *Energy Research & Social Science*, 139, 104855. [DOI](https://doi.org/10.1016/j.erss.2026.104855)
 3. **Mabit S.E., Bunch D.S., Jensen A.F., Rich J.** (2026). Spatial differences in PEV demand: The case of Denmark. *Journal of Transport Geography*, 131, 104538. [DOI](https://doi.org/10.1016/j.jtrangeo.2025.104538)
 4. **Rich J.** (2026). Beyond Box-Cox: A diffusion-inspired functional framework for nonlinear demand and discrete choice modeling. *Transportation Research Part B*, 204, 103380. [DOI](https://doi.org/10.1016/j.trb.2025.103380) · [Detail Page](nonlinear-diffusion-part-b/index.qmd)

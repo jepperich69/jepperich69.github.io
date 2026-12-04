@@ -31,11 +31,12 @@ papers:
   events: []
 - id: Pub_ActionSpace_TG
   status: accepted
-  substatus: in press
+  substatus: published
   title: 'Generational action-space dynamics over two decades: A continuity density-field perspective'
   authors: Jeppe Rich
   venue: Journal of Transport Geography
   year: 2026
+  volume: Vol. 138, 104847
   slug: action-space-tg
   featured: true
   summary: Physics-inspired continuity-field framework analyzing how six birth cohorts reorganize daily
@@ -49,6 +50,8 @@ papers:
   events:
   - date: 2026-11
     text: Accepted in Journal of Transport Geography
+  - date: 2026-11
+    text: Published in Journal of Transport Geography, Vol. 138, 104847
 - id: Pub_NonlinearDiffusion_PartB
   status: accepted
   substatus: published
