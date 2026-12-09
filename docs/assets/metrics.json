@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T06:53:13Z",
+  "updated_at": "2026-12-09T19:53:35Z",
   "updated_date": "2026-12-09",
   "source": "Google Scholar",
   "citations_all": 3615,
@@ -9,13 +9,13 @@
   "i10_index": 64,
   "i10_index_5y": 51,
   "openalex_works": 129,
-  "openalex_citations": 2719,
-  "openalex_h_index": 29,
+  "openalex_citations": 2725,
+  "openalex_h_index": 30,
   "openalex_i10_index": 55,
   "scopus_documents": 74,
-  "scopus_citations": 2077,
+  "scopus_citations": 2078,
   "scopus_h_index": 27,
-  "scopus_updated_date": "2026-12-08",
+  "scopus_updated_date": "2026-12-09",
   "scopus_i10_index": 46,
   "scholar_updated_date": "2026-12-09"
 }
