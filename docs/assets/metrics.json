@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-12T21:28:42Z",
-  "updated_date": "2026-12-12",
+  "updated_at": "2026-12-13T14:50:51Z",
+  "updated_date": "2026-12-13",
   "source": "Google Scholar",
   "citations_all": 3623,
   "citations_5y": 2760,
@@ -8,8 +8,8 @@
   "h_index_5y": 27,
   "i10_index": 64,
   "i10_index_5y": 51,
-  "openalex_works": 128,
-  "openalex_citations": 2748,
+  "openalex_works": 129,
+  "openalex_citations": 2753,
   "openalex_h_index": 30,
   "openalex_i10_index": 55,
   "scopus_documents": 74,
@@ -17,5 +17,5 @@
   "scopus_h_index": 28,
   "scopus_updated_date": "2026-12-12",
   "scopus_i10_index": 46,
-  "scholar_updated_date": "2026-12-12"
+  "scholar_updated_date": "2026-12-13"
 }
