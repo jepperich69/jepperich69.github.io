@@ -1,7 +1,7 @@
 ---
 title: "Transport Elasticity Calculator Denmark: verification"
 description: "How the Transport Elasticity Calculator is checked: automated tests, cross-validation, a symbolic check of the documentation and an independent code review."
-subtitle: "Version 0.1 (BETA) · checks run on 28 November 2026"
+subtitle: "Version 0.2 (BETA) · checks run on 28 November 2026, tests rerun on 20 December 2026"
 toc: true
 ---
 
@@ -56,6 +56,8 @@ On 28 November 2026 the engine, the data builder, the page and the documentation
 ## Documentation updates
 
 **30 November 2026** (no change to the model or the results): the documentation was rewritten in plainer language, the notation table was moved to an appendix at the end, and a statement on the use of AI was added. No equation or number was changed.
+
+**20 December 2026, version 0.2** (no change to the model, the calibration or the results): the calculator got a chart of car ownership, mouse-over explanations in the table of who is affected, a warning for large fare cuts and vertical axis labels in the tour-length charts. The texts were simplified. The description of the cost-sharing slider in the documentation was corrected to what the calculator does: the passenger's share is scaled and the driver pays the rest. The automated tests (33 calculation checks plus the ownership and page tests) were rerun and pass.
 
 ## What is not checked
 

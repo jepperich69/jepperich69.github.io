@@ -158,14 +158,28 @@ details summary { cursor: pointer; font-weight: 600 }
 #bars text { font-size: 12px; fill: var(--muted); font-family: var(--font-body) }
 #bars text.v { fill: var(--ink); font-family: var(--font-data) }
 .beta-badge .ver { font-weight: 600; letter-spacing: 0; margin-left: 4px }
+#ownChart svg { width: 100%; height: auto; display: block }
+#ownChart text { font-size: 12px; fill: var(--muted); font-family: var(--font-body) }
+#ownChart text.v { fill: var(--ink); font-family: var(--font-data) }
+#ownChart text.q { fill: var(--ink); font-weight: 650 }
+#ownChart text.in2 { fill: var(--surface) }
+.own0, .sw.o0 { fill: color-mix(in srgb, var(--accent) 22%, var(--surface)); background: color-mix(in srgb, var(--accent) 22%, var(--surface)) }
+.own1, .sw.o1 { fill: color-mix(in srgb, var(--accent) 55%, var(--surface)); background: color-mix(in srgb, var(--accent) 55%, var(--surface)) }
+.own2, .sw.o2 { fill: var(--accent); background: var(--accent) }
+td[data-tip] { cursor: help }
+td[data-tip]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px }
+.tip { position: fixed; z-index: 50; max-width: 340px; background: var(--ink); color: var(--surface); padding: 8px 11px; border-radius: var(--r);
+  font-size: .82rem; line-height: 1.45; pointer-events: none; box-shadow: 0 4px 14px rgba(0, 0, 0, .25) }
   ul.refs li { margin: .25rem 0; }
 </style>
 
+<div class="tip" id="tip" role="tooltip" hidden></div>
 <div class="wrap">
   <header class="top">
     <div>
-      <h1><span id="hdrTitle">Elasticitetsmodel</span> <span class="beta-badge">BETA<span class="ver">v0.1</span></span></h1>
+      <h1><span id="hdrTitle">Elasticitetsmodel</span> <span class="beta-badge">BETA<span class="ver">v0.2</span></span></h1>
       <p id="hdrDesc">Pull the sliders to change the price or travel time of driving and public transport, and see how everyday trips, mileage and travel spending per person respond across trip purposes, income groups and car ownership.</p>
+      <p id="verNote" style="font-size:.78rem">New in version 0.2: chart of car ownership, more mouse-over explanations and a warning for large fare cuts.</p>
     </div>
     <div class="status">
       <div class="seg" id="langSeg" role="group" aria-label="Language / Sprog">
@@ -202,7 +216,7 @@ details summary { cursor: pointer; font-weight: 600 }
         <input type="range" id="PT" min="-50" max="50" step="1" value="0"></div>
       <div class="ctl"><div class="row"><label for="OC" id="lblOC">Annual car-ownership cost</label><output id="oOC">0%</output></div>
         <input type="range" id="OC" min="-50" max="100" step="1" value="0"><small id="ownControlNote">Experimental: what happens if owning a car gets more expensive (e.g. annual tax)? First, some households shed a car; next, having fewer cars reduces driving. Works with NL and MNL.</small></div>
-      <div class="status"><button id="reset">Reset</button><span class="chip warn" id="shockWarn" hidden>Beyond ±20%: large change — curve shape is extrapolated</span></div>
+      <div class="status"><button id="reset">Reset</button><span class="chip warn" id="shockWarn" hidden>Beyond ±20%: the shape of the curve is extrapolated</span><span class="chip warn" id="fareWarn" hidden>Large fare cut: the number of new trips is too low, and the shift from car is probably too high</span></div>
       <div class="group">
         <div class="lbl" id="lblAssumpHead">Advanced: model and assumptions</div>
         <div class="ctl">
@@ -235,7 +249,7 @@ details summary { cursor: pointer; font-weight: 600 }
 
     <main>
       <details class="card guide">
-        <summary id="guideTitle">How to understand the model — in plain words</summary>
+        <summary id="guideTitle">How the model works, in brief</summary>
         <div data-lang-block="en">
           <div class="guide-grid">
             <div class="guide-item">
@@ -243,7 +257,7 @@ details summary { cursor: pointer; font-weight: 600 }
               <p>The baseline comes from the Danish National Travel Survey (TU) for 2023. The population is divided into 5 household income groups (lowest <em>Q1</em> to highest <em>Q5</em>) and households with <em>0</em>, <em>1</em> or <em>2+ cars</em>. A <em>tour</em> is a whole round trip from home and back.</p>
             </div>
             <div class="guide-item">
-              <b>2. Time vs. money — why groups react differently</b>
+              <b>2. Time vs. money: why groups react differently</b>
               <p>Travellers weigh money cost against travel time. High-income groups value their time more highly (higher <em>value of time</em>), so a 10% price increase bothers them less in minutes than it bothers low-income groups, who cut back or switch mode more.</p>
             </div>
             <div class="guide-item">
@@ -263,12 +277,12 @@ details summary { cursor: pointer; font-weight: 600 }
               <p>Grundlaget er Transportvaneundersøgelsen (TU) opgjort for 2023. Befolkningen er delt i 5 indkomstgrupper efter husstandsindkomst (laveste <em>K1</em> til højeste <em>K5</em>) samt husstande med <em>0</em>, <em>1</em> eller <em>2+ biler</em>. En <em>tur</em> er hele rejsen hjemmefra og hjem igen.</p>
             </div>
             <div class="guide-item">
-              <b>2. Tid mod penge — hvorfor reagerer grupper forskelligt?</b>
+              <b>2. Tid mod penge: hvorfor reagerer grupper forskelligt?</b>
               <p>Når man rejser, vejer man pris op mod rejsetid. Højindkomstgrupper har en højere <em>tidsværdi</em> (de betaler gerne mere for at spare tid). Derfor fylder en prisstigning mindre for dem end for lavindkomstgrupper, som til gengæld tilpasser deres rejser mere.</p>
             </div>
             <div class="guide-item">
               <b>3. Hvem betaler regningen? ("Hvem rammes")</b>
-              <p>Hvor meget en prisændring rammer pengepungen, afhænger først og fremmest af <strong>hvor meget gruppen allerede kører i bil eller bruger kollektiv trafik i dag</strong> — og i anden række af, hvor meget de ændrer adfærd (målt ved <em>rule-of-half</em>: prisændring × gennemsnitlig kørsel før og efter).</p>
+              <p>Hvor meget en prisændring rammer pengepungen, afhænger først og fremmest af <strong>hvor meget gruppen allerede kører i bil eller bruger kollektiv trafik i dag</strong>, og i anden række af, hvor meget de ændrer adfærd (målt ved <em>rule-of-half</em>: prisændring × gennemsnitlig kørsel før og efter).</p>
             </div>
             <div class="guide-item">
               <b>4. Brug for den tekniske dokumentation?</b>
@@ -349,8 +363,16 @@ details summary { cursor: pointer; font-weight: 600 }
       </section>
 
       <section class="card">
-        <div class="card-head"><div><h2 id="h2Own">Car ownership</h2><p id="ownNote"></p></div><button data-copy="ownership">Copy CSV</button></div>
-        <div class="tbl"><table id="ownTbl"></table></div>
+        <div class="card-head"><div><h2 id="h2Own">Car ownership</h2><p id="ownNote"></p></div>
+          <div class="status">
+            <div class="seg" role="group" aria-label="View">
+              <button data-own="chart" aria-pressed="true" id="btnOwnChart">Chart</button>
+              <button data-own="table" aria-pressed="false" id="btnOwnTbl">Numbers</button>
+            </div>
+            <button data-copy="ownership">Copy CSV</button>
+          </div></div>
+        <div id="ownChart"></div>
+        <div class="tbl" id="ownTblWrap" hidden><table id="ownTbl"></table></div>
       </section>
       <section class="card">
         <div class="card-head"><div><h2 id="h2Wb">Workbook and calibration</h2><p id="pWb">All inputs come from one Excel workbook. Upload an edited copy to test your own data; the page checks it and recalibrates automatically. See <a href="#data">Data and assumptions</a> for the contents.</p></div></div>
@@ -420,8 +442,8 @@ details summary { cursor: pointer; font-weight: 600 }
     <main data-lang-block="en">
       <section class="card prose">
         <h2>What the model is</h2>
-        <p>A fast surrogate of the Danish national model LTM 2.3 (<a href="#ref-rich2022">Rich, 2022</a>; <a href="#ref-richhansen2016">Rich and Hansen, 2016</a>) for uniform percentage changes in car cost per km, car travel time, public-transport fare and public-transport time. It approximately reproduces selected LTM tour, length and mileage elasticities by trip purpose and mode, applies them to the 2023 travel pattern from the Danish travel survey (TU), and splits the result by income quintile, household car ownership and tour length. It is not a network model: shocks apply everywhere at once, and there is no route, destination-zone or time-of-day detail.</p>
-        <p>The model reverse-engineers LTM 2.3 from its elasticities: its response parameters are calibrated so that it reproduces LTM's elasticities. Wherever LTM's structure and coefficients are known, they are imposed rather than calibrated, and the model is rebased to the 2023 travel pattern. The calibrated parameters are reduced-form and are not LTM's own.</p>
+        <p>A fast surrogate of the Danish national model LTM 2.3 (<a href="#ref-rich2022">Rich, 2022</a>; <a href="#ref-richhansen2016">Rich and Hansen, 2016</a>) for uniform percentage changes in car cost per km, car travel time, public-transport fare and public-transport time. The model gives approximately the same tour, length and mileage elasticities as LTM for selected trip purposes and modes. The elasticities are applied to the 2023 travel pattern from the Danish travel survey (TU), and the results are split by income quintile, household car ownership and tour length. It is not a network model. Shocks apply everywhere at once, and there is no route, destination-zone or time-of-day detail.</p>
+        <p>The model is built backwards from the elasticities of LTM 2.3. The response parameters are calibrated so that the elasticities of the model are those of LTM. Wherever LTM's structure and coefficients are known, they are imposed rather than calibrated, and the model is rebased to the 2023 travel pattern. The calibrated parameters are reduced-form and are not LTM's own.</p>
         <p><b>Long-term elasticities.</b> The elasticities of LTM, and therefore the sensitivities of this model, are long-term elasticities. They assume that travellers have adapted fully to the new costs and times, including the choice of workplace and other destinations, so that demand has settled in a new equilibrium. In reality, people do not change job or residence as soon as a price changes, and the adjustment takes place over several years. The response in the first years after a change is therefore smaller than the response reported by the model (<a href="#ref-goodwin1992">Goodwin, 1992</a>).</p>
         <p>Purposes: commute, education, escort, shopping, leisure, business. Modes: walk, bike, car driver alone (SOV), car driver with passengers (HOV), car passenger, public transport (incl. long-distance bus). Domestic air is excluded. Primary-tour elasticities are applied to all tours.</p>
       </section>
@@ -430,39 +452,39 @@ details summary { cursor: pointer; font-weight: 600 }
         <ol>
           <li><b>TU tabulation</b> (<code>code/data_prep/tu_tabulate.py</code>, run by DTU staff on the TU database). Closed home-based tours on weekdays outside summer, persons 10–84. SessionWeight is rescaled per year after the weekday filter and divided by the number of pooled years, so every count is national tours per average weekday. Household and personal income are deflated to 2023 prices, top-coded at the weighted 99.5th percentile, and the 30–47% missing incomes are imputed by weighted random hot-deck (10 imputations, classes from age × occupation × cars × adults × education × region × urbanity down to cars only; household cars stay in every class). Output: tours by purpose × quintile × cars × mode × band, persons and car ownership by quintile, income levels, occupancy, season tickets, fares, diagnostics.</li>
           <li><b>Workbook build</b> (<code>code/data_prep/build_workbook.py</code>). Parses the primary sources directly: Rich (2022) Tables 5.7, 5.8 and 6.28–6.45; the GMM 4.0 note's distance-band trips and pivoted LTM elasticities; TERESA 6.21 value of time; TOEE 2.2 car-cost components; the PT fare fit of Argyros, Jensen and Rich (2026). Thin TU cells are shrunk toward purpose × cars shares (k = 30 pseudo-observations). The result is one long-format workbook, <code>Data/elasticity_inputs.xlsx</code> (schema <code>elasticity-inputs/2</code>), checked on build: all 432 targets present, mileage = trips × length, shares sum to one, cost shares in [0, 1].</li>
-          <li><b>Engine</b> (<code>engine2.js</code>, runs in the browser and in Node). Reads the workbook sheets, calibrates, rebases and runs scenarios. The page parses the workbook with SheetJS; precomputed calibrations of all three models are used when the workbook's fingerprint matches, otherwise the page recalibrates the selected model (5–20 s).</li>
+          <li><b>Engine</b> (<code>engine2.js</code>, runs in the browser and in Node). Reads the workbook sheets, calibrates, rebases and runs scenarios. The workbook is read on the page with SheetJS. Precomputed calibrations of all three models are used when the fingerprint of the workbook is the same. Otherwise the selected model is recalibrated in the browser (5–20 s).</li>
         </ol>
       </section>
       <section class="card prose">
         <h2>Generalised time and cost sharing</h2>
         <p>All three models share the level-of-service input. Money is converted to minutes by the value of time, and a shock changes generalised time by the factor <code>1 + sC x_cost + (1 − sC) x_time</code>:</p>
         <div class="eq">GT_m = T_m + s_m · C / VoT</div>
-        <p><code>sC</code> is the money share of generalised time. Cost sharing is structural: the money-to-time odds of HOV and car passenger equal the SOV odds times their cost share <code>s_m</code>, from the load factors in Rich (2022) Table 5.8 (<code>s_HOV = 1/(1 + L)</code>, <code>s_CP = (1 − 1/(1 + L_P)) / max(1, L_P)</code>). The cost-sharing slider scales these shares.</p>
+        <p><code>sC</code> is the money share of generalised time. Cost sharing is structural: the money-to-time odds of HOV and car passenger equal the SOV odds times their cost share <code>s_m</code>, from the load factors in Rich (2022) Table 5.8 (<code>s_HOV = 1/(1 + L)</code>, <code>s_CP = (1 − 1/(1 + L_P)) / max(1, L_P)</code>). The cost-sharing slider scales the passenger's share, and the driver with passengers pays the rest of the vehicle cost.</p>
       </section>
       <section class="card prose">
         <h2>Model alternatives</h2>
         <p>The three models use the same data, segments (purpose × income quintile × cars), shocks, cost sharing, rebasing and outputs. They differ in how travellers substitute between modes and tour lengths.</p>
-        <p><b>Multinomial logit (MNL), mode × tour length.</b> Each cell chooses among six modes in six tour-length bands, with a length distribution inside each band, or not to travel. Every alternative competes with every other in the same way. The aggregate responses still differ between modes because cells and tour lengths differ: a car-cost rise hits long car tours hardest, so the modes that are common at those lengths gain most. This is the simplest model to explain, and it gives national car-kilometre results close to the other two.</p>
-        <p><b>Nested logit (NL), mode × tour length (default).</b> The LTM 2.3 mode–destination structure, with the destination represented by tour length (Rich, 2022, Tables 5.1 and 8.49). For commute, escort, shopping, leisure and business, length is on top and mode below, p(m|d)p(d): a traveller changes mode more readily than destination. For education, mode is on top, p(d|m)p(m). The logsum parameter θ (0 &lt; θ ≤ 1) is calibrated per purpose; θ = 1 gives the MNL. Values below 1, as in LTM (0.50–0.92), mean less than perfect substitution across the upper level.</p>
+        <p><b>Multinomial logit (MNL), mode × tour length.</b> In each cell, the choice is among six modes in six tour-length bands, with a length distribution inside each band, or not to travel. All alternatives are equally close substitutes. The aggregate responses still differ between modes because cells and tour lengths differ. A car-cost rise reduces long car tours the most, so the modes that are common at those lengths increase the most. This is the simplest model to explain, and it gives national car-kilometre results close to the other two.</p>
+        <p><b>Nested logit (NL), mode × tour length (default).</b> The LTM 2.3 mode–destination structure, with the destination represented by tour length (Rich, 2022, Tables 5.1 and 8.49). For commute, escort, shopping, leisure and business, length is on top and mode below, p(m|d)p(d). A traveller therefore changes mode more readily than destination. For education, mode is on top, p(d|m)p(m). The logsum parameter θ (0 &lt; θ ≤ 1) is calibrated per purpose, and θ = 1 gives the MNL. Values below 1, as in LTM (0.50–0.92), mean less than perfect substitution across the upper level.</p>
         <div class="eq">ΔV_{m,l} = −β_m [ (l/20)^φC · h_C + (l/20)^φT · h_T ]          h_C + h_T = ln(1 + sC x_cost + (1 − sC) x_time)</div>
-        <p>The utility change grows with tour length <code>l</code> (exponent φ, separately for cost and time), so long tours shorten or change mode. Because cost and time have different exponents, the value of time implied by the model varies with tour length and differs from the value of time put in; for a 100 km commute it is about 70% of it. Walk and bike are distributed over lengths by LTM's linear time utility (time coefficients from Rich, 2022, Table 8.25, at 5 and 15 km/h). Base shares are the observed TU shares, so a scenario is evaluated in closed form, without solving equations. Bands and kilometres are model output and add up to the totals.</p>
-        <p><b>IPDL over modes.</b> The inverse product differentiation logit (Fosgerau, Monardo and de Palma, 2024) with four overlapping nesting dimensions across modes; the fourth separates walk from bike.</p>
+        <p>The utility change grows with tour length <code>l</code> (exponent φ, separately for cost and time), so long tours shorten or change mode. Because cost and time have different exponents, the implied value of time varies with tour length and differs from the input value of time. For a 100 km commute it is about 70% of the input value. Walk and bike are distributed over lengths by LTM's linear time utility (time coefficients from Rich, 2022, Table 8.25, at 5 and 15 km/h). Base shares are the observed TU shares, so a scenario is evaluated in closed form, without solving equations. Bands and kilometres are model output and add up to the totals.</p>
+        <p><b>IPDL over modes.</b> The inverse product differentiation logit (Fosgerau, Monardo and de Palma, 2024) with four overlapping nesting dimensions across modes. The fourth separates walk from bike.</p>
         <div class="eq">δ_j = (1 − Σ_d μ_d) ln s_j + Σ_d μ_d ln s_{d(j)} − ln s_0          Δδ_j = β_j ln(1 + sC_j x_cost + (1 − sC_j) x_time)</div>
-        <p>Tour length follows a log-linear pivot on LTM's length elasticities, and bands are split by LTM's distance profiles. The IPDL fits the trip elasticities best in sample and predicts held-out cross-elasticities best. It predicts held-out own elasticities poorly (cross-validation RMSE 0.44, against 0.21 for the NL), and LTM itself has no nests between modes.</p>
-        <p><b>Choice of model.</b> The default model is a nested logit, the same model family as LTM 2.3. The nesting follows LTM for commuting, education and business. For escort, shopping and leisure, the opposite ordering predicts left-out elasticities clearly better, because the model represents destinations by tour length rather than by zone. One tour length pools zones with very different public transport, so a change of mode at the same length becomes the closest substitute. The IPDL is a flexible alternative for elasticities from other sources, where the structure that generated them is unknown. For LTM's own elasticities it predicts left-out own elasticities worse than the nested logit.</p>
+        <p>Tour length follows a log-linear pivot on LTM's length elasticities, and bands are split by LTM's distance profiles. With the IPDL, the fit to the trip elasticities is the best in sample, and the prediction of held-out cross-elasticities is also the best. The prediction of held-out own elasticities is poor (cross-validation RMSE 0.44, against 0.21 for the NL). LTM itself has no nests between modes.</p>
+        <p><b>Choice of model.</b> The default model is a nested logit, the same model family as LTM 2.3. The nesting follows LTM for commuting, education and business. For escort, shopping and leisure, the opposite ordering gives clearly better predictions of the left-out elasticities, because destinations are represented by tour length and not by zone. One tour length pools zones with very different public transport, so a change of mode at the same length becomes the closest substitute. The IPDL is a flexible alternative for elasticities from other sources, where the structure that generated them is unknown. For LTM's own elasticities, the IPDL gives poorer predictions of left-out own elasticities than the nested logit.</p>
       </section>
       <section class="card prose">
         <h2>Calibration</h2>
-        <p>Per purpose, the parameters are fitted on the TU 2009–11 cells (income quintile × cars, each with its own shares and relative value of time), so that the cells aggregated reproduce the LTM 2.3 elasticities. Calibrating one representative traveller and then applying segmented cells understated elasticities by about a third; calibrating on the same cells removes this demonstrated discrepancy between a representative traveller and the cells. It does not by itself show that the income pattern of the responses is right.</p>
+        <p>Per purpose, the parameters are fitted on the TU 2009–11 cells (income quintile × cars, each with its own shares and relative value of time), so that the aggregate elasticities over the cells are those of LTM 2.3. Calibrating one representative traveller and then applying segmented cells gave elasticities that were about a third too small. Calibrating on the same cells removes this difference. The calibration does not by itself show that the income pattern of the responses is right.</p>
         <p><b>NL and MNL.</b> Free parameters: θ (NL only), four β, the length exponents φ for car and PT with a separate cost exponent, a share tilt per mode, and the SOV and PT money shares. Targets: 24 trip elasticities (weight 1), 24 mileage elasticities (1), 24 average-length elasticities (0.3) and 48 band elasticities (0.1). Levenberg–Marquardt from three starting points.</p>
         <p><b>IPDL.</b> Free parameters: four nest weights μ, the share tilt, four β and the money shares. Targets: the 24 trip elasticities. Levenberg–Marquardt from two starting points.</p>
-        <p>In both, the tilt (alternative-specific shifts absorbing differences between TU tour shares and LTM's weights) is penalised toward zero, and the money shares toward priors from TOEE fuel + tyres cost, TERESA value of time and the PT fare.</p>
+        <p>In both, the tilt (alternative-specific shifts that cover differences between TU tour shares and LTM's weights) is penalised toward zero, and the money shares toward priors from TOEE fuel + tyres cost, TERESA value of time and the PT fare.</p>
       </section>
       <section class="card prose">
         <h2>Rebasing to 2023</h2>
         <ul>
-          <li>Cell shares are replaced by TU 2023 shares (2018–19, 2022–24). Levels are TU tours, not GMM trips: GMM's tables count trips and are about 3.2 times TU's tour totals.</li>
-          <li>Money-to-time odds are scaled by <code>r = cost growth / VoT growth</code>: car fuel + tyres 2010→2023 (TOEE, 0.94) over value-of-time growth (TERESA, 1.20), r ≈ 0.78. The TERESA total operating cost is not used: it contains the 2020–21 method break in repair costs.</li>
+          <li>Cell shares are replaced by TU 2023 shares (2018–19, 2022–24). Levels are TU tours and not GMM trips. GMM's tables count trips and are about 3.2 times TU's tour totals.</li>
+          <li>Money-to-time odds are scaled by <code>r = cost growth / VoT growth</code>: car fuel + tyres 2010→2023 (TOEE, 0.94) over value-of-time growth (TERESA, 1.20), r ≈ 0.78. The TERESA total operating cost is not used, because it contains the 2020–21 method break in repair costs.</li>
           <li>Each cell's odds are also scaled by the average traveller's value of time over the cell's own, read from Rich (2022) Table 5.7 at the cell's relative personal income.</li>
           <li>All other parameters (θ, φ, μ, β, cost shares) are kept from calibration.</li>
         </ul>
@@ -471,24 +493,24 @@ details summary { cursor: pointer; font-weight: 600 }
         <h2>Outputs</h2>
         <ul>
           <li><b>Tours and kilometres</b> by purpose and mode; car vehicle-km = SOV km + HOV km; occupancy = car person-km per vehicle-km (persons 10–84).</li>
-          <li><b>Tour-length bands</b>: NL and MNL choose mode and length jointly, so bands are model output and add up to the totals in tours and kilometres. IPDL: each purpose × mode result is split over six bands using LTM's band elasticities on TU 2023 band weights and rescaled to the total tours. Shocks cannot differ by distance.</li>
-          <li><b>Money burden</b> by income quintile × cars, rule of half: the car cost change per km × cost share × the average of base and scenario kilometres, and the PT fare change (13.1 DKK per trip × average tours + 0.92 DKK/km × average kilometres), annualised by 300 days and divided by persons 10–84. Time losses are not valued; revenue use is out of scope.</li>
+          <li><b>Tour-length bands</b>: In NL and MNL, mode and length are chosen jointly, so bands are model output and add up to the totals in tours and kilometres. IPDL: each purpose × mode result is split over six bands using LTM's band elasticities on TU 2023 band weights and rescaled to the total tours. Shocks cannot differ by distance.</li>
+          <li><b>Money burden</b> by income quintile × cars, rule of half: the car cost change per km × cost share × the average of base and scenario kilometres, and the PT fare change (13.1 DKK per trip × average tours + 0.92 DKK/km × average kilometres), annualised by 300 days and divided by persons 10–84. Time losses are not valued. The use of revenue is not included.</li>
           <li><b>Comparison</b>: a log-linear pivot on the LTM targets is shown under each headline figure, and the elasticity table shows LTM 2.3 after pivoting (Pedersen, 2021).</li>
         </ul>
       </section>
       <section class="card prose">
         <h2>Checks</h2>
         <ul>
-          <li>Node test suite (<code>code/engine/test_engine2.js</code>, 27 checks). IPDL: workbook validation, fit RMSE &lt; 0.03 per purpose, walk ≠ bike, zero shock = identity, cell totals = TU totals, calibration reproducibility, negative own elasticities after rebasing, value-of-time gradient, cost-sharing direction, bands add up, burden zero/positive/linear, shock warning, solver convergence at large time cuts. NL: trip and mileage fit, θ in (0, 1], zero shock = identity, cell totals = TU totals, bands reconcile with the totals in tours and kilometres, additive band responses to opposing shocks, long tours respond more, finite results over the slider grid, negative own elasticities after rebasing, burden signs.</li>
-          <li>TU script tested on synthetic data with the TU schema (<code>code/data_prep/test_tu_tabulate.py</code>); imputed and observed income distributions agree (median 693 vs 706 thousand DKK).</li>
+          <li>Node test suite (<code>code/engine/test_engine2.js</code>, 33 checks). IPDL: workbook validation, fit RMSE &lt; 0.03 per purpose, walk ≠ bike, zero shock = identity, cell totals = TU totals, calibration reproducibility, negative own elasticities after rebasing, value-of-time gradient, cost-sharing direction, bands add up, burden zero/positive/linear, shock warning, solver convergence at large time cuts. NL: trip and mileage fit, θ in (0, 1], zero shock = identity, cell totals = TU totals, bands reconcile with the totals in tours and kilometres, additive band responses to opposing shocks, long tours respond more, finite results over the slider grid, negative own elasticities after rebasing, burden signs.</li>
+          <li>TU script tested on synthetic data with the TU schema (<code>code/data_prep/test_tu_tabulate.py</code>). The imputed and observed income distributions are close (median 693 vs 706 thousand DKK).</li>
           <li>The workbook parsed by SheetJS gives the same calibration as the Node test path.</li>
         </ul>
       </section>
       <section class="card prose">
         <h2>Limits</h2>
         <ul>
-          <li>Responses beyond ±20% follow the curvature of the selected model; LTM runs at −25/+25/+50% would pin it (a <code>curvature</code> sheet is reserved).</li>
-          <li>The NL represents destinations by tour length only; zone-level differences (urban/rural, PT supply) are absorbed by θ and the cells, so the fitted θ is not the same parameter as LTM's logsum.</li>
+          <li>Responses beyond ±20% follow the curvature of the selected model. LTM runs at −25/+25/+50% can be used to determine the curvature (a <code>curvature</code> sheet is reserved).</li>
+          <li>In the NL, destinations are represented by tour length only. Zone-level differences (urban/rural, PT supply) are therefore part of θ and the cells, so the fitted θ is not the same parameter as LTM's logsum.</li>
           <li>Experimental ownership extension (NL/MNL): V_qc = ASC_qc − γ K c (Y_q / Ȳ)^−λ, with annual household income Y and fixed annual cost K per car in 2023 DKK. The 2+ category is represented by two cars. Constants are rebased by quintile to preserve observed person-weighted household ownership shares. γ matches an aggregate ownership elasticity with respect to fixed cost (default −0.4, De Jong et al., 2009); λ sets how cost sensitivity falls with income (default 0.37, the income slope of LTM value of time). The aggregate elasticity does not depend on the reference cost K, which only converts a DKK change into a percentage. The earlier β ln(Y − Kc) form tied the cost elasticity to the income elasticity (ε_K = −ε_Y) and is approximately the case λ = 1. Neither assumption validates ownership-to-use effects. For each original population cell, mode and length probabilities are recalculated under all three ownership states using LTM Table 8.24 coefficients. Frequency effects use Table 8.28, with the zero-tour probability calibrated to the observed mean frequency and positive-frequency constants transferred from LTM. Children and other unobserved attributes are absorbed by calibration. Expected conditional demand is weighted by ownership probabilities as in <a href="#ref-richhansen2016">Rich and Hansen (2016)</a>, Eq. (3). The ratio of new to baseline expected demand is pivoted onto the existing scenario result, retaining baseline controls. This is a reduced-form transfer of LTM coefficients, not a replication of LTM: nesting, aggregation and utility scales differ. It requires independent LTM ownership scenarios for validation. Transport costs and times do not feed back into ownership. The monetary table excludes fixed ownership costs; household counts and a consistent household incidence allocation are not available.</li>
           <li>Placeholders: PT fare growth 2010–2023 (r_pt = 1), annual days for the burden (300), annual km per car (15,000); the CPI ratio 2023/2010 (1.27) is provisional.</li>
           <li>Burden is per person aged 10–84, not per household.</li>
@@ -526,9 +548,9 @@ details summary { cursor: pointer; font-weight: 600 }
     <main data-lang-block="da" hidden>
       <section class="card prose">
         <h2>Hvad modellen er (teknisk dokumentation)</h2>
-        <p>En hurtig surrogatmodel for Landstrafikmodellen (LTM 2.3) (<a href="#ref-rich2022-da">Rich, 2022</a>; <a href="#ref-richhansen2016-da">Rich og Hansen, 2016</a>) til beregning af ensartede procentvise ændringer i bilomkostning pr. km, rejsetid i bil, billetpris i kollektiv trafik og rejsetid i kollektiv trafik. Modellen genskaber med god tilnærmelse udvalgte af LTM's tur-, længde- og kilometerelasticiteter fordelt på turformål og transportmiddel, anvender dem på 2023-rejsemønsteret fra Transportvaneundersøgelsen (TU) og opdeler resultaterne på indkomstkvintiler, husstandens bilrådighed og turlængde. Det er ikke en netværksmodel: stød påføres ensartet overalt, og der er ingen rute-, zone- eller tidsrumsdetaljer.</p>
-        <p>Modellen er bygget baglæns fra LTM 2.3's elasticiteter: dens adfærdsparametre kalibreres, så den genskaber LTM's elasticiteter. Hvor LTM's struktur og koefficienter er kendte, lægges de ind direkte i stedet for at blive kalibreret, og modellen er genbaseret til rejsemønsteret i 2023. De kalibrerede parametre er reduceret form og ikke LTM's egne.</p>
-        <p><b>Langsigtede elasticiteter.</b> LTM's elasticiteter, og dermed denne models følsomheder, er langsigtede elasticiteter. De forudsætter, at de rejsende har tilpasset sig fuldt ud til de nye omkostninger og rejsetider, også i valget af arbejdsplads og andre destinationer, så efterspørgslen har fundet en ny ligevægt. I virkeligheden skifter folk ikke job eller bolig, så snart en pris ændres, og tilpasningen sker over flere år. Reaktionen i de første år efter en ændring er derfor mindre end den, modellen viser (<a href="#ref-goodwin1992-da">Goodwin, 1992</a>).</p>
+        <p>En hurtig surrogatmodel for Landstrafikmodellen (LTM 2.3) (<a href="#ref-rich2022-da">Rich, 2022</a>; <a href="#ref-richhansen2016-da">Rich og Hansen, 2016</a>) til beregning af ensartede procentvise ændringer i bilomkostning pr. km, rejsetid i bil, billetpris i kollektiv trafik og rejsetid i kollektiv trafik. Modellen giver med god tilnærmelse de samme tur-, længde- og kilometerelasticiteter som LTM for udvalgte turformål og transportmidler. Elasticiteterne anvendes på 2023-rejsemønsteret fra Transportvaneundersøgelsen (TU), og resultaterne opdeles på indkomstkvintiler, husstandens bilrådighed og turlængde. Det er ikke en netværksmodel. Stød påføres ensartet overalt, og der er ingen rute-, zone- eller tidsrumsdetaljer.</p>
+        <p>Modellen er bygget baglæns fra LTM 2.3's elasticiteter. Adfærdsparametrene kalibreres, så modellens elasticiteter svarer til LTM's. Hvor LTM's struktur og koefficienter er kendte, lægges de ind direkte i stedet for at blive kalibreret, og modellen er genbaseret til rejsemønsteret i 2023. De kalibrerede parametre er reduceret form og ikke LTM's egne.</p>
+        <p><b>Langsigtede elasticiteter.</b> LTM's elasticiteter, og dermed denne models følsomheder, er langsigtede elasticiteter. De forudsætter, at de rejsende har tilpasset sig fuldt ud til de nye omkostninger og rejsetider, også i valget af arbejdsplads og andre destinationer, så efterspørgslen har fundet en ny ligevægt. I virkeligheden skifter folk ikke job eller bolig, så snart en pris ændres, og tilpasningen sker over flere år. Reaktionen i de første år efter en ændring er derfor mindre end den beregnede (<a href="#ref-goodwin1992-da">Goodwin, 1992</a>).</p>
         <p>Formål: pendling, uddannelse, ledsagelse, indkøb, fritid og erhverv. Transportmidler: gang, cykel, bilfører alene (SOV), bilfører med passagerer (HOV), bilpassager samt kollektiv trafik (inkl. fjernbus). Indenrigsfly er udeladt. Elasticiteter for primære ture anvendes på alle ture.</p>
       </section>
       <section class="card prose">
@@ -536,38 +558,38 @@ details summary { cursor: pointer; font-weight: 600 }
         <ol>
           <li><b>TU-tabulering</b> (<code>code/data_prep/tu_tabulate.py</code>, køres på TU-databasen på DTU). Lukkede boligbaserede ture (ud og hjem) på hverdage uden for juni–august, personer 10–84 år. SessionWeight reskaleres pr. år efter hverdagsfilteret og divideres med antallet af puljede år, så alle tællinger angiver nationale ture pr. gennemsnitlig hverdag. Husstands- og personindkomst deflateres til 2023-priser, topkodes ved 99,5-percentilen, og de 30–47 % manglende indkomster imputeres ved vægtet random hot-deck (10 imputeringer, hierarkiske klasser fra alder × beskæftigelse × biler × voksne × uddannelse × region × bystørrelse ned til biler alene; bilrådighed fastholdes i alle klasser). Output: ture efter formål × kvintil × biler × transportmiddel × afstandsbånd, personer og bilrådighed pr. kvintil, indkomstniveauer, belægning, periodekort, billetpriser og diagnostik.</li>
           <li><b>Opbygning af input-regneark</b> (<code>code/data_prep/build_workbook.py</code>). Indlæser primærkilderne direkte: Rich (2022) tabel 5.7, 5.8 og 6.28–6.45; GMM 4.0-notatets afstandsbånd og skalerede LTM-elasticiteter; TERESA 6.21-tidsværdier; TØE 2.2-bilomkostningskomponenter; samt kollektiv takstfunktion fra Argyros, Jensen og Rich (2026). Tyndt besatte TU-celler krympes mod formål × bil-andele (k = 30 pseudo-observationer). Resultatet er ét samlet regneark i langt format, <code>Data/elasticity_inputs.xlsx</code> (skema <code>elasticity-inputs/2</code>), valideret ved opbygning: alle 432 målelasticiteter er til stede, trafikarbejde = ture × længde, andele summerer til 1, og udgiftsandele ligger i [0, 1].</li>
-          <li><b>Beregningskerne</b> (<code>engine2.js</code>, kører både i browser og i Node). Indlæser regnearkets faner, kalibrerer, genbaserer og afvikler scenarier. Siden indlæser regnearket med SheetJS; forudberegnede kalibreringer for alle tre modeller anvendes, når regnearkets fingeraftryk matcher, og ellers genkalibrerer siden den valgte model i browseren (5–20 sek.).</li>
+          <li><b>Beregningskerne</b> (<code>engine2.js</code>, kører både i browser og i Node). Indlæser regnearkets faner, kalibrerer, genbaserer og afvikler scenarier. Regnearket indlæses på siden med SheetJS. Forudberegnede kalibreringer for alle tre modeller anvendes, når regnearkets fingeraftryk er det samme. Ellers genkalibreres den valgte model i browseren (5–20 sek.).</li>
         </ol>
       </section>
       <section class="card prose">
         <h2>Generaliseret rejsetid og udgiftsdeling</h2>
         <p>Alle tre modeller deler samme udbudsinput (Level of Service). Pengebeløb omregnes til minutter via tidsværdien (VoT), og et stød ændrer den generaliserede rejsetid med faktoren <code>1 + sC x_cost + (1 − sC) x_time</code>:</p>
         <div class="eq">GT_m = T_m + s_m · C / VoT</div>
-        <p><code>sC</code> er pengeandelen af den generaliserede tid. Udgiftsdeling (cost sharing) i bil er strukturel: forholdet mellem penge og tid for bilfører med passager (HOV) og bilpassager er lig med alenebilistens (SOV) forhold ganget med deres udgiftsandel <code>s_m</code>, beregnet ud fra belægningsfaktorerne i Rich (2022) tabel 5.8 (<code>s_HOV = 1/(1 + L)</code>, <code>s_CP = (1 − 1/(1 + L_P)) / max(1, L_P)</code>). Skyderen for udgiftsdeling skalerer disse andele.</p>
+        <p><code>sC</code> er pengeandelen af den generaliserede tid. Udgiftsdeling (cost sharing) i bil er strukturel: forholdet mellem penge og tid for bilfører med passager (HOV) og bilpassager er lig med alenebilistens (SOV) forhold ganget med deres udgiftsandel <code>s_m</code>, beregnet ud fra belægningsfaktorerne i Rich (2022) tabel 5.8 (<code>s_HOV = 1/(1 + L)</code>, <code>s_CP = (1 − 1/(1 + L_P)) / max(1, L_P)</code>). Skyderen for udgiftsdeling skalerer passagerens andel, og bilføreren med passagerer betaler resten af bilens omkostning.</p>
       </section>
       <section class="card prose">
         <h2>Modelvarianter</h2>
         <p>De tre modeller anvender samme data, segmenter (formål × indkomstkvintil × biler), stød, udgiftsdeling, genbasering og output. De adskiller sig i, hvordan rejsende substituerer mellem transportmidler og turlængder.</p>
-        <p><b>Multinomial logit (MNL), transportmiddel × turlængde.</b> Hver celle vælger mellem seks transportmidler i seks turlængdebånd (med en længdefordeling inden for hvert bånd) eller ikke at rejse. Alle alternativer konkurrerer på lige fod. De aggregerede responser varierer stadig mellem transportmidler, fordi celler og turlængder er forskellige: en stigning i bilomkostninger rammer lange bilture hårdest, så de transportmidler, der fylder meget på lange afstande, vokser mest. Det er den enkleste model at forklare, og den giver nationale bilkilometer tæt på de to andre.</p>
-        <p><b>Nested logit (NL), transportmiddel × turlængde (standard).</b> Afspejler LTM 2.3-strukturen for transportmiddel og destination, hvor destinationen er repræsenteret ved turlængde (Rich, 2022, tabel 5.1 og 8.49). For pendling, ledsagelse, indkøb, fritid og erhverv ligger turlængde øverst og transportmiddel nederst, p(m|d)p(d): den rejsende skifter lettere transportmiddel end destination. For uddannelse ligger transportmiddel øverst, p(d|m)p(m). Logsum-parameteren θ (0 &lt; θ ≤ 1) kalibreres pr. formål; θ = 1 giver MNL. Værdier under 1, som i LTM (0,50–0,92), betyder mindre end fuld substitution på øverste niveau.</p>
+        <p><b>Multinomial logit (MNL), transportmiddel × turlængde.</b> I hver celle vælges der mellem seks transportmidler i seks turlængdebånd (med en længdefordeling inden for hvert bånd) eller ikke at rejse. Alle alternativer er lige nære substitutter. De aggregerede responser varierer stadig mellem transportmidler, fordi celler og turlængder er forskellige. En stigning i bilomkostninger reducerer lange bilture mest, så de transportmidler, der har en stor andel på lange afstande, vokser mest. Det er den enkleste model at forklare, og den giver nationale bilkilometer tæt på de to andre.</p>
+        <p><b>Nested logit (NL), transportmiddel × turlængde (standard).</b> Følger LTM 2.3-strukturen for transportmiddel og destination, hvor destinationen er repræsenteret ved turlængde (Rich, 2022, tabel 5.1 og 8.49). For pendling, ledsagelse, indkøb, fritid og erhverv ligger turlængde øverst og transportmiddel nederst, p(m|d)p(d). Den rejsende skifter derfor lettere transportmiddel end destination. For uddannelse ligger transportmiddel øverst, p(d|m)p(m). Logsum-parameteren θ (0 &lt; θ ≤ 1) kalibreres pr. formål, og θ = 1 giver MNL. Værdier under 1, som i LTM (0,50–0,92), betyder mindre end fuld substitution på øverste niveau.</p>
         <div class="eq">ΔV_{m,l} = −β_m [ (l/20)^φC · h_C + (l/20)^φT · h_T ]          h_C + h_T = ln(1 + sC x_cost + (1 − sC) x_time)</div>
-        <p>Nytteændringen vokser med turlængden <code>l</code> (eksponent φ, separat for pris og tid — en kalibreret cost-dæmpning), så lange ture forkortes eller skifter transportmiddel. Fordi pris og tid har forskellige eksponenter, varierer den tidsværdi, modellen implicit bruger, med turlængden og afviger fra den indlagte tidsværdi; for en pendlertur på 100 km er den ca. 70 % af den. Gang og cykel fordeles over turlængder med LTM's lineære tidsnytte (tidskoefficienter fra Rich, 2022, tabel 8.25, ved 5 og 15 km/t). Basisandele er de observerede TU-andele, så et scenarie beregnes på lukket form uden numerisk ligningsløsning. Afstandsbånd og kilometer er direkte modeloutput og summerer eksakt til totalerne.</p>
-        <p><b>IPDL over transportmidler.</b> Inverse Product Differentiation Logit (Fosgerau, Monardo og de Palma, 2024) med fire overlappende nest-dimensioner på tværs af transportmidler; den fjerde adskiller gang fra cykel.</p>
+        <p>Nytteændringen vokser med turlængden <code>l</code> (eksponent φ, separat for pris og tid, hvilket svarer til en kalibreret cost-dæmpning), så lange ture forkortes eller skifter transportmiddel. Fordi pris og tid har forskellige eksponenter, varierer den implicitte tidsværdi med turlængden og afviger fra den indlagte tidsværdi. For en pendlertur på 100 km er den ca. 70 % af den indlagte. Gang og cykel fordeles over turlængder med LTM's lineære tidsnytte (tidskoefficienter fra Rich, 2022, tabel 8.25, ved 5 og 15 km/t). Basisandele er de observerede TU-andele, så et scenarie beregnes på lukket form uden numerisk ligningsløsning. Afstandsbånd og kilometer er direkte modeloutput og summerer eksakt til totalerne.</p>
+        <p><b>IPDL over transportmidler.</b> Inverse Product Differentiation Logit (Fosgerau, Monardo og de Palma, 2024) med fire overlappende nest-dimensioner på tværs af transportmidler. Den fjerde adskiller gang fra cykel.</p>
         <div class="eq">δ_j = (1 − Σ_d μ_d) ln s_j + Σ_d μ_d ln s_{d(j)} − ln s_0          Δδ_j = β_j ln(1 + sC_j x_cost + (1 − sC_j) x_time)</div>
-        <p>Turlængden følger en log-lineær pivotering på LTM's længdeelasticiteter, og afstandsbånd fordeles med LTM's afstandsprofiler. IPDL tilpasser turelasticiteterne bedst in-sample og forudsiger udeladte krydselasticiteter bedst, men forudsiger udeladte egenelasticiteter svagt (krydsvaliderings-RMSE 0,44 mod 0,21 for NL), og LTM har ikke selv nests mellem transportmidler.</p>
-        <p><b>Valg af model.</b> Standardmodellen er en nested logit, samme modelfamilie som LTM 2.3. Nest-strukturen følger LTM for pendling, uddannelse og erhverv. For ledsagelse, indkøb og fritid forudsiger den omvendte rækkefølge de udeladte elasticiteter klart bedre, fordi modellen repræsenterer destinationer ved turlængde og ikke ved zone. En turlængde samler zoner med meget forskellig kollektiv trafik, så et skift af transportmiddel ved samme længde bliver det nærmeste alternativ. IPDL er et fleksibelt alternativ til elasticiteter fra andre kilder, hvor den struktur, der har frembragt dem, er ukendt. For LTM's egne elasticiteter forudsiger den udeladte egenelasticiteter dårligere end nested logit.</p>
+        <p>Turlængden følger en log-lineær pivotering på LTM's længdeelasticiteter, og afstandsbånd fordeles med LTM's afstandsprofiler. Med IPDL er tilpasningen til turelasticiteterne bedst in-sample, og forudsigelsen af udeladte krydselasticiteter er også bedst. Forudsigelsen af udeladte egenelasticiteter er derimod svag (krydsvaliderings-RMSE 0,44 mod 0,21 for NL). LTM har ikke selv nests mellem transportmidler.</p>
+        <p><b>Valg af model.</b> Standardmodellen er en nested logit, samme modelfamilie som LTM 2.3. Nest-strukturen følger LTM for pendling, uddannelse og erhverv. For ledsagelse, indkøb og fritid giver den omvendte rækkefølge klart bedre forudsigelser af de udeladte elasticiteter, fordi destinationer er repræsenteret ved turlængde og ikke ved zone. En turlængde samler zoner med meget forskellig kollektiv trafik, så et skift af transportmiddel ved samme længde bliver det nærmeste alternativ. IPDL er et fleksibelt alternativ til elasticiteter fra andre kilder, hvor den struktur, der har frembragt dem, er ukendt. For LTM's egne elasticiteter giver IPDL dårligere forudsigelser af udeladte egenelasticiteter end nested logit.</p>
       </section>
       <section class="card prose">
         <h2>Kalibrering</h2>
-        <p>For hvert formål tilpasses parametrene på TU 2009–11-cellerne (indkomstkvintil × biler, hver med egne markedsandele og relativ tidsværdi), så cellerne aggregeret genskaber LTM 2.3-elasticiteterne. Hvis man kalibrerede én repræsentativ rejsende og derefter anvendte modellen på segmenterede celler, ville elasticiteterne blive undervurderet med ca. en tredjedel; kalibrering direkte på cellerne fjerner denne påviste forskel mellem én repræsentativ rejsende og cellerne. Det viser ikke i sig selv, at responsernes fordeling på indkomst er rigtig.</p>
+        <p>For hvert formål tilpasses parametrene på TU 2009–11-cellerne (indkomstkvintil × biler, hver med egne markedsandele og relativ tidsværdi), så de aggregerede elasticiteter over cellerne svarer til LTM 2.3-elasticiteterne. Hvis man kalibrerede én repræsentativ rejsende og derefter anvendte modellen på segmenterede celler, ville elasticiteterne blive ca. en tredjedel for små. Kalibrering direkte på cellerne fjerner denne forskel. Kalibreringen viser ikke i sig selv, at responsernes fordeling på indkomst er rigtig.</p>
         <p><b>NL og MNL.</b> Frie parametre: θ (kun NL), fire β, længdeeksponenter φ for bil og kollektiv trafik med separat priseksponent, et andels-tilt pr. transportmiddel samt pengeandele for SOV og kollektiv trafik. Mål: 24 turelasticiteter (vægt 1), 24 kilometerelasticiteter (vægt 1), 24 længdeelasticiteter (vægt 0,3) og 48 båndelasticiteter (vægt 0,1). Levenberg–Marquardt fra tre startpunkter.</p>
         <p><b>IPDL.</b> Frie parametre: fire nest-vægte μ, andels-tilt, fire β og pengeandele. Mål: de 24 turelasticiteter. Levenberg–Marquardt fra to startpunkter.</p>
-        <p>I begge modeller straffes tiltet (alternativspecifikke forskydninger, der opfanger forskelle mellem TU-turandele og LTM-vægte) mod nul, og pengeandelene straffes mod priors beregnet fra TØE brændstof + dæk, TERESA-tidsværdi og kollektiv billetpris.</p>
+        <p>I begge modeller straffes tiltet (alternativspecifikke forskydninger, der dækker forskelle mellem TU-turandele og LTM-vægte) mod nul, og pengeandelene straffes mod priors beregnet fra TØE brændstof + dæk, TERESA-tidsværdi og kollektiv billetpris.</p>
       </section>
       <section class="card prose">
         <h2>Genbasering til 2023</h2>
         <ul>
-          <li>Celleandele erstattes af TU 2023-andele (2018–19 og 2022–24). Niveauerne er TU-ture (tours), ikke GMM-delture (trips): GMM-tabellerne tæller enkeltrejser og ligger ca. 3,2 gange over TU's turtotaler.</li>
+          <li>Celleandele erstattes af TU 2023-andele (2018–19 og 2022–24). Niveauerne er TU-ture (tours) og ikke GMM-delture (trips). GMM-tabellerne tæller enkeltrejser og ligger ca. 3,2 gange over TU's turtotaler.</li>
           <li>Forholdet mellem penge og tid skaleres med <code>r = omkostningsvækst / tidsværdivækst</code>: brændstof + dæk i bil 2010→2023 (TØE, 0,94) divideret med vækst i tidsværdi (TERESA, 1,20), r ≈ 0,78. TERESA's samlede kørselsomkostning anvendes ikke, da den indeholder et metodebrud i reparationsomkostninger i 2020–21.</li>
           <li>Hver celles penge/tid-forhold skaleres desuden med den gennemsnitlige rejsendes tidsværdi divideret med cellens egen tidsværdi, aflæst fra Rich (2022) tabel 5.7 ved kvintilens relative personindkomst.</li>
           <li>Alle øvrige parametre (θ, φ, μ, β, udgiftsandele) fastholdes fra kalibreringen.</li>
@@ -577,24 +599,24 @@ details summary { cursor: pointer; font-weight: 600 }
         <h2>Output og økonomisk byrde</h2>
         <ul>
           <li><b>Ture og kilometer</b> fordelt på formål og transportmiddel; bil-køretøjskilometer = SOV-km + HOV-km; belægning = bil-personkilometer pr. køretøjskilometer (personer 10–84 år).</li>
-          <li><b>Turlængdebånd</b>: NL og MNL vælger transportmiddel og længde samtidigt, så båndene er modeloutput og summerer til totalerne i både ture og kilometer. IPDL: hvert formål × transportmiddel-resultat fordeles over seks bånd med LTM's båndelasticiteter på TU 2023-båndvægte og reskaleres til det samlede antal ture.</li>
-          <li><b>Økonomisk konsekvens (rule-of-half)</b> efter indkomstkvintil × biler: ændring i bilomkostning pr. km × udgiftsandel × gennemsnit af basis- og scenariekilometer, plus ændring i kollektiv billetpris (13,1 kr. pr. enkeltrejse × gennemsnitlige ture + 0,92 kr./km × gennemsnitlige kilometer), opregnet med 300 dage pr. år og divideret med antal personer på 10–84 år. Tidsgevinster og -tab værdisættes ikke i kronebeløbet; tilbageføring af provenu er uden for modellens ramme.</li>
+          <li><b>Turlængdebånd</b>: I NL og MNL vælges transportmiddel og længde samtidigt, så båndene er modeloutput og summerer til totalerne i både ture og kilometer. IPDL: hvert formål × transportmiddel-resultat fordeles over seks bånd med LTM's båndelasticiteter på TU 2023-båndvægte og reskaleres til det samlede antal ture.</li>
+          <li><b>Økonomisk konsekvens (rule-of-half)</b> efter indkomstkvintil × biler: ændring i bilomkostning pr. km × udgiftsandel × gennemsnit af basis- og scenariekilometer, plus ændring i kollektiv billetpris (13,1 kr. pr. enkeltrejse × gennemsnitlige ture + 0,92 kr./km × gennemsnitlige kilometer), opregnet med 300 dage pr. år og divideret med antal personer på 10–84 år. Tidsgevinster og -tab værdisættes ikke i kronebeløbet. Tilbageføring af provenu indgår ikke.</li>
           <li><b>Sammenligning</b>: en simpel log-lineær pivotering på LTM-målelasticiteterne vises under hvert nøgletal, og elasticitetstabellen viser LTM 2.3 efter pivotering (Pedersen, 2021).</li>
         </ul>
       </section>
       <section class="card prose">
         <h2>Verifikation og test</h2>
         <ul>
-          <li>Node-testsuite (<code>code/engine/test_engine2.js</code>, 27 tjek). IPDL: validering af regneark, tilpasnings-RMSE &lt; 0,03 pr. formål, gang ≠ cykel, nul-stød = identitet, celletotaler = TU-totaler, reproducerbar kalibrering, negative egenelasticiteter efter genbasering, tidsværdigradient, retning af udgiftsdeling, bånd-konsistens, byrde nul/positiv/lineær, advarsel ved store stød samt konvergens ved store tidsreduktioner. NL: tilpasning på ture og kilometer, θ i (0, 1], nul-stød = identitet, celletotaler = TU-totaler, bånd stemmer med totaler i ture og kilometer, additiv båndrespons, lange ture reagerer kraftigere, endelige værdier over hele skyder-gitteret, negative egenelasticiteter efter genbasering og fortegn på byrde.</li>
-          <li>TU-scriptet er testet på syntetiske data med TU-skema (<code>code/data_prep/test_tu_tabulate.py</code>); imputeret og observeret indkomstfordeling stemmer overens (median 693 mod 706 tusind kr.).</li>
+          <li>Node-testsuite (<code>code/engine/test_engine2.js</code>, 33 tjek). IPDL: validering af regneark, tilpasnings-RMSE &lt; 0,03 pr. formål, gang ≠ cykel, nul-stød = identitet, celletotaler = TU-totaler, reproducerbar kalibrering, negative egenelasticiteter efter genbasering, tidsværdigradient, retning af udgiftsdeling, bånd-konsistens, byrde nul/positiv/lineær, advarsel ved store stød samt konvergens ved store tidsreduktioner. NL: tilpasning på ture og kilometer, θ i (0, 1], nul-stød = identitet, celletotaler = TU-totaler, bånd stemmer med totaler i ture og kilometer, additiv båndrespons, lange ture reagerer kraftigere, endelige værdier over hele skyder-gitteret, negative egenelasticiteter efter genbasering og fortegn på byrde.</li>
+          <li>TU-scriptet er testet på syntetiske data med TU-skema (<code>code/data_prep/test_tu_tabulate.py</code>). Den imputerede og den observerede indkomstfordeling ligger tæt på hinanden (median 693 mod 706 tusind kr.).</li>
           <li>Regnearket indlæst via SheetJS i browseren giver nøjagtig samme kalibrering som Node-teststien.</li>
         </ul>
       </section>
       <section class="card prose">
         <h2>Begrænsninger</h2>
         <ul>
-          <li>Responser ud over ±20 % følger krumningen i den valgte model; LTM-kørsler ved −25/+25/+50 % vil kunne fastlåse krumningen (en fane <code>curvature</code> er reserveret i regnearket).</li>
-          <li>NL repræsenterer destinationer alene ved turlængde; zoneforskelle (by/land, kollektiv betjening) absorberes af θ og cellerne, så den estimerede θ er en reduceret parameter og ikke identisk med LTM's strukturelle logsum.</li>
+          <li>Responser ud over ±20 % følger krumningen i den valgte model. LTM-kørsler ved −25/+25/+50 % kan bruges til at fastlægge krumningen (en fane <code>curvature</code> er reserveret i regnearket).</li>
+          <li>I NL er destinationer alene repræsenteret ved turlængde. Zoneforskelle (by/land, kollektiv betjening) indgår derfor i θ og cellerne, så den estimerede θ er en reduceret parameter og ikke identisk med LTM's strukturelle logsum.</li>
           <li>Eksperimentelt modul for bilejerskab (NL/MNL): V_qc = ASC_qc − γ K c (Y_q / Ȳ)^−λ, med årlig husstandsindkomst Y og fast årlig omkostning K pr. bil i 2023-kroner. Kategorien 2+ repræsenteres som to biler. Konstanter genbaseres pr. kvintil for at bevare de observerede personvægtede andele af bilejerskab. γ kalibreres til en antaget aggregeret elasticitet af bilhold mht. faste udgifter (standard −0,4, De Jong m.fl., 2009); λ styrer, hvor hurtigt prisfølsomheden aftager med indkomsten (standard 0,37, indkomsthældningen i LTM's tidsværdi). Den aggregerede elasticitet afhænger ikke af referenceomkostningen K, som kun omregner en kroneændring til procent. For hver oprindelig befolkningscelle genberegnes sandsynligheder for transportmiddel og turlængde under alle tre bilrådighedstilstande ved hjælp af LTM-koefficienter fra tabel 8.24 og turfrekvenseffekter fra tabel 8.28. Forventet betinget efterspørgsel vægtes med sandsynlighederne for bilejerskab som i <a href="#ref-richhansen2016-da">Rich og Hansen (2016)</a>, lign. (3), og pivoteres på scenarieresultatet. Dette er en reduceret overførsel af LTM-koefficienter og kræver selvstændige LTM-scenarier for bilejerskab til validering. Kørselsomkostninger og rejsetider giver ikke feedback til bilejerskab, og udgiftstabellen ("Hvem rammes") medtager ikke faste ejerafgifter.</li>
           <li>Midlertidige pladsholdere: kollektiv takstvækst 2010–2023 (r_pt = 1), antal årsdage for udgiftsberegning (300), årlige km pr. bil (15.000); forbrugerprisindeks 2023/2010 (1,27) er foreløbigt.</li>
           <li>Den økonomiske byrde er opgjort pr. person i alderen 10–84 år, ikke pr. husstand.</li>
@@ -701,7 +723,7 @@ details summary { cursor: pointer; font-weight: 600 }
             <div class="box"><b>band_elasticities, tu_journeys</b><span>Afstandsfordeling</span></div>
             <div class="box ph"><b>curvature</b><span>Reserveret til LTM ±25/50 %-kørsler</span></div>
           </div>
-          <div class="lane"><span class="lbl">Motor (i browseren)</span>
+          <div class="lane"><span class="lbl">Beregningskerne (i browseren)</span>
             <div class="step"><span class="k">1</span><div class="box core"><b>Kalibrering</b><span>NL (standard), MNL eller IPDL pr. formål på 2009–11-celler mod LTM-mål</span></div></div>
             <div class="step"><span class="k">2</span><div class="box core"><b>Genbasering</b><span>2023-celleandele, pris/VoT-faktor r, relativ tidsværdi pr. kvintil</span></div></div>
             <div class="step"><span class="k">3</span><div class="box core"><b>Scenarie</b><span>Stød x_CC, x_CT, x_PC, x_PT via generaliseret tid (og evt. bilejerskab)</span></div></div>
@@ -775,7 +797,11 @@ const I18N = {
       lblOC: "Annual car-ownership cost",
       ownControlNote: "Experimental: what happens if owning a car gets more expensive (e.g. annual tax)? First, some households shed a car; next, having fewer cars reduces driving. Works with NL and MNL.",
       reset: "Reset",
-      shockWarn: "Beyond ±20%: large change — curve shape is extrapolated",
+      shockWarn: "Beyond ±20%: the shape of the curve is extrapolated",
+      fareWarn: "Large fare cut: the number of new trips is too low, and the shift from car is probably too high",
+      verNote: "New in version 0.2: chart of car ownership, more mouse-over explanations and a warning for large fare cuts.",
+      btnOwnChart: "Chart",
+      btnOwnTbl: "Numbers",
       lblAssumpHead: "Advanced: model and assumptions",
       lblOwnBase: "Reference ownership cost (DKK/car/year, 2023 prices)",
       hOwnBase: "Yardstick (20,000 DKK/year) used to translate a tax in DKK into a percentage on the slider above. Changing this number does not change the elasticities.",
@@ -792,7 +818,7 @@ const I18N = {
       saveBtn: "Save",
       saveNoteDefault: "Saves sliders, assumptions and any target overrides.",
       delBtn: "Delete selected saved scenario",
-      guideTitle: "How to understand the model — in plain words",
+      guideTitle: "How the model works, in brief",
       h2Own: "Car ownership",
       h2Dist: "Who is affected",
       btnDistSpend: "Change in spending, DKK/person/yr",
@@ -801,7 +827,7 @@ const I18N = {
       btnDistVkm: "Car km",
       btnDistTrips: "Tours",
       h2Purpose: "By purpose and mode",
-      pPurpose: "How travel changes across everyday trip purposes and transport modes compared with the 2023 baseline (average weekday, national level). The total number of tours barely changes: the model moves tours between modes and lengths, and new trips (induced travel) are close to fixed by construction.",
+      pPurpose: "How travel changes across everyday trip purposes and transport modes compared with the 2023 baseline (average weekday, national level). The total number of tours barely changes. Tours move between modes and lengths, and the number of new trips (induced travel) is close to fixed in the model.",
       btnMeasTrips: "Tours",
       btnMeasKm: "Kilometres",
       h2Bands: "By tour length",
@@ -868,7 +894,7 @@ const I18N = {
       pBars: "Ændring i ture og personkilometer pr. transportmiddel, alle formål, sammenlignet med 2023.",
       lgTours: "Ture", lgKm: "Personkilometer",
       pHead: "Flyt en skyder for at vælge et scenarie; de detaljerede skydere til venstre følger med og kan justeres derfra.",
-      hdrDesc: "Træk i skyderne for at ændre pris eller rejsetid for bil og kollektiv trafik, og se hvad det betyder for hverdagens ture, kørte kilometer og udgifterne til transport pr. person — fordelt på rejseformål, indkomstgrupper og bilrådighed.",
+      hdrDesc: "Træk i skyderne for at ændre pris eller rejsetid for bil og kollektiv trafik, og se hvad det betyder for hverdagens ture, kørte kilometer og udgifterne til transport pr. person, fordelt på rejseformål, indkomstgrupper og bilrådighed.",
       tabLinkExplorer: "Model (overblik)",
       tabLinkData: "Data og forudsætninger",
       tabLinkMethod: "Metode (teknisk)",
@@ -888,7 +914,11 @@ const I18N = {
       lblOC: "Årlig udgift ved at eje bil",
       ownControlNote: "Eksperimentel: hvad sker der, hvis det bliver dyrere at eje bil (f.eks. ejerafgift)? Først vælger nogle husstande bilen fra, og færre biler giver derefter mindre bilkørsel. Virker for NL og MNL.",
       reset: "Nulstil",
-      shockWarn: "Over ±20 %: stor ændring — kurvens præcise form er ekstrapoleret",
+      shockWarn: "Over ±20 %: kurvens form er ekstrapoleret",
+      fareWarn: "Stor takstnedsættelse: antallet af nye ture er for lavt, og overflytningen fra bil er formentlig for høj",
+      verNote: "Nyt i version 0.2: graf over bilejerskab, flere mouseover-forklaringer og en advarsel ved store takstnedsættelser.",
+      btnOwnChart: "Graf",
+      btnOwnTbl: "Tal",
       lblAssumpHead: "Avanceret: model og forudsætninger",
       lblOwnBase: "Typisk fast årlig biludgift (kr./bil/år, 2023-priser)",
       hOwnBase: "Målestok (20.000 kr./år) til at omregne en afgift i kroner til procent på skyderen ovenfor. Ændrer ikke selve elasticiteterne.",
@@ -905,7 +935,7 @@ const I18N = {
       saveBtn: "Gem",
       saveNoteDefault: "Gemmer skydere, forudsætninger og eventuelle ændrede målelasticiteter.",
       delBtn: "Slet valgt gemt scenarie",
-      guideTitle: "Sådan hænger modellen sammen — kort fortalt",
+      guideTitle: "Kort om, hvordan modellen virker",
       h2Own: "Bilejerskab i husstandene",
       h2Dist: "Hvem rammes? (Fordeling på indkomst og bilrådighed)",
       btnDistSpend: "Ændring i udgifter, kr./person/år",
@@ -914,7 +944,7 @@ const I18N = {
       btnDistVkm: "Bil-km",
       btnDistTrips: "Ture",
       h2Purpose: "Fordelt på rejseformål og transportmiddel",
-      pPurpose: "Sådan ændrer rejserne sig på tværs af hverdagens formål og transportmidler sammenlignet med 2023-niveauet (en gennemsnitlig hverdag på landsplan). Det samlede antal ture ændrer sig næsten ikke: modellen flytter ture mellem transportmidler og turlængder, og nye ture (induceret trafik) er næsten fastlagt i modellen.",
+      pPurpose: "Sådan ændrer rejserne sig på tværs af hverdagens formål og transportmidler sammenlignet med 2023-niveauet (en gennemsnitlig hverdag på landsplan). Det samlede antal ture ændrer sig næsten ikke. Turene flyttes mellem transportmidler og turlængder, og antallet af nye ture (induceret trafik) ligger næsten fast i modellen.",
       btnMeasTrips: "Ture",
       btnMeasKm: "Kilometer",
       h2Bands: "Fordelt på turlængde (ud og hjem)",
@@ -967,7 +997,7 @@ const BUILTIN = [
   { id: "b:mix", name: "Car cost +20% and PT fare −20%", x: { CC: 0.20, PC: -0.20 } },
 ];
 const $ = id => document.getElementById(id);
-const S = { lang: "en", sheets: null, inp: null, cal: null, cals: {}, model: "nl", reb: null, orig: {}, overrides: [], dist: "spend", meas: "trips", shock: "CC", tgtShock: "CC", tgtMeas: "trips", name: "" };
+const S = { lang: "en", sheets: null, inp: null, cal: null, cals: {}, model: "nl", reb: null, orig: {}, overrides: [], dist: "spend", own: "chart", meas: "trips", shock: "CC", tgtShock: "CC", tgtMeas: "trips", name: "" };
 const L = () => I18N[S.lang] || I18N.en;
 const isDa = () => S.lang === "da";
 const MODE_LABEL = new Proxy({}, { get: (_, k) => L().modes[k] || k });
@@ -1209,6 +1239,8 @@ function render() {
   $("olam").textContent = Math.round(lam * 100) + sp; $("odisc").textContent = $("disc").value + sp;
   $("oOC").textContent = pct(+$("OC").value / 100, 0);
   $("shockWarn").hidden = !res.warnings.length;
+  // fare cuts beyond the warning threshold: levels are not validated (FINDINGS: induced trips understated, car diversion likely overstated)
+  $("fareWarn").hidden = !(x.PC < -S.inp.st.warn_shock - 1e-12);
   const tot = E.aggregate(res, [])[0], pv = pivotTotals(x);
   const tiles = isDa() ? [
     ["Bil-kilometer (køretøjs-km)", tot.dVkm, pv.vkm, `${int(sum(tot.km0, [2, 3]) / 1e6)} mio. km/dag i basis`],
@@ -1236,6 +1268,7 @@ function renderBars(tot) {
   let g = `<line x1="${x0}" x2="${x0}" y1="0" y2="${H}" stroke="var(--line)"/>`;
   rows.forEach((r, i) => {
     const y = i * rowH + 4;
+    if (i) g += `<line x1="0" x2="${W}" y1="${i * rowH - 1}" y2="${i * rowH - 1}" stroke="var(--line)" stroke-width="1"/>`;  // thin separator between modes
     g += `<text x="${L - 10}" y="${y + 18}" text-anchor="end">${MODE_LABEL[r.m]}</text>`;
     [[r.t, "bar1", 0], [r.k, "bar2", 13]].forEach(([v, c, dy]) => {
       const w = Math.abs(v) * sc, xs = v < 0 ? x0 - w : x0;
@@ -1255,6 +1288,29 @@ function renderOwnership(own) {
     + `<th>${isDa() ? "Biler pr. husstand" : "Cars per household"}</th><th>${isDa() ? "Faste udgifter, kr./husstand/år" : "Fixed costs, DKK/household/yr"}</th><th>${isDa() ? "Velfærd (halvdelsreglen), % af husstandsindkomst" : "Welfare (rule of half), % of household income"}</th></tr></thead><tbody>`
     + own.rows.map(r => { const f = fcQ[r.q]; return `<tr><td>${qPfx}${r.q}</td>${r.p.map((p, c) => `<td class="n">${pct(p, 1)} → ${pct(r.p1[c], 1)}</td>`).join("")}`
       + `<td class="n">${num(f.m0, 2)} → ${num(f.m1, 2)}</td><td class="n">${kr(f.spend)}</td><td class="n">${pct(f.shareOfHhIncome, 2)}</td></tr>`; }).join("") + `</tbody>`;
+  // chart view (default, user 2026-12-20): stacked shares per quintile, before above after
+  const sp = isDa() ? " %" : "%", share = p => fmtDec((100 * p).toFixed(1)) + sp;
+  const carLbl = isDa() ? ["0 biler", "1 bil", "2+ biler"] : ["0 cars", "1 car", "2+ cars"];
+  const W = 760, Lm = 96, Rm = 150, top = 20, rowH = 44, plot = W - Lm - Rm, H = top + own.rows.length * rowH;
+  let g = `<text x="${W - Rm + 12}" y="12">${isDa() ? "Biler pr. husstand" : "Cars per household"}</text>`;
+  own.rows.forEach((r, i) => {
+    const y = top + i * rowH + 6, f = fcQ[r.q];
+    if (i) g += `<line x1="0" x2="${W}" y1="${top + i * rowH}" y2="${top + i * rowH}" stroke="var(--line)" stroke-width="1"/>`;
+    g += `<text class="q" x="6" y="${y + 19}">${qPfx}${r.q}</text>`;
+    [[r.p, isDa() ? "før" : "base", f.m0, 0], [r.p1, isDa() ? "efter" : "scenario", f.m1, 16]].forEach(([ps, lbl, m, dy]) => {
+      g += `<text x="${Lm - 8}" y="${y + dy + 11}" text-anchor="end">${lbl}</text>`;
+      let cum = 0;
+      ps.forEach((p, c) => {
+        const xs = Lm + cum * plot, w = Math.max(p * plot, 0); cum += p;
+        g += `<rect class="own${c}" x="${xs.toFixed(1)}" y="${y + dy}" width="${w.toFixed(1)}" height="14" stroke="var(--surface)" stroke-width="1"><title>${qPfx}${r.q}, ${carLbl[c]}: ${share(r.p[c])} → ${share(r.p1[c])}</title></rect>`;
+        if (w > 48) g += `<text class="v${c === 2 ? " in2" : ""}" x="${(xs + w / 2).toFixed(1)}" y="${y + dy + 11}" text-anchor="middle" pointer-events="none">${share(p)}</text>`;
+      });
+      g += `<text class="v" x="${W - Rm + 12}" y="${y + dy + 11}">${num(m, 2)}</text>`;
+    });
+  });
+  $("ownChart").innerHTML = `<div class="bars-legend">${carLbl.map((l, c) => `<span class="sw o${c}"></span><span>${l}</span>`).join("")}</div>`
+    + `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${isDa() ? "Andel af befolkningen efter antal biler i husstanden, før og efter, pr. indkomstkvintil" : "Share of people by household cars, baseline and scenario, by income quintile"}">${g}</svg>`;
+  $("ownChart").hidden = S.own !== "chart"; $("ownTblWrap").hidden = S.own === "chart";
   csv.ownership = [["quintile", "cars", "persons_base", "persons_scenario", "share_base", "share_scenario", "annual_cost_per_car_2023_DKK"], ...own.rows.flatMap(r => window.CarOwnership.CARS.map((c, j) => [r.q, c, r.n[j], r.n1[j], r.p[j], r.p1[j], own.K[1]]))];
 }
 function heat(v, max) {
@@ -1275,6 +1331,36 @@ function renderDist(res, lam) {
   const qPfx = isDa() ? "K" : "Q";
   const carHdr = c => isDa() ? (c === "1" ? "1 bil" : `${c} biler`) : (c === "2+" ? "2+ cars" : c + (c === "1" ? " car" : " cars"));
   let html = `<thead><tr><th>${isDa() ? "Indkomstkvintil (husstandsindkomst)" : "Income quintile (household income)"}</th>${cars.map(c => `<th>${carHdr(c)}</th>`).join("")}<th>${isDa() ? "Alle" : "All"}</th></tr></thead><tbody>`;
+  // plain-language sentence per cell, shown on hover or keyboard focus (user 2026-12-20)
+  const qName = isDa() ? ["laveste", "næstlaveste", "midterste", "næsthøjeste", "højeste"] : ["lowest", "second-lowest", "middle", "second-highest", "highest"];
+  const absPct = (v, d) => pct(Math.abs(v), d).replace("+", ""), kr = v => int(Math.abs(v));
+  const tipOf = (q, c, v, n) => {
+    const da = isDa();
+    if (!Number.isFinite(v)) return da ? "Ingen data for denne gruppe." : "No data for this group.";
+    const who = da
+      ? `Personer i den ${qName[q - 1]} indkomstgruppe (K${q}) ${c === "0" ? "uden bil" : c === "1" ? "med 1 bil" : c === "2+" ? "med 2 eller flere biler" : "uanset antal biler"}`
+      : `People in the ${qName[q - 1]} income group (Q${q}) ${c === "0" ? "without a car" : c === "1" ? "with 1 car" : c === "2+" ? "with 2 or more cars" : "regardless of the number of cars"}`;
+    const zero = Math.abs(v) < { spend: 0.5, burden: 0.5, share: 5e-5, vkm: 5e-4, trips: 5e-4 }[S.dist], up = v > 0;
+    const what = {
+      spend: da
+        ? (zero ? "bruger stort set det samme som i dag på kørsel og billetter." : `bruger ca. ${kr(v)} kr. ${up ? "mere" : "mindre"} om året på kørsel og billetter.`)
+        : (zero ? "spend about the same as today on driving and tickets." : `spend about ${kr(v)} DKK ${up ? "more" : "less"} per year on driving and tickets.`),
+      burden: da
+        ? (zero ? "får stort set ingen ændring i velfærd." : `får ${up ? "et velfærdstab" : "en velfærdsgevinst"} på ca. ${kr(v)} kr. pr. person om året, beregnet med halvdelsreglen. Det er ikke det samme som ændringen i udgifter.`)
+        : (zero ? "have almost no change in welfare." : `have a welfare ${up ? "loss" : "gain"} of about ${kr(v)} DKK per person per year, calculated by the rule of half. This is not the same as the change in spending.`),
+      share: da
+        ? (zero ? "får stort set ingen ændring i velfærd målt i forhold til indkomsten." : `får ${up ? "et velfærdstab" : "en velfærdsgevinst"} på ${absPct(v, 2)} af gruppens gennemsnitlige personindkomst.`)
+        : (zero ? "have almost no change in welfare relative to income." : `have a welfare ${up ? "loss" : "gain"} of ${absPct(v, 2)} of the group's average personal income.`),
+      vkm: da
+        ? (zero ? "kører stort set lige så mange kilometer i bil som i dag." : `kører ${absPct(v, 1)} ${up ? "flere" : "færre"} kilometer i bil end i dag.`)
+        : (zero ? "drive about as many car kilometres as today." : `drive ${absPct(v, 1)} ${up ? "more" : "fewer"} car kilometres than today.`),
+      trips: da
+        ? (zero ? "har stort set lige så mange ture som i dag." : `har ${absPct(v, 1)} ${up ? "flere" : "færre"} ture end i dag (alle transportmidler).`)
+        : (zero ? "make about as many tours as today." : `make ${absPct(v, 1)} ${up ? "more" : "fewer"} tours in total than today (all modes).`)
+    }[S.dist];
+    return `${who} ${what} ${da ? `Gruppen er på ca. ${int(Math.round(n / 1000) * 1000)} personer.` : `The group has about ${int(Math.round(n / 1000) * 1000)} people.`}`;
+  };
+  const nP = (q, c) => S.inp.persons[`${q}|${c}`] || 0;
   const rows = [];
   qs.forEach(q => {
     let all;
@@ -1285,11 +1371,17 @@ function renderDist(res, lam) {
       const gs = agg.filter(r => r.quintile === q), k = S.dist === "vkm" ? "km" : "trips", js = S.dist === "vkm" ? [2, 3] : ALL;
       all = gs.reduce((s, g) => s + sum(g[k + "1"], js), 0) / gs.reduce((s, g) => s + sum(g[k + "0"], js), 0) - 1;
     }
-    html += `<tr><td>${qPfx}${q} (${int(inc(q).hh)}${isDa() ? " tus. kr." : "k"})</td>${cars.map(c => { const v = val(q, c); return `<td class="n" style="${heat(money ? -v : v, max)}" title="${int(S.inp.persons[`${q}|${c}`] || 0)} ${isDa() ? "personer" : "persons"}">${fmt(v)}</td>`; }).join("")}<td class="n">${fmt(all)}</td></tr>`;
+    html += `<tr><td>${qPfx}${q} (${int(inc(q).hh)}${isDa() ? " tus. kr." : "k"})</td>${cars.map(c => { const v = val(q, c); return `<td class="n" style="${heat(money ? -v : v, max)}" tabindex="0" data-tip="${esc(tipOf(q, c, v, nP(q, c)))}">${fmt(v)}</td>`; }).join("")}<td class="n" tabindex="0" data-tip="${esc(tipOf(q, "all", all, cars.reduce((s, c) => s + nP(q, c), 0)))}">${fmt(all)}</td></tr>`;
     rows.push([`${qPfx}${q}`, inc(q).hh, ...cars.map(c => val(q, c)), all]);
   });
   $("distTbl").innerHTML = html + "</tbody>";
   csv.dist = [["quintile", "household_income_kDKK", "cars_0", "cars_1", "cars_2plus", "all"], ...rows];
+  // people without a car in the household still drive a little in the travel survey, so their column is not zero
+  const g0 = agg.filter(r => r.cars === "0"), drv0 = g0.reduce((s, g) => s + sum(g.trips0, [2, 3]), 0) / g0.reduce((s, g) => s + sum(g.trips0, ALL), 0);
+  const noCar = !Number.isFinite(drv0) ? "" : isDa()
+    ? ` I TU har personer uden bil i husstanden også enkelte ture som bilfører (${absPct(drv0, 1)} af deres ture). Derfor er kolonnen »0 biler« ikke nul, når bilomkostningerne ændres.`
+    : ` In TU, people without a car in the household also have a few tours as car driver (${absPct(drv0, 1)} of their tours). The "0 cars" column is therefore not zero when car costs change.`;
+  const hint = isDa() ? " Hold musen over et tal for at få en forklaring." : " Hover over a number for an explanation.";
   if (isDa()) {
     const unit = {
       spend: "Ændring i årlige udgifter til kørsel (brændstof og dæk) og billetter i kr. pr. person (10–84 år, 2025-priser; år = hverdage × 300, en foreløbig antagelse): ny pris × nyt forbrug minus gammel pris × gammelt forbrug. Faste bilomkostninger og tid indgår ikke.",
@@ -1298,7 +1390,7 @@ function renderDist(res, lam) {
       vkm: "Procentvis ændring i kørte kilometer i bil.",
       trips: "Procentvis ændring i samlet antal ture på tværs af alle transportmidler."
     }[S.dist];
-    $("distNote").textContent = `Husstande opdelt i 5 indkomstgrupper (K1 = laveste 20 %, K5 = højeste 20 %; gennemsnitlig husstandsindkomst i 2023-priser står i parentes) og antal biler. ${unit}${res.ownership?.active ? " Scenarie med ændret bilejerskab: rækkerne fastholder grupperne fra udgangspunktet, og kronebeløbene dækker kun løbende kørselsudgifter og billetpriser, ikke faste ejerafgifter." : ""}${money ? " Kronebeløbene er en tilnærmelse: velfærdsmålet bygger på halvdelsreglen (rule-of-the-half), og ingen af målene medregner tid." : ""}${money ? (S.dist === "spend" ? " Positive tal (rød) er flere udgifter; negative tal (grøn) er færre." : " Positive tal (rød) er et velfærdstab; negative tal (grøn) en gevinst. Beløbet styres især af, hvor meget gruppen allerede kører eller rejser kollektivt i dag.") : ""}${S.dist === "share" ? " Inden for hver række måles alle bilgrupper mod den samme gennemsnitlige personindkomst i kvintilen." : ""}`;
+    $("distNote").textContent = `Husstande opdelt i 5 indkomstgrupper (K1 = laveste 20 %, K5 = højeste 20 %; gennemsnitlig husstandsindkomst i 2023-priser står i parentes) og antal biler. ${unit}${res.ownership?.active ? " Scenarie med ændret bilejerskab: rækkerne fastholder grupperne fra udgangspunktet, og kronebeløbene dækker kun løbende kørselsudgifter og billetpriser, ikke faste ejerafgifter." : ""}${money ? " Kronebeløbene er en tilnærmelse: velfærdsmålet bygger på halvdelsreglen (rule-of-the-half), og ingen af målene medregner tid." : ""}${money ? (S.dist === "spend" ? " Positive tal (rød) er flere udgifter; negative tal (grøn) er færre." : " Positive tal (rød) er et velfærdstab; negative tal (grøn) en gevinst. Beløbet styres især af, hvor meget gruppen allerede kører eller rejser kollektivt i dag.") : ""}${S.dist === "share" ? " Inden for hver række måles alle bilgrupper mod den samme gennemsnitlige personindkomst i kvintilen." : ""}${noCar}${hint}`;
   } else {
     const unit = {
       spend: "Change in annual spending on driving (fuel and tyres) and tickets in DKK per person aged 10–84 (2025 prices; year = weekdays × 300, a provisional assumption): new price × new use minus old price × old use. Fixed car costs and time are not included.",
@@ -1307,7 +1399,7 @@ function renderDist(res, lam) {
       vkm: "Percentage change in car vehicle-kilometres.",
       trips: "Percentage change in total tours across all modes."
     }[S.dist];
-    $("distNote").textContent = `Households split into 5 income groups (Q1 = lowest 20%, Q5 = highest 20%; mean household income in 2023 prices shown in parentheses) and number of cars. ${unit}${res.ownership?.active ? " Ownership scenario: rows refer to baseline ownership groups. The monetary figures cover operating-cost and fare changes only, not fixed ownership costs or total welfare." : ""}${money ? " The DKK figures are an approximation: the welfare measure uses the rule of half, and neither measure includes time." : ""}${money ? (S.dist === "spend" ? " Positive values (red) mean more spending; negative values (green) less." : " Positive values (red) mean a welfare loss; negative values (green) a gain. The amount depends mainly on how much each group already travels today.") : ""}${S.dist === "share" ? " All car-ownership groups within a quintile use the same mean personal income denominator." : ""}`;
+    $("distNote").textContent = `Households split into 5 income groups (Q1 = lowest 20%, Q5 = highest 20%; mean household income in 2023 prices shown in parentheses) and number of cars. ${unit}${res.ownership?.active ? " Ownership scenario: rows refer to baseline ownership groups. The monetary figures cover operating-cost and fare changes only, not fixed ownership costs or total welfare." : ""}${money ? " The DKK figures are an approximation: the welfare measure uses the rule of half, and neither measure includes time." : ""}${money ? (S.dist === "spend" ? " Positive values (red) mean more spending; negative values (green) less." : " Positive values (red) mean a welfare loss; negative values (green) a gain. The amount depends mainly on how much each group already travels today.") : ""}${S.dist === "share" ? " All car-ownership groups within a quintile use the same mean personal income denominator." : ""}${noCar}${hint}`;
   }
 }
 function renderPurpose(res) {
@@ -1338,7 +1430,7 @@ function renderBands(res) {
       : "Long trips are affected more strongly by per-km cost or time changes than short trips. Here mode and trip length are chosen jointly.");
   const p = $("bandPurpose").value || "commute", bd = E.bands(S.inp, res).filter(b => b.purpose === p), modes = ["sov", "hov", "carp", "pt"];
   const vals = bd.filter(b => modes.includes(b.mode)).map(b => b.trips1 / b.trips0 - 1).filter(Number.isFinite);
-  const W = 260, H = 150, Lf = 46, R = 8, T = 10, B = 26, plotW = W - Lf - R, plotH = H - T - B, y0 = T + plotH / 2;
+  const W = 260, H = 176, Lf = 46, R = 8, T = 10, B = 52, plotW = W - Lf - R, plotH = H - T - B, y0 = T + plotH / 2;
   $("bands").innerHTML = modes.map(m => {
     const rows = E.BANDS.map(band => bd.find(b => b.mode === m && b.band === band)).filter(Boolean);
     if (!rows.length) return "";
@@ -1349,7 +1441,8 @@ function renderBands(res) {
       const v = b.trips1 / b.trips0 - 1, x = Lf + i * bw + bw * 0.18, top = Math.min(y(v), y0), h = Math.abs(y(v) - y0);
       return `<rect x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${(bw * 0.64).toFixed(1)}" height="${Math.max(h, 0.5).toFixed(1)}" fill="var(${v < 0 ? "--neg" : "--pos"})" ${b.extrapolatedFare ? 'fill-opacity="0.45"' : ""}><title>${b.band} km: ${pct(v)}</title></rect>`;
     }).join("");
-    const labels = E.BANDS.map((band, i) => `<text x="${(Lf + (i + 0.5) * bw).toFixed(1)}" y="${H - 8}" text-anchor="middle">${band.replace("-", "–")}</text>`).join("");
+    // vertical band labels (user 2026-12-20): horizontal ones overlapped
+    const labels = E.BANDS.map((band, i) => { const lx = (Lf + (i + 0.5) * bw + 3.5).toFixed(1), ly = H - B + 6; return `<text x="${lx}" y="${ly}" text-anchor="end" transform="rotate(-90 ${lx} ${ly})">${band.replace("-", "–")}</text>`; }).join("");
     const ticks = [-max, 0, max].map(v => `<line x1="${Lf}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="var(--line)"/><text x="${Lf - 4}" y="${(y(v) + 3).toFixed(1)}" text-anchor="end">${pct(v)}</text>`).join("");
     return `<figure><figcaption>${MODE_LABEL[m]}</figcaption><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${MODE_LABEL[m]} change by tour length">${ticks}${bars}${labels}</svg></figure>`;
   }).join("");
@@ -1567,6 +1660,19 @@ function init() {
     S.dist = b.dataset.dist; document.querySelectorAll("[data-dist]").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); }));
   document.querySelectorAll("[data-meas]").forEach(b => b.addEventListener("click", () => {
     S.meas = b.dataset.meas; document.querySelectorAll("[data-meas]").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); }));
+  document.querySelectorAll("[data-own]").forEach(b => b.addEventListener("click", () => {
+    S.own = b.dataset.own; document.querySelectorAll("[data-own]").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); }));
+  // plain-language tooltip for cells with data-tip (mouse and keyboard)
+  const tip = $("tip"), tipAt = (el, x, y) => {
+    tip.textContent = el.dataset.tip; tip.hidden = false;
+    const r = tip.getBoundingClientRect(), left = Math.max(8, Math.min(x + 14, window.innerWidth - r.width - 8));
+    tip.style.left = left + "px"; tip.style.top = (y + 20 + r.height > window.innerHeight ? Math.max(8, y - r.height - 12) : y + 20) + "px";
+  };
+  const tipEl = e => e.target && e.target.closest ? e.target.closest("[data-tip]") : null;
+  document.addEventListener("mousemove", e => { const el = tipEl(e); if (el) tipAt(el, e.clientX, e.clientY); else tip.hidden = true; });
+  document.addEventListener("focusin", e => { const el = tipEl(e); if (el) { const r = el.getBoundingClientRect(); tipAt(el, r.left, r.bottom - 14); } });
+  document.addEventListener("focusout", () => { tip.hidden = true; });
+  window.addEventListener("scroll", () => { tip.hidden = true; }, { passive: true });
   $("bandPurpose").addEventListener("change", render);
   const fillOv = () => { if (!S.inp) return; $("ovV").value = S.inp.tgt[$("ovP").value][E.MODES.indexOf($("ovM").value)][E.SHOCKS.indexOf($("ovK").value)].toFixed(3); };
   ["ovP", "ovM", "ovK"].forEach(id => $(id).addEventListener("change", fillOv));
