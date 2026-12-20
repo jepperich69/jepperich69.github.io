@@ -22,10 +22,13 @@
  * to the average traveller (Rich, 2022, Table 5.7). mu, beta and cost shares are kept.
  * Average tour length: log-linear pivot on the Rich (2022) length elasticities.
  *
- * Three models (calibrate(inp, onProgress, model)):
+ * Four models (calibrate(inp, onProgress, model)):
  *   "nl"   (default) two-level nested logit over mode x tour length: the LTM 2.3 mode-destination
  *          structure with destinations represented by tour length (section "NL mode x length").
  *          Calibrated to trip, average-length and band elasticities; bands and mileage are model output.
+ *   "nlf"  the nested logit with the length exponents replaced by the functional form of Rich (2026):
+ *          one function for the cost part and one for the time part, log lower and linear upper
+ *          function, transfer function t1 with the diffusion function w^kappa.
  *   "mnl"  the same model with theta = 1 (multinomial logit over mode x length).
  *   "ipdl" the IPDL over modes described above, with the length pivot and the band split.
  * Works in the browser (window.ElastEngine2) and in Node (module.exports).
@@ -324,7 +327,7 @@
     }
     return out;
   }
-  const MODELS = ["nl", "mnl", "ipdl"], VERSION = "engine2/3";
+  const MODELS = ["nl", "nlf", "mnl", "ipdl"], VERSION = "engine2/3";
   const aggShares = setup => { const T = z6(); setup.forEach(c => c.T.forEach((v, j) => { T[j] += v; })); return T.map(v => v / sum(T)); };
   function fittedE(par, w, s0, cs, xr, scale) {
     const out = z64();
@@ -470,14 +473,32 @@
     });
   }
 
+  // Model "nlf": functional form of Rich (2026, Transportation Research Part B 204, 103380) in the tour length.
+  //   g(w) = [1 - t(w)] ln(1 + w) + t(w) w,   t(w) = 1 / (1 + w^kappa),   w = (l/20) / tau
+  // g is linear in w for short tours (t near 1) and logarithmic for long tours (t near 0); tau is the
+  // transition point in units of 20 km and kappa sets how fast the transition is. The cost part and
+  // the time part of generalised time have their own tau; kappa is common to the two (car, PT separately):
+  //   dV = -beta_j { s [ g((1+xC) wC) - g(wC) ] / e(1/tauC) + (1-s) [ g((1+xT) wT) - g(wT) ] / e(1/tauT) }
+  // with s the money share and e(w) = w g'(w), so that beta_j is the response of a 20 km tour as in "nl".
+  const gFw = (w, kap) => { const t = 1 / (1 + (kap === 1 ? w : Math.pow(w, kap))); return (1 - t) * Math.log(1 + w) + t * w; };
+  const eFw = (w, kap) => { const h = 1e-5 * w; return w * (gFw(w + h, kap) - gFw(w - h, kap)) / (2 * h); };
+  const clampV = (v, a, b) => Math.min(b, Math.max(a, v));
   const gl = s => (Math.abs(s) < 1e-12 ? 1 : Math.log(Math.max(1 + s, 1e-6)) / s);
   // response of one NL cell: tours and km by mode x band before and after shocks x
   function nlCellResponse(par, c, x, scale, cs, s0, structure, modeShift = z6()) {
     const sC = moneyShares(par, cs, scale), bj = z6(), pC = z6(), pT = z6(), hC = z6(), hT = z6();
+    const fw = par.model === "nlf", kp = z6(), xC = z6(), xT = z6(), sg = z6(), nC = z6(), nT = z6();
     GT.forEach((g, i) => {
       const a = sC[i] * x[g.cost], b = (1 - sC[i]) * x[g.time], f = gl(a + b), k = g.kind === "pt" ? 1 : 0;
       hC[g.j] = a * f; hT[g.j] = b * f; bj[g.j] = par.beta[i]; pT[g.j] = par.phi[k]; pC[g.j] = par.phi[k] + par.dphiC[k];
+      if (fw) { // pC, pT hold tau (units of 20 km), nC, nT the normalisation 1 / e(1/tau)
+        kp[g.j] = par.kappa[k]; pT[g.j] = par.tauT[k] / 20; pC[g.j] = par.tauC[k] / 20;
+        xC[g.j] = x[g.cost]; xT[g.j] = x[g.time]; sg[g.j] = sC[i];
+        nC[g.j] = 1 / eFw(1 / pC[g.j], kp[g.j]); nT[g.j] = 1 / eFw(1 / pT[g.j], kp[g.j]);
+      }
     });
+    const dvFw = (u, j) => { const wC = u / pC[j], wT = u / pT[j], kap = kp[j];
+      return (xC[j] ? sg[j] * nC[j] * (gFw((1 + xC[j]) * wC, kap) - gFw(wC, kap)) : 0) + (xT[j] ? (1 - sg[j]) * nT[j] * (gFw((1 + xT[j]) * wT, kap) - gFw(wT, kap)) : 0); };
     const tilt = par.tilt || z6(), A = c.alt, nA = A.j.length;
     const t0 = new Array(nA);
     let tt = 0;
@@ -487,7 +508,7 @@
     const Tn = new Array(nN).fill(0), Wn = new Array(nN).fill(0), te = new Array(nA);
     for (let a = 0; a < nA; a++) {
       const j = A.j[a], u = A.l[a] / 20;
-      te[a] = t0[a] * Math.exp(modeShift[j]) * (bj[j] ? Math.exp(-bj[j] * (Math.pow(u, pC[j]) * hC[j] + Math.pow(u, pT[j]) * hT[j])) : 1);
+      te[a] = t0[a] * Math.exp(modeShift[j]) * (bj[j] ? Math.exp(-bj[j] * (fw ? dvFw(u, j) : Math.pow(u, pC[j]) * hC[j] + Math.pow(u, pT[j]) * hT[j])) : 1);
       Tn[nest[a]] += t0[a]; Wn[nest[a]] += te[a];
     }
     const N0 = c.trips / (1 - s0) * s0, Tn1 = Tn.map((t, n) => t > 0 ? t * Math.pow(Wn[n] / t, par.theta) : 0);
@@ -526,7 +547,10 @@
     return out;
   }
   function nlUnpack(th, model, structure) {
-    return { model, structure, beta: th.slice(0, 4).map(Math.exp), phi: [th[4], th[5]], sC: { sov: expit(th[6]), pt: expit(th[7]) },
+    // "nlf": th[4], th[5] = ln(tauT / 20 km), th[14], th[15] = ln(tauC / tauT), th[16], th[17] = ln(kappa), for car and PT
+    const fwPar = model !== "nlf" ? {} : { tauT: [0, 1].map(k => 20 * Math.exp(clampV(th[4 + k], -8, 8))),
+      tauC: [0, 1].map(k => 20 * Math.exp(clampV(th[4 + k] + th[14 + k], -8, 8))), kappa: [0, 1].map(k => Math.exp(clampV(th[16 + k], -3, 3))) };
+    return { ...fwPar, model, structure, beta: th.slice(0, 4).map(Math.exp), phi: [th[4], th[5]], sC: { sov: expit(th[6]), pt: expit(th[7]) },
       theta: model === "mnl" ? 1 : 0.05 + 0.95 * expit(th[8]), tilt: [th[9], th[10], 0, th[11], th[12], th[13]], dphiC: [th[14], th[15]] };
   }
   function nlBandTargets(inp, p) {
@@ -551,15 +575,17 @@
     bandT.forEach(t => { const v = f.band[t.j][t.b][t.k]; if (Number.isFinite(v)) r.push(mk(t.j, t.k) * wB * (v - t.value)); });
     r.push(st.sc_prior_weight * (logit(par.sC.sov) - logit(inp.priorSC[p].sov)));
     r.push(st.sc_prior_weight * (logit(par.sC.pt) - logit(inp.priorSC[p].pt)));
-    r.push(0.05 * th[4], 0.05 * th[5]); // weak pull of phi toward log GT
+    r.push(0.05 * th[4], 0.05 * th[5]); // weak pull of phi toward log GT ("nlf": of tau toward 20 km)
+    if (model === "nlf") r.push(0.05 * th[16], 0.05 * th[17]); // and of kappa toward 1
     par.tilt.forEach((a, j) => { if (j !== REF) r.push(st.prior_weight * a); });
     return r;
   }
   function nlCalibratePurpose(inp, p, model) {
     const structure = (inp.nlStructure && inp.nlStructure[p]) || NL_STRUCTURE[p], bandT = nlBandTargets(inp, p);
     let best = null;
-    [[-1, 0], [0, 0.5], [-0.5, 1]].forEach(([b0, ph0]) => {
-      const th0 = [b0, b0, b0, b0, ph0, ph0, logit(inp.priorSC[p].sov), logit(inp.priorSC[p].pt), logit(0.75 / 0.95), 0, 0, 0, 0, 0, 0, 0];
+    const fw = model === "nlf";
+    (fw ? [[-1, -2], [0, -0.5], [-0.5, 1], [-0.5, 2.5]] : [[-1, 0], [0, 0.5], [-0.5, 1]]).forEach(([b0, ph0]) => {
+      const th0 = [b0, b0, b0, b0, ph0, ph0, logit(inp.priorSC[p].sov), logit(inp.priorSC[p].pt), logit(0.75 / 0.95), 0, 0, 0, 0, 0, 0, 0, ...(fw ? [0, 0] : [])];
       const res = lm(th => nlResiduals(inp, p, th, model, structure, bandT), th0, 150);
       if (!best || res.cost < best.cost) best = res;
     });
@@ -572,7 +598,14 @@
       rmseLen: rm(f.len, inp.avgl[p]).rmse, rmseKm: rm(f.km, inp.kmT[p]).rmse, rmseBand: Math.sqrt(sum(be.map(v => v * v)) / be.length),
       w: shares(par.tilt), prior_w: shares(z6()), prior_sC: inp.priorSC[p] };
   }
-  const isNL = m => m === "nl" || m === "mnl";
+  // relative response of the utility change to a small change, by tour length l (km); 1 at 20 km.
+  // part = "cost" or "time", k = 0 (car) or 1 (public transport)
+  function lengthResponse(par, part, k, l) {
+    const u = l / 20;
+    if (par.model === "nlf") { const tau = (part === "cost" ? par.tauC[k] : par.tauT[k]) / 20; return eFw(u / tau, par.kappa[k]) / eFw(1 / tau, par.kappa[k]); }
+    return Math.pow(u, par.phi[k] + (part === "cost" ? par.dphiC[k] : 0));
+  }
+  const isNL = m => m === "nl" || m === "mnl" || m === "nlf";
   const FARE_TO_2025 = 1.0329;
   // Cost-sharing sensitivity lam scales what PASSENGERS pay; the driver pays the rest of the
   // vehicle cost: driver share = 1 - lam (1 - s0). lam = 1 gives the LTM shares, lam = 0 the
@@ -758,7 +791,7 @@
     }).sort((u, v) => u.quintile - v.quintile || String(u.cars).localeCompare(String(v.cars)));
   }
 
-  const api = { MODES, SHOCKS, PURPOSES, BANDS, GROUPINGS, MODELS, VERSION, NL_STRUCTURE, setGroupings, nlFitted, validate, prepare, calibrate, calibratePurpose, fittedAggregate, run, aggregate,
+  const api = { lengthResponse, MODES, SHOCKS, PURPOSES, BANDS, GROUPINGS, MODELS, VERSION, NL_STRUCTURE, setGroupings, nlFitted, validate, prepare, calibrate, calibratePurpose, fittedAggregate, run, aggregate,
     rebasedElasticities, pivotRun, bands, burden, tripRatios, moneyShares, cellScale, votSchedule, ownershipConditional };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.ElastEngine2 = api;
 })(typeof window !== "undefined" ? window : globalThis);

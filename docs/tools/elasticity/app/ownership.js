@@ -101,7 +101,7 @@
   }
   function apply(res, own, inp, cal, engine, lam = 1) {
     if (!own.active) return { ...res, ownership: own };
-    if (!["nl", "mnl"].includes(res.model)) throw new Error("Ownership scenarios require NL or MNL");
+    if (!["nl", "nlf", "mnl"].includes(res.model)) throw new Error("Ownership scenarios require a nested or multinomial logit model");
     const byQ = Object.fromEntries(own.rows.map(r => [r.q, r]));
     const cells = res.cells.map(c => {
       const row = byQ[c.quintile], origin = CARS.indexOf(c.cars), i = PURPOSES.indexOf(c.purpose);

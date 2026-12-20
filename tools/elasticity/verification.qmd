@@ -11,7 +11,7 @@ This page lists every check that has been run on the model behind the [Transport
 
 | Check | Result |
 |---|---|
-| Engine tests (JavaScript) | 33 of 33 pass |
+| Engine tests (JavaScript) | 42 of 42 pass |
 | Ownership-module and page tests | all pass (identity, conservation, cost monotonicity, invariance to the reference cost, no jumps between nearby costs; scenario to tables in the page) |
 | Cross-validation of the model choice | Held-out own elasticities: nested logit 0.21, IPDL 0.44, MNL 0.87 (RMSE) |
 | Symbolic check of the documentation (SymPy) | 171 claims checked: 168 pass, 3 fail (open, see below); 29 not machine-checkable |
@@ -57,7 +57,7 @@ On 28 November 2026 the engine, the data builder, the page and the documentation
 
 **30 November 2026** (no change to the model or the results): the documentation was rewritten in plainer language, the notation table was moved to an appendix at the end, and a statement on the use of AI was added. No equation or number was changed.
 
-**20 December 2026, version 0.2** (no change to the model, the calibration or the results): the calculator got a chart of car ownership, mouse-over explanations in the table of who is affected, a warning for large fare cuts and vertical axis labels in the tour-length charts. The texts were simplified. The description of the cost-sharing slider in the documentation was corrected to what the calculator does: the passenger's share is scaled and the driver pays the rest. The automated tests (33 calculation checks plus the ownership and page tests) were rerun and pass.
+**20 December 2026, version 0.2** (no change to the model, the calibration or the results): the calculator got a chart of car ownership, mouse-over explanations in the table of who is affected, a warning for large fare cuts and vertical axis labels in the tour-length charts. The texts were simplified. The description of the cost-sharing slider in the documentation was corrected to what the calculator does: the passenger's share is scaled and the driver pays the rest. The automated tests (33 calculation checks plus the ownership and page tests) were rerun and pass. A second update on the same day added an alternative model to the calculator: the nested logit with the function of tour length replaced by the functional form of Rich (2026). The default model, its calibration and its results are unchanged. Danish terms were revised and four references were added. The engine tests now have 42 checks, and all pass.
 
 ## What is not checked
 

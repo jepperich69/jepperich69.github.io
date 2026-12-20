@@ -480,7 +480,7 @@
     "href": "tools/elasticity/verification.html#summary",
     "title": "Transport Elasticity Calculator Denmark: verification",
     "section": "Summary",
-    "text": "Summary\n\n\n\n\n\n\n\nCheck\nResult\n\n\n\n\nEngine tests (JavaScript)\n33 of 33 pass\n\n\nOwnership-module and page tests\nall pass (identity, conservation, cost monotonicity, invariance to the reference cost, no jumps between nearby costs; scenario to tables in the page)\n\n\nCross-validation of the model choice\nHeld-out own elasticities: nested logit 0.21, IPDL 0.44, MNL 0.87 (RMSE)\n\n\nSymbolic check of the documentation (SymPy)\n171 claims checked: 168 pass, 3 fail (open, see below); 29 not machine-checkable\n\n\nIndependent code review (Codex, 28 November 2026)\n11 findings: 6 fixed, 4 disclosed on the page, 1 open"
+    "text": "Summary\n\n\n\n\n\n\n\nCheck\nResult\n\n\n\n\nEngine tests (JavaScript)\n42 of 42 pass\n\n\nOwnership-module and page tests\nall pass (identity, conservation, cost monotonicity, invariance to the reference cost, no jumps between nearby costs; scenario to tables in the page)\n\n\nCross-validation of the model choice\nHeld-out own elasticities: nested logit 0.21, IPDL 0.44, MNL 0.87 (RMSE)\n\n\nSymbolic check of the documentation (SymPy)\n171 claims checked: 168 pass, 3 fail (open, see below); 29 not machine-checkable\n\n\nIndependent code review (Codex, 28 November 2026)\n11 findings: 6 fixed, 4 disclosed on the page, 1 open"
   },
   {
     "objectID": "tools/elasticity/verification.html#automated-tests",
