@@ -361,18 +361,18 @@ papers:
   events: []
 - id: Pub_MIPEntropy_MPC
   slug: rich-mip-mpc
-  status: in-review
-  substatus: major revision
-  title: 'RICH: A Rapid Information-Theoretic Hybrid Algorithm for Mixed-Integer Optimization'
+  status: working-paper
+  title: 'Entropy relaxation of integer programs: lessons from totally unimodular problems and set cover'
   authors: Jeppe Rich
-  venue: Mathematical Programming Computation
-  summary: A hybrid MIP heuristic that uses an entropy relaxation (IPF/Sinkhorn) as a warm start, followed
-    by rounding, local repair and restricted-MIP polishing.
+  summary: An account of what holds and what does not in a withdrawn journal submission on the entropy
+    relaxation of integer programs, covering totally unimodular problems and set cover.
   links:
-  - label: 'GitHub: Public Code'
+  - label: 'GitHub: Code of the submitted version'
     url: https://github.com/jepperich69/RICH-MIP
     kind: public
-  events: []
+  events:
+  - date: 2026-12
+    text: Withdrawn from Mathematical Programming Computation after the second round of review
 - id: Pub_PopSynthReview_TBA
   status: wip
   summary: A review of population synthesis methods for transport and activity-based models.

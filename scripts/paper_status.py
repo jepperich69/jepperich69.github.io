@@ -269,7 +269,11 @@ def build(papers: list[dict]) -> None:
     wp = by["working-paper"]
     wp_section = ("## 4. Unpublished working papers\n\n"
                   "Standalone working papers and archived technical reports not currently under journal review:\n\n"
-                  + table(wp, "Identifier") + "\n---\n") if wp else ""
+                  + (grid([card(p, "") for p in wp if p.get("title") and p.get("slug")]) + "\n"
+                     if any(p.get("title") and p.get("slug") for p in wp) else "")
+                  + (table([p for p in wp if not (p.get("title") and p.get("slug"))], "Identifier")
+                     if any(not (p.get("title") and p.get("slug")) for p in wp) else "")
+                  + "\n---\n") if wp else ""
     wp_intro = ("4. **Unpublished working papers:** Standalone working papers and technical notes "
                 "not currently under journal review.\n") if wp else ""
     (GEN / "working-paper.md").write_text(stamp + wp_section, encoding="utf-8")

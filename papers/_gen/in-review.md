@@ -90,15 +90,5 @@
     </div>
     <div class="badge-row"><a href="pmip-aor/index.qmd" class="jr-badge badge-pdf">Paper Page</a> <a href="mailto:rich@dtu.dk?subject=Preprint%20request%3A%20Recasting%20Mixed-Integer%20Programs%20as%20Probability%20Problems" class="jr-badge badge-request">Request Preprint</a></div>
   </div>
-
-  <div class="jr-card">
-    <div>
-      <div class="jr-card-meta"><span class="jr-badge badge-st-review">In review · major revision</span> · Mathematical Programming Computation</div>
-      <h3><a href="rich-mip-mpc/index.qmd">RICH: A Rapid Information-Theoretic Hybrid Algorithm for Mixed-Integer Optimization</a></h3>
-      <p><strong>Jeppe Rich</strong> · A hybrid MIP heuristic that uses an entropy relaxation (IPF/Sinkhorn) as a warm start, followed by rounding, local repair and restricted-MIP polishing.</p>
-      
-    </div>
-    <div class="badge-row"><a href="rich-mip-mpc/index.qmd" class="jr-badge badge-pdf">Paper Page</a> <a href="https://github.com/jepperich69/RICH-MIP" class="jr-badge badge-public" target="_blank">GitHub: Public Code</a> <a href="mailto:rich@dtu.dk?subject=Preprint%20request%3A%20RICH%3A%20A%20Rapid%20Information-Theoretic%20Hybrid%20Algorithm%20for%20Mixed-Integer%20Optimization" class="jr-badge badge-request">Request Preprint</a></div>
-  </div>
 </div>
 ```
