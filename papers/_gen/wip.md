@@ -14,7 +14,6 @@
 | **`Pub_FunctionClass_SR`** | <span class="jr-badge badge-st-wip">Work in progress</span> | A unified function class for nonlinear utility in demand and discrete choice models. |  |
 | **`Pub_ML_Entropy`** | <span class="jr-badge badge-st-wip">Work in progress</span> | Probabilistic analysis of the space of near-optimal transparent classification policies. |  |
 | **`Pub_QP_SAA_MC`** | <span class="jr-badge badge-st-wip">Work in progress</span> | Risk-averse stochastic linear and mixed-integer programming under correlated Gaussian uncertainty. |  |
-| **`Pub_Riskadversion`** | <span class="jr-badge badge-st-wip">Work in progress</span> | A statistical explanation of corporate risk aversion rooted in compounding earnings. |  |
 | **`Pub_PopSynthReview`** | <span class="jr-badge badge-st-wip">Work in progress</span> | A review of population synthesis methods for transport and activity-based models. |  |
 | **`Pub_CongestionPMIP`** | <span class="jr-badge badge-st-wip">Work in progress</span> | Bilevel optimization of congested multimodal transport networks. |  |
 | **`Pub_PopulationVianuey`** | <span class="jr-badge badge-st-wip">Work in progress</span> | Population and travel behaviour analysis based on the Danish National Travel Survey. |  |

@@ -3,10 +3,10 @@
 <div class="card-grid">
   <div class="jr-card">
     <div>
-      <div class="jr-card-meta"><span class="jr-badge badge-st-review">In review</span> · Nature Communications</div>
+      <div class="jr-card-meta"><span class="jr-badge badge-st-review">In review · R4 submitted</span> · Nature Communications</div>
       <h3><a href="action-space-natcomm/index.qmd">The Diverging Action-Space: Evolving Rhythms and Changing Habits in Daily Mobility</a></h3>
       <p><strong>Jeppe Rich</strong> · Using 18 years of Danish travel data (115,338 weekday diaries), we analyze daily action-spaces across five age groups and identify a two-regime divergence between long-run spatial expansion and post-2019 temporal contraction below age 56.</p>
-      
+      <div class="jr-card-event">Latest: R4 submitted to Nature Communications (NCOMMS-25-94574D) (Dec 2026)</div>
     </div>
     <div class="badge-row"><a href="action-space-natcomm/index.qmd" class="jr-badge badge-pdf">Paper Page</a> <a href="https://github.com/jepperich69/Pub_ActionSpace_NatComm" class="jr-badge badge-public" target="_blank">GitHub: Public Code</a> <a href="mailto:rich@dtu.dk?subject=Preprint%20request%3A%20The%20Diverging%20Action-Space%3A%20Evolving%20Rhythms%20and%20Changing%20Habits%20in%20Daily%20Mobility" class="jr-badge badge-request">Request Preprint</a></div>
   </div>
@@ -49,6 +49,16 @@
       <div class="jr-card-event">Latest: Submitted to Transportation Research Part B (Nov 2026)</div>
     </div>
     <div class="badge-row"><a href="stop-spacing-part-b/index.qmd" class="jr-badge badge-pdf">Paper Page</a> <a href="https://github.com/jepperich69/Napsti_Paper1" class="jr-badge badge-private" target="_blank">GitHub: Private Repo</a> <a href="mailto:rich@dtu.dk?subject=Preprint%20request%3A%20Optimal%20Stop%20Spacing%20and%20Service%20Frequency%20in%20Public%20Transport%20Networks%3A%20A%20Continuous%20Fixed-Point%20Approach" class="jr-badge badge-request">Request Preprint</a></div>
+  </div>
+
+  <div class="jr-card">
+    <div>
+      <div class="jr-card-meta"><span class="jr-badge badge-st-review">In review</span> · Economics Letters</div>
+      <h3><a href="risk-averse-compounding/index.qmd">Why Firms Act Risk-Averse: A Compounding Argument</a></h3>
+      <p><strong>Jeppe Rich</strong>, Ou Tang · Shows that a firm maximizing long-run growth acts risk-averse through compounding alone, with a default risk penalty of payoff variance over twice equity that requires no estimation.</p>
+      <div class="jr-card-event">Latest: Submitted to Economics Letters (Dec 2026)</div>
+    </div>
+    <div class="badge-row"><a href="risk-averse-compounding/index.qmd" class="jr-badge badge-pdf">Paper Page</a> <a href="risk-averse-compounding/preprint.pdf" class="jr-badge badge-pdf">Preprint (PDF)</a> <a href="risk-averse-compounding/supplement.pdf" class="jr-badge badge-pdf">Supplement (PDF)</a></div>
   </div>
 
   <div class="jr-card">

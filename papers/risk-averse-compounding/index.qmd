@@ -1,0 +1,24 @@
+---
+title: "Why Firms Act Risk-Averse: A Compounding Argument"
+subtitle: "Status: In review · Economics Letters"
+author: "Jeppe Rich, Ou Tang"
+date: "2026-12-22"
+toc: true
+---
+
+{{< include _status.md >}}
+
+## Overview & Contribution
+
+Corporate risk management is commonly explained through preferences and financial frictions. This paper considers a firm that maximizes long-run compounded equity growth and derives the risk adjustment this objective implies.
+
+- **Compounding alone:** A firm maximizing long-run growth acts risk-averse without risk preferences. A loss leaves less equity on which future earnings compound.
+- **The local risk adjustment:** For small decisions, the risk penalty is payoff variance over twice equity. The implied absolute risk-aversion coefficient is one over equity.
+- **Aggregation:** With correlated business lines, the penalty does not vanish with firm size.
+- **A default risk penalty:** The coefficient requires no estimation. It offers a default for decision models, where this parameter is otherwise assumed or calibrated, and preferences and frictions may add to or offset it.
+
+## Abstract
+
+Firms often prefer the less risky of two payoffs with equal expected value. This is usually attributed to preferences or financial frictions. We show that, for a firm maximizing long-run growth, part of this preference comes from compounding alone. A loss leaves less equity on which future earnings compound, so payoff variance lowers growth even without risk aversion. For small decisions, doubling equity halves the penalty from the same dollar risk. If the payoff scales with the firm, the penalty stays constant. The resulting default risk penalty requires no estimation, and preferences and frictions may add to or offset it.
+
+*JEL classification:* D81, G32. *Keywords:* compounding; risk aversion; corporate investment.

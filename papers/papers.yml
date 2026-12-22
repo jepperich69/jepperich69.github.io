@@ -156,7 +156,10 @@ papers:
   - label: 'GitHub: Public Code'
     url: https://github.com/jepperich69/Pub_ActionSpace_NatComm
     kind: public
-  events: []
+  events:
+  - date: '2026-12-22'
+    text: R4 submitted to Nature Communications (NCOMMS-25-94574D)
+  substatus: R4 submitted
 - id: Pub_PopInt_PartB
   status: in-review
   title: 'From Fractions to Individuals: Information-Theoretic Integerization for Population Synthesis'
@@ -287,10 +290,23 @@ papers:
   events: []
   label: Pub_QP_SAA_MC
 - id: Pub_Riskadversion_MS
-  status: wip
-  summary: A statistical explanation of corporate risk aversion rooted in compounding earnings.
-  events: []
+  status: in-review
+  title: 'Why Firms Act Risk-Averse: A Compounding Argument'
+  authors: Jeppe Rich, Ou Tang
+  slug: risk-averse-compounding
+  summary: Shows that a firm maximizing long-run growth acts risk-averse through compounding alone, with
+    a default risk penalty of payoff variance over twice equity that requires no estimation.
+  links:
+  - label: Preprint (PDF)
+    url: preprint.pdf
+  - label: Supplement (PDF)
+    url: supplement.pdf
+  preprint_request: false
+  events:
+  - date: '2026-12-22'
+    text: Submitted to Economics Letters
   label: Pub_Riskadversion
+  venue: Economics Letters
 - id: Pub_Fleet_Ahmed
   status: accepted
   substatus: published

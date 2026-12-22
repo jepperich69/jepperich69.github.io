@@ -2,90 +2,94 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.jepperich.com/tools/index.html</loc>
-    <lastmod>2026-12-21T09:55:08.099Z</lastmod>
+    <lastmod>2026-11-28T22:52:41.000Z</lastmod>
   </url>
   <url>
     <loc>https://www.jepperich.com/tools/ev-fleet/index.html</loc>
-    <lastmod>2026-12-21T09:55:08.064Z</lastmod>
+    <lastmod>2026-11-30T22:06:20.000Z</lastmod>
   </url>
   <url>
     <loc>https://www.jepperich.com/tools/elasticity/index.html</loc>
-    <lastmod>2026-12-21T09:55:08.044Z</lastmod>
+    <lastmod>2026-12-21T10:00:59.254Z</lastmod>
   </url>
   <url>
     <loc>https://www.jepperich.com/projects/index.html</loc>
-    <lastmod>2026-12-21T09:55:08.023Z</lastmod>
+    <lastmod>2026-11-24T21:31:51.000Z</lastmod>
   </url>
   <url>
-    <loc>https://www.jepperich.com/papers/rich-mip-mpc/index.html</loc>
-    <lastmod>2026-12-21T09:55:20.285Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jepperich.com/papers/pmip-aor/index.html</loc>
-    <lastmod>2026-12-21T09:55:08.017Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jepperich.com/papers/optimism-bias-part-a/index.html</loc>
-    <lastmod>2026-12-21T09:55:08.013Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jepperich.com/papers/index.html</loc>
-    <lastmod>2026-12-21T09:55:08.010Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jepperich.com/papers/bet-lca-trucks/index.html</loc>
-    <lastmod>2026-12-21T09:55:08.006Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jepperich.com/papers/action-space-natcomm/index.html</loc>
-    <lastmod>2026-12-21T09:55:08.003Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jepperich.com/group-cv/index.html</loc>
-    <lastmod>2026-12-21T09:55:07.998Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jepperich.com/ai-workflow/index.html</loc>
-    <lastmod>2026-12-21T09:55:07.894Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jepperich.com/index.html</loc>
-    <lastmod>2026-12-21T09:55:07.999Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jepperich.com/papers/action-space-tg/index.html</loc>
-    <lastmod>2026-12-21T09:55:08.004Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jepperich.com/papers/ebike-adaptation-trc/index.html</loc>
-    <lastmod>2026-12-21T09:55:08.008Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jepperich.com/papers/nonlinear-diffusion-part-b/index.html</loc>
-    <lastmod>2026-12-21T09:55:08.010Z</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jepperich.com/papers/pev-adoption-europe/index.html</loc>
-    <lastmod>2026-12-21T09:55:08.016Z</lastmod>
+    <loc>https://www.jepperich.com/papers/risk-averse-compounding/index.html</loc>
+    <lastmod>2026-12-22T10:57:17.415Z</lastmod>
   </url>
   <url>
     <loc>https://www.jepperich.com/papers/popint-part-b/index.html</loc>
-    <lastmod>2026-12-21T09:55:08.017Z</lastmod>
+    <lastmod>2026-11-25T12:35:07.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jepperich.com/papers/pev-adoption-europe/index.html</loc>
+    <lastmod>2026-11-24T16:44:04.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jepperich.com/papers/nonlinear-diffusion-part-b/index.html</loc>
+    <lastmod>2026-11-23T20:11:40.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jepperich.com/papers/ebike-adaptation-trc/index.html</loc>
+    <lastmod>2026-11-24T16:43:50.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jepperich.com/papers/action-space-tg/index.html</loc>
+    <lastmod>2026-12-04T17:51:05.304Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jepperich.com/index.html</loc>
+    <lastmod>2026-11-29T22:49:15.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jepperich.com/ai-workflow/index.html</loc>
+    <lastmod>2026-11-25T07:47:26.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jepperich.com/group-cv/index.html</loc>
+    <lastmod>2026-11-24T21:31:51.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jepperich.com/papers/action-space-natcomm/index.html</loc>
+    <lastmod>2026-11-24T16:43:44.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jepperich.com/papers/bet-lca-trucks/index.html</loc>
+    <lastmod>2026-11-24T16:44:11.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jepperich.com/papers/index.html</loc>
+    <lastmod>2026-12-04T17:51:05.305Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jepperich.com/papers/optimism-bias-part-a/index.html</loc>
+    <lastmod>2026-11-23T20:11:40.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jepperich.com/papers/pmip-aor/index.html</loc>
+    <lastmod>2026-11-24T16:44:17.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jepperich.com/papers/rich-mip-mpc/index.html</loc>
+    <lastmod>2026-12-21T10:00:59.238Z</lastmod>
   </url>
   <url>
     <loc>https://www.jepperich.com/papers/stop-spacing-part-b/index.html</loc>
-    <lastmod>2026-12-21T09:55:08.022Z</lastmod>
+    <lastmod>2026-11-24T16:43:54.000Z</lastmod>
   </url>
   <url>
     <loc>https://www.jepperich.com/software/index.html</loc>
-    <lastmod>2026-12-21T09:55:20.285Z</lastmod>
+    <lastmod>2026-12-21T10:00:59.241Z</lastmod>
   </url>
   <url>
     <loc>https://www.jepperich.com/tools/elasticity/verification.html</loc>
-    <lastmod>2026-12-21T09:55:08.049Z</lastmod>
+    <lastmod>2026-12-21T10:00:59.260Z</lastmod>
   </url>
   <url>
     <loc>https://www.jepperich.com/tools/ev-fleet/verification.html</loc>
-    <lastmod>2026-12-21T09:55:08.099Z</lastmod>
+    <lastmod>2026-11-30T09:03:38.000Z</lastmod>
   </url>
 </urlset>
