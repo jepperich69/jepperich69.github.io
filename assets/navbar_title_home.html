@@ -52,6 +52,20 @@ document.addEventListener("DOMContentLoaded", function () {
     li.className = "nav-item d-flex align-items-center";
     li.innerHTML = '<span id="site-updated" class="nav-link" style="font-size:0.85em; cursor:default;">Updated 22.12.26</span>';
     icons.insertBefore(li, icons.firstChild);
+    // Page-view counter after the date: eye icon + total since 22.12.26 (pageviews_total in assets/metrics.json,
+    // written daily by scripts/update_metrics.py from Cloudflare Web Analytics). Stays hidden until the number exists.
+    fetch("/assets/metrics.json?d=" + new Date().toISOString().slice(0, 10))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || typeof d.pageviews_total !== "number" || document.getElementById("site-views")) return;
+        var v = document.createElement("li");
+        v.className = "nav-item d-flex align-items-center";
+        v.innerHTML = '<span id="site-views" class="nav-link" title="Page views since ' + (d.pageviews_since || "") +
+          '" style="font-size:0.85em; cursor:default;"><i class="bi bi-eye" aria-hidden="true"></i> ' +
+          d.pageviews_total.toLocaleString("en-US") + '<span class="visually-hidden"> page views</span></span>';
+        li.insertAdjacentElement("afterend", v);
+      })
+      .catch(function () {});
   }
 });
 </script>

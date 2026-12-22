@@ -113,6 +113,70 @@ def fetch_scopus(author_ids: str) -> dict | None:
     }
 
 
+PAGEVIEWS_HOST = "www.jepperich.com"
+PAGEVIEWS_START = "2026-12-22"  # day the Cloudflare Web Analytics beacon went live
+
+_CF_QUERY = """
+query ($acct: String!, $filter: AccountRumPageloadEventsAdaptiveGroupsFilter_InputObject!) {
+  viewer { accounts(filter: {accountTag: $acct}) {
+    rumPageloadEventsAdaptiveGroups(filter: $filter, limit: 5000, orderBy: [date_ASC]) {
+      count
+      dimensions { date }
+    }
+  } }
+}
+"""
+
+
+def fetch_pageviews(existing: dict) -> dict | None:
+    """Site page views from Cloudflare Web Analytics (GraphQL Analytics API).
+    Needs env CF_API_TOKEN (Account Analytics: Read) and CF_ACCOUNT_ID; returns None without them.
+    Cloudflare keeps this data for a limited time, so the total is accumulated here:
+    pageviews_base holds all complete UTC days through pageviews_counted_through, and
+    pageviews_total = base + the days after it (today so far). Re-running never double counts."""
+    token, acct = os.environ.get("CF_API_TOKEN"), os.environ.get("CF_ACCOUNT_ID")
+    if not token or not acct:
+        print("SKIP | Page views: CF_API_TOKEN / CF_ACCOUNT_ID not set")
+        return None
+    from datetime import date, timedelta
+    today = datetime.now(timezone.utc).date()
+    base = int(existing.get("pageviews_base", 0))
+    through = existing.get("pageviews_counted_through")
+    start = (date.fromisoformat(through) + timedelta(days=1)) if through else date.fromisoformat(PAGEVIEWS_START)
+
+    def run(extra: dict) -> list:
+        flt = {"requestHost": PAGEVIEWS_HOST, "date_geq": start.isoformat(), "date_leq": today.isoformat(), **extra}
+        body = json.dumps({"query": _CF_QUERY, "variables": {"acct": acct, "filter": flt}}).encode("utf-8")
+        req = urllib.request.Request("https://api.cloudflare.com/client/v4/graphql", data=body,
+                                     headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            res = json.loads(resp.read().decode("utf-8"))
+        if res.get("errors"):
+            raise RuntimeError(res["errors"][0].get("message", "GraphQL error"))
+        accounts = res["data"]["viewer"]["accounts"]
+        return accounts[0]["rumPageloadEventsAdaptiveGroups"] if accounts else []
+
+    try:
+        rows = run({"bot": 0})  # same as the dashboard's "exclude bots"
+    except RuntimeError as e:
+        print(f"WARN | Page views: bot filter refused ({e}); counting all page loads")
+        rows = run({})
+    partial = 0
+    yesterday = today - timedelta(days=1)
+    for r in rows:
+        if date.fromisoformat(r["dimensions"]["date"]) < today:
+            base += int(r["count"])
+        else:
+            partial += int(r["count"])
+    if yesterday >= start:
+        through = yesterday.isoformat()
+    out = {"pageviews_base": base, "pageviews_total": base + partial,
+           "pageviews_since": PAGEVIEWS_START}
+    if through:
+        out["pageviews_counted_through"] = through
+    return out
+
+
 def main():
     existing = {}
     if ASSETS_JSON.exists():
@@ -150,6 +214,14 @@ def main():
             print(f"OK | Scopus: H={sc['scopus_h_index']}, citations={sc['scopus_citations']}, documents={sc['scopus_documents']}")
     except Exception as e:
         print(f"WARN | Scopus fetch failed (previous values kept): {e}")
+
+    try:
+        pv = fetch_pageviews(existing)
+        if pv:
+            result.update(pv)
+            print(f"OK | Page views: total={pv['pageviews_total']} since {pv['pageviews_since']}")
+    except Exception as e:
+        print(f"WARN | Page views fetch failed (previous values kept): {e}")
 
     ASSETS_JSON.parent.mkdir(parents=True, exist_ok=True)
     ASSETS_JSON.write_text(json.dumps(result, indent=2), encoding="utf-8")

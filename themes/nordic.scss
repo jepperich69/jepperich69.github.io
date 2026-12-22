@@ -36,7 +36,7 @@ $footer-bg: #eceff4;
 #title-block-header { margin-bottom: 1rem; }
 #title-block-header .title { margin-bottom: 0; }
 .hero-avatar { border-color: #fbfcf6; }
-#site-updated, .navbar #site-updated { color: #5f6b2e !important; font-weight: 500; }
+#site-updated, .navbar #site-updated, #site-views, .navbar #site-views { color: #5f6b2e !important; font-weight: 500; }
 /* Rune-divider ornament right of the big name on the home page (assets/rune_divider.png as a mask; added by navbar_title_home.html) */
 #title-block-header.has-rune { display: flex; align-items: center; }
 .title-rune-wrap { flex: 1 1 0; min-width: 0; margin: 0 2cm; position: relative; cursor: help; outline: none; }

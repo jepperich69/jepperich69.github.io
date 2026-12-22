@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-d1d3afa85bcbf9150da39104bf259687.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-ab35c6f566e26ed0d1f5aae422c836e6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5ab16f543662113d30c8067a696a3075.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-ab35c6f566e26ed0d1f5aae422c836e6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a400a165c6c3568fd45ea7c90525fbc6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-72a015e7fabb4172b9d9be6f15af1bf1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-a400a165c6c3568fd45ea7c90525fbc6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -660,6 +660,34 @@ document.addEventListener("DOMContentLoaded", function () {
     li.innerHTML = '<span id="site-updated" class="nav-link" style="font-size:0.85em; cursor:default;">Updated 22.12.26</span>';
 
     icons.insertBefore(li, icons.firstChild);
+
+    // Page-view counter after the date: eye icon + total since 22.12.26 (pageviews_total in assets/metrics.json,
+
+    // written daily by scripts/update_metrics.py from Cloudflare Web Analytics). Stays hidden until the number exists.
+
+    fetch("/assets/metrics.json?d=" + new Date().toISOString().slice(0, 10))
+
+      .then(function (r) { return r.ok ? r.json() : null; })
+
+      .then(function (d) {
+
+        if (!d || typeof d.pageviews_total !== "number" || document.getElementById("site-views")) return;
+
+        var v = document.createElement("li");
+
+        v.className = "nav-item d-flex align-items-center";
+
+        v.innerHTML = '<span id="site-views" class="nav-link" title="Page views since ' + (d.pageviews_since || "") +
+
+          '" style="font-size:0.85em; cursor:default;"><i class="bi bi-eye" aria-hidden="true"></i> ' +
+
+          d.pageviews_total.toLocaleString("en-US") + '<span class="visually-hidden"> page views</span></span>';
+
+        li.insertAdjacentElement("afterend", v);
+
+      })
+
+      .catch(function () {});
 
   }
 
