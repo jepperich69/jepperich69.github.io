@@ -86,4 +86,6 @@ format:
     html-math-method: katex
     code-copy: true
     link-external-newwindow: false
-    include-after-body: assets/navbar_title_home.html
+    include-after-body:
+      - assets/navbar_title_home.html
+      - assets/analytics.html
