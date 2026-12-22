@@ -1,0 +1,50 @@
+name: Update Page Views Hourly
+
+on:
+  schedule:
+    - cron: '17 * * * *'   # Hourly at :17 past (avoids top-of-hour runner backlog)
+  workflow_dispatch:       # Can also be triggered manually anytime
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hourly-pageviews
+  cancel-in-progress: false
+
+jobs:
+  update-pageviews:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch latest page views and push if changed
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}     # Cloudflare, Account Analytics: Read
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            python scripts/update_metrics.py --pageviews-only
+            git add assets/metrics.json docs/assets/metrics.json
+            if git diff --cached --quiet; then
+              echo "No page-view change; skipping commit."
+              exit 0
+            fi
+            git commit -m "chore: hourly page-view update"
+            if git push; then
+              exit 0
+            fi
+            echo "Push rejected (remote moved); resetting and retrying..."
+            git reset --hard HEAD~1
+            git pull --rebase
+            sleep 5
+          done
+          exit 1

@@ -6,6 +6,7 @@ from Google Scholar (user=dLP3kAMAAAAJ) with OpenAlex / Semantic Scholar metadat
 writes Website_JeppeRich/assets/metrics.json (and docs/assets/metrics.json), and
 updates the default fallback numbers in index.qmd and group-cv/index.qmd.
 """
+import argparse
 import json
 import os
 import re
@@ -139,10 +140,20 @@ def fetch_pageviews(existing: dict) -> dict | None:
         print("SKIP | Page views: CF_API_TOKEN / CF_ACCOUNT_ID not set")
         return None
     from datetime import date, timedelta
-    today = datetime.now(timezone.utc).date()
+    now_utc = datetime.now(timezone.utc)
+    today = now_utc.date()
     base = int(existing.get("pageviews_base", 0))
     through = existing.get("pageviews_counted_through")
     start = (date.fromisoformat(through) + timedelta(days=1)) if through else date.fromisoformat(PAGEVIEWS_START)
+    if start > today:
+        out = {
+            "pageviews_base": base,
+            "pageviews_total": int(existing.get("pageviews_total", base)),
+            "pageviews_since": PAGEVIEWS_START,
+        }
+        if through:
+            out["pageviews_counted_through"] = through
+        return out
 
     def run(extra: dict) -> list:
         flt = {"requestHost": PAGEVIEWS_HOST, "date_geq": start.isoformat(), "date_leq": today.isoformat(), **extra}
@@ -161,15 +172,18 @@ def fetch_pageviews(existing: dict) -> dict | None:
     except RuntimeError as e:
         print(f"WARN | Page views: bot filter refused ({e}); counting all page loads")
         rows = run({})
+    # Wait until 01:00 UTC before sealing yesterday into pageviews_base so brief
+    # ingestion lag around UTC midnight cannot drop late views on hourly runs.
+    seal_before = today if now_utc.hour >= 1 else (today - timedelta(days=1))
+    seal_through = seal_before - timedelta(days=1)
     partial = 0
-    yesterday = today - timedelta(days=1)
     for r in rows:
-        if date.fromisoformat(r["dimensions"]["date"]) < today:
+        if date.fromisoformat(r["dimensions"]["date"]) < seal_before:
             base += int(r["count"])
         else:
             partial += int(r["count"])
-    if yesterday >= start:
-        through = yesterday.isoformat()
+    if seal_through >= start:
+        through = seal_through.isoformat()
     out = {"pageviews_base": base, "pageviews_total": base + partial,
            "pageviews_since": PAGEVIEWS_START}
     if through:
@@ -177,7 +191,23 @@ def fetch_pageviews(existing: dict) -> dict | None:
     return out
 
 
+def _write_metrics(result: dict) -> None:
+    payload = json.dumps(result, indent=2)
+    ASSETS_JSON.parent.mkdir(parents=True, exist_ok=True)
+    ASSETS_JSON.write_text(payload, encoding="utf-8")
+    if DOCS_ASSETS_JSON.parent.exists():
+        DOCS_ASSETS_JSON.write_text(payload, encoding="utf-8")
+
+
 def main():
+    parser = argparse.ArgumentParser(description="Update site citation and page-view metrics.")
+    parser.add_argument(
+        "--pageviews-only",
+        action="store_true",
+        help="Only refresh Cloudflare page views; leave metrics.json untouched if unchanged.",
+    )
+    args = parser.parse_args()
+
     existing = {}
     if ASSETS_JSON.exists():
         try:
@@ -186,6 +216,23 @@ def main():
             existing = {}
 
     result = dict(existing)
+
+    if args.pageviews_only:
+        try:
+            pv = fetch_pageviews(existing)
+            if not pv:
+                return
+            if all(existing.get(k) == v for k, v in pv.items()):
+                print(f"UNCHANGED | Page views: total={pv['pageviews_total']} since {pv['pageviews_since']}")
+                return
+            result.update(pv)
+            result["pageviews_updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            print(f"OK | Page views: total={pv['pageviews_total']} since {pv['pageviews_since']}")
+            _write_metrics(result)
+        except Exception as e:
+            print(f"WARN | Page views fetch failed (previous values kept): {e}")
+        return
+
     result["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     result["updated_date"] = datetime.now().strftime("%Y-%m-%d")
 
@@ -219,14 +266,12 @@ def main():
         pv = fetch_pageviews(existing)
         if pv:
             result.update(pv)
+            result["pageviews_updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             print(f"OK | Page views: total={pv['pageviews_total']} since {pv['pageviews_since']}")
     except Exception as e:
         print(f"WARN | Page views fetch failed (previous values kept): {e}")
 
-    ASSETS_JSON.parent.mkdir(parents=True, exist_ok=True)
-    ASSETS_JSON.write_text(json.dumps(result, indent=2), encoding="utf-8")
-    if DOCS_ASSETS_JSON.parent.exists():
-        DOCS_ASSETS_JSON.write_text(json.dumps(result, indent=2), encoding="utf-8")
+    _write_metrics(result)
 
 
 if __name__ == "__main__":

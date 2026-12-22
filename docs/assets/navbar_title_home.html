@@ -53,8 +53,8 @@ document.addEventListener("DOMContentLoaded", function () {
     li.innerHTML = '<span id="site-updated" class="nav-link" style="font-size:0.85em; cursor:default;">Updated 22.12.26</span>';
     icons.insertBefore(li, icons.firstChild);
     // Page-view counter after the date: eye icon + total since 22.12.26 (pageviews_total in assets/metrics.json,
-    // written daily by scripts/update_metrics.py from Cloudflare Web Analytics). Stays hidden until the number exists.
-    fetch("/assets/metrics.json?d=" + new Date().toISOString().slice(0, 10))
+    // updated hourly by scripts/update_metrics.py from Cloudflare Web Analytics). Stays hidden until the number exists.
+    fetch("/assets/metrics.json", { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         if (!d || typeof d.pageviews_total !== "number" || document.getElementById("site-views")) return;
