@@ -1,12 +1,19 @@
 name: Elbil-taelleren monthly update
 
-# Daily cheap check (stdlib only) against Statistics Denmark. Only when a new month (or a revision)
-# has been published does a job install JAX/NumPyro, refit, pass the convergence gate and export.
+# Statistics Denmark does not answer networks outside Denmark (since 2026-12-24), so this workflow
+# never contacts it. A machine in Denmark fetches daily (pipeline/src/cellar_fetch.sh) and pushes
+# Data/raw when a table has changed. That push starts this workflow; the daily run is a retry and
+# feeds the "freshness" job, which fails (and so sends an email) when a month is overdue.
+# Only when there is a new month (or a revision) does a job install JAX/NumPyro, refit, pass the
+# convergence gate and export.
 # Two independent jobs (v0.2): "cars" and "vehicles" (vans, lorries, road tractors). Each commits only
 # its own files, has its own timeout, and a failure in one never blocks or overwrites the other.
 # Any failure inside a job stops it before its commit, so that class's previous forecast stays online.
 
 on:
+  push:                      # the cellar's push; this workflow's own commits do not trigger it
+    branches: [main]
+    paths: ['tools/ev-fleet/pipeline/Data/raw/**']
   schedule:
     - cron: '30 7 * * *'     # 07:30 UTC daily
   workflow_dispatch:
@@ -42,8 +49,8 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Fetch Statistics Denmark data (stdlib only)
-        run: python src/fetch.py
+      - name: Build the car inputs from the pushed Statistics Denmark files
+        run: python src/fetch.py --offline
 
       - name: Check for a new month
         id: check
@@ -109,8 +116,8 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Fetch van, lorry and tractor data (stdlib only)
-        run: python src/fetch_vehicles.py
+      - name: Build the van, lorry and tractor inputs from the pushed files
+        run: python src/fetch_vehicles.py --offline
 
       - name: Check for a new van month or revised inputs
         id: vcheck
@@ -156,3 +163,19 @@ jobs:
             sleep 10
           done
           exit 1
+
+  freshness:                 # alarm only: fails when the cellar has not delivered a month in time
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: tools/ev-fleet/pipeline
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Is a month of data overdue?
+        run: python src/fetch.py --offline > /dev/null && python src/check_stale.py
