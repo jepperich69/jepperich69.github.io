@@ -1,5 +1,6 @@
 # daily_metrics_local.ps1
-# Run by the Windows scheduled task JR_Website_DailyMetrics (daily 07:00, catches up after sleep).
+# FALLBACK since 2026-12-27: the cellar does this now (daily_metrics_cellar.sh); the task is disabled.
+# Was run by the Windows scheduled task JR_Website_DailyMetrics (daily 07:00, catches up after sleep).
 # Google Scholar refuses GitHub's servers, so the laptop fetches it and pushes the result.
 # Scopus and OpenAlex are fetched by the GitHub Action as well; update_metrics.py merges into the
 # existing metrics.json, so the two runs never erase each other's values.
