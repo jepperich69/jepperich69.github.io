@@ -28,6 +28,10 @@ papers:
     url: https://doi.org/10.1016/j.tra.2026.105189
   - label: 6-Slide Brief
     url: slides_6.pdf
+  - label: Video
+    url: https://youtu.be/jDtflpO5wy0
+  - label: One-Page Summary
+    url: onepager.pdf
   events: []
 - id: Pub_ActionSpace_TG
   status: accepted

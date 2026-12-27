@@ -8,6 +8,10 @@ toc: true
 
 {{< include _status.md >}}
 
+## Video: four-minute summary
+
+{{< video https://www.youtube.com/embed/jDtflpO5wy0 >}}
+
 ## Overview & Contribution
 
 Why do infrastructure cost overruns exhibit persistent right-skewness and systematic mean–median gaps? This paper develops a two-level stochastic framework separating **within-project compounding** from **cross-project dependence**:
@@ -18,10 +22,10 @@ Why do infrastructure cost overruns exhibit persistent right-skewness and system
 
 > **Key takeaway:** Part of what is commonly attributed purely to behavioral "optimism bias" reflects the structural mathematics of multiplicative compounding combined with correlated portfolio shocks.
 
-## Presentation & Video Brief
+## Slides
 
+- **One-Page Summary (the slide in the video):** [Download (`onepager.pdf`)](onepager.pdf)
 - **6-Slide Visual Summary:** [Download 6-Slide Deck (`slides_6.pdf`)](slides_6.pdf)
-- **3-Minute Paper Video:** *(Recorded via the 1080p OBS 6-slide presentation workflow; hosted via GitHub Releases once final take is uploaded.)*
 
 ## Citation (BibTeX)
 

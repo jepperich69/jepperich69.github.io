@@ -8,7 +8,7 @@
       <p><strong>Jeppe Rich</strong> · Develops a two-level stochastic framework showing how multiplicative within-project updates yield a lognormal cost-ratio baseline while portfolio-level right-skewness diagnoses correlated shocks across projects.</p>
       
     </div>
-    <div class="badge-row"><a href="papers/optimism-bias-part-a/index.qmd" class="jr-badge badge-pdf">Paper Page</a> <a href="https://doi.org/10.1016/j.tra.2026.105189" class="jr-badge badge-pdf" target="_blank">DOI</a> <a href="papers/optimism-bias-part-a/slides_6.pdf" class="jr-badge badge-pdf">6-Slide Brief</a> <a href="mailto:rich@dtu.dk?subject=Preprint%20request%3A%20On%20the%20theoretical%20distribution%20of%20cost%20overruns%3A%20A%20lognormal%20baseline" class="jr-badge badge-request">Request Preprint</a></div>
+    <div class="badge-row"><a href="papers/optimism-bias-part-a/index.qmd" class="jr-badge badge-pdf">Paper Page</a> <a href="https://doi.org/10.1016/j.tra.2026.105189" class="jr-badge badge-pdf" target="_blank">DOI</a> <a href="papers/optimism-bias-part-a/slides_6.pdf" class="jr-badge badge-pdf">6-Slide Brief</a> <a href="https://youtu.be/jDtflpO5wy0" class="jr-badge badge-pdf" target="_blank">Video</a> <a href="papers/optimism-bias-part-a/onepager.pdf" class="jr-badge badge-pdf">One-Page Summary</a> <a href="mailto:rich@dtu.dk?subject=Preprint%20request%3A%20On%20the%20theoretical%20distribution%20of%20cost%20overruns%3A%20A%20lognormal%20baseline" class="jr-badge badge-request">Request Preprint</a></div>
   </div>
 
   <div class="jr-card">
